@@ -1,0 +1,32 @@
+# Dependencias y entornos locales innecesarios
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Vercel CLI local
+.vercel/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+.env
+.env.local
+.env.*.local
+
+# IMPORTANTE: NO ignorar candyblush.db ni las carpetas de imágenes/assets ni uploads/receipts
+!candyblush.db
+!assets/
+!assets-medicube/
+!assets-marcas/
+!assets-perfumeria/
+!uploads/

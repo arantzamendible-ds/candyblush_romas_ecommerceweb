@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candy Blush &amp; Roma's Beauty | Skincare Coreano, Maquillaje y Cursos en Venezuela</title>
+  <meta
+    name="description"
+    content="Compra skincare coreano, maquillaje y perfumes árabes en Roma's Beauty con envíos a toda Venezuela, o reserva tu cupo en los cursos de automaquillaje de Candy Blush Academy."
+  />
+  <meta name="theme-color" content="#710838" />
+
+  <!-- Tipografía Oficial: Playfair Display (600, 700) + Plus Jakarta Sans (400, 500, 600, 700) + Shrikhand (Roma's Beauty) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shrikhand&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Banda decorativa superior (#FF94C8) -->
+  <div class="top-pink-ribbon" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       TOP ANNOUNCEMENT BAR (#710838)
+  ========================================================== -->
+  <div class="announcement-bar" role="region" aria-label="Promociones y beneficios">
+    <div class="container announcement-inner">
+      <p>
+        <span class="announcement-pill">VENEZUELA</span>
+        <strong>Envío GRATIS desde $75.00 USD</strong> · Cupón VIP
+        <button type="button" class="inline-coupon-trigger" data-apply-coupon="GLOW15">
+          GLOW15 (15% OFF)
+        </button>
+        · Catálogo Oficial <strong>117 productos</strong>: Skincare, Maquillaje, Capilar/Corporal y Perfumería
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       HEADER FIJO STICKY (#FCECF4 con backdrop-blur) — 6 VISTAS
+  ========================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-logo" data-route="inicio" aria-label="Candy Blush &amp; Roma's Beauty Inicio">
+        <img
+          src="./assets/logo-candy-blush-oficial.png"
+          alt="Candy Blush — Logotipo Oficial"
+          class="brand-logo-official"
+        />
+        <span class="brand-lockup-divider" aria-hidden="true"></span>
+        <span class="brand-romas-stack">
+          <span class="brand-romas-amp">&amp; Tienda Oficial</span>
+          <span class="romas-script-mini">R<span class="sparkle-o">o</span>ma's Beauty</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal por páginas">
+        <a href="#inicio" class="nav-link is-active" data-route="inicio">Inicio</a>
+        <a href="#tienda" class="nav-link" data-route="tienda">Roma's Beauty</a>
+        <a href="#kits" class="nav-link" data-route="kits">Kits Alumnas</a>
+        <a href="#cursos" class="nav-link" data-route="cursos">Academy</a>
+        <a href="#nosotros" class="nav-link" data-route="nosotros">Nosotros</a>
+        <a href="#club-glow" class="nav-link" data-route="club-glow">Club Glow</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="cart-trigger-btn"
+          id="openCartBtn"
+          aria-label="Abrir bolsa de productos físicos"
+          aria-controls="cartDrawer"
+          aria-expanded="false"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="cart-trigger-label">Bolsa</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Abrir menú móvil"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil -->
+    <div class="mobile-nav-panel" id="mobileNavPanel" hidden>
+      <a href="#inicio" class="mobile-nav-link" data-route="inicio">Inicio</a>
+      <a href="#tienda" class="mobile-nav-link" data-route="tienda">Roma's Beauty (Tienda)</a>
+      <a href="#kits" class="mobile-nav-link" data-route="kits">Kits para Alumnas</a>
+      <a href="#cursos" class="mobile-nav-link" data-route="cursos">Candy Blush Academy (Cursos)</a>
+      <a href="#nosotros" class="mobile-nav-link" data-route="nosotros">Nosotros</a>
+      <a href="#club-glow" class="mobile-nav-link" data-route="club-glow">Club Glow Blush</a>
+      <button type="button" class="btn btn-primary btn-block" id="mobileOpenCartBtn">
+        Ver Bolsa de Productos
+      </button>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- =========================================================
+         VISTA 1: INICIO (#inicio)
+    ========================================================== -->
+    <section class="page-view is-active" id="view-inicio" data-view="inicio">
+      <!-- Hero Editorial Dual -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-brand-signature">
+              <img
+                src="./assets/logo-candy-blush-oficial.png"
+                alt="Logotipo oficial de Candy Blush"
+                class="hero-logo-official"
+              />
+              <span class="hero-signature-sep" aria-hidden="true"></span>
+              <div class="hero-signature-meta">
+                <strong>Dalinda Guzmán</strong>
+                <span>@candyblushlife · @romasbeauty.ve</span>
+              </div>
+            </div>
+
+            <div class="eyebrow-tag">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Química Cosmética · Skincare Coreano · Academia en Venezuela
+            </div>
+
+            <h1 class="hero-title">
+              Ciencia cosmética para una <em>piel latina</em> luminosa.
+            </h1>
+
+            <p class="hero-subtitle">
+              Plataforma editorial con recorridos independientes liderada por <strong>Dalinda Guzmán</strong>
+              (<span class="handle">@candyblushlife</span>): compra skincare coreano original, maquillaje y
+              perfumería en <span class="romas-inline">Roma's Beauty</span> o inscríbete directamente en
+              <strong>Candy Blush Academy</strong> con confirmación inmediata.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#tienda" class="btn btn-primary btn-lg" data-route="tienda">
+                Comprar en Roma's Beauty
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#cursos" class="btn btn-outline-primary btn-lg" data-route="cursos">
+                Ver Cursos Candy Blush
+              </a>
+            </div>
+
+            <ul class="hero-trust-strip">
+              <li>✓ Evaluación técnica pH &amp; INCI</li>
+              <li>✓ Pago Móvil BCV, Transferencia, Zelle &amp; Binance</li>
+              <li>✓ Envío gratis en Venezuela desde $75 USD</li>
+            </ul>
+          </div>
+
+          <!-- Escenario Editorial + Tarjeta Flotante Destacada (Dinámica desde SQLite) -->
+          <div class="hero-visual-stage">
+            <div class="hero-editorial-frame">
+              <div class="hero-product-showcase" id="heroProductShowcase">
+                <div class="fallback-glow-orb orb-1" aria-hidden="true"></div>
+                <div class="fallback-glow-orb orb-2" aria-hidden="true"></div>
+                <div class="hero-fallback-top">
+                  <span class="editorial-stamp" id="heroShowcaseStamp">★ #1 EN DEMANDA · MEDICUBE</span>
+                  <span class="editorial-ph-tag" id="heroShowcasePhTag">pH 5.5 · INCI APPROVED</span>
+                </div>
+                <div class="hero-showcase-media">
+                  <img
+                    src="./assets-medicube/med-01-pdrn-pink-peptide-serum.jpg"
+                    alt="PDRN Pink Peptide Serum 30ml — Producto Estrella Medicube en Roma's Beauty"
+                    class="hero-star-photo"
+                    id="heroStarPhoto"
+                  />
+                </div>
+                <div class="hero-showcase-caption">
+                  <strong id="heroShowcaseCaptionTitle">PDRN Pink Peptide Serum 30ml</strong>
+                  <span id="heroShowcaseCaptionSub">Curaduría K-Beauty aprobada por Dalinda Guzmán</span>
+                </div>
+              </div>
+              <div class="hero-floating-badge">
+                <span class="badge-score" id="heroDemandScore">★ #1</span>
+                <span class="badge-label" id="heroDemandLabel">Más pedido<br/>en tienda</span>
+              </div>
+            </div>
+
+            <!-- Tarjeta flotante destacada -->
+            <aside class="hero-highlight-card" aria-label="Destacados de la semana">
+              <div class="highlight-tabs" role="tablist">
+                <button type="button" class="highlight-tab is-active" role="tab" aria-selected="true" data-hero-tab="product">
+                  Medicube Estrella
+                </button>
+                <button type="button" class="highlight-tab" role="tab" aria-selected="false" data-hero-tab="course">
+                  Próximo Curso
+                </button>
+              </div>
+
+              <div class="highlight-pane is-active" data-hero-pane="product">
+                <div class="highlight-meta">
+                  <span class="pill-fuchsia" id="heroProductBadge">Medicube · PDRN Salmón</span>
+                  <span class="highlight-price" id="heroProductPrice">$35 <small>USD</small></span>
+                </div>
+                <h2 class="highlight-title" id="heroProductTitle">PDRN Pink Peptide Serum 30ml</h2>
+                <p class="highlight-desc" id="heroProductDesc">Regenera, repara y rejuvenece con ADN de salmón, complejo de péptidos y vitamina B12.</p>
+                <div class="highlight-footer">
+                  <button type="button" class="link-editorial" id="heroProductDetailBtn" data-open-product="med-1">Ver ficha técnica →</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="heroProductAddBtn" data-add-product="med-1">+ Agregar</button>
+                </div>
+              </div>
+
+              <div class="highlight-pane" data-hero-pane="course" hidden>
+                <div class="highlight-meta">
+                  <span class="pill-wine" id="heroCourseSeats">6 cupos disponibles</span>
+                  <span class="highlight-price">$45 <small>USD</small></span>
+                </div>
+                <h2 class="highlight-title">Curso Intensivo de Automaquillaje Perfecto</h2>
+                <p class="highlight-desc">Online en Vivo + Acceso Grabado · 4 clases prácticas de piel blindada y visagismo.</p>
+                <div class="highlight-footer">
+                  <a href="#cursos" class="link-editorial" data-route="cursos">Ver academia →</a>
+                  <button type="button" class="btn btn-wine btn-sm" data-open-course="course-1">Inscribirme</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doble Cinta de Transición (#FF94C8 + #710838 Deslizante) -->
+      <div class="double-ribbon-transition">
+        <div class="pink-ribbon-strip">
+          ✦ K-BEAUTY ORIGINAL · CURADURÍA QUÍMICA COSMÉTICA · ENVÍO GRATIS DESDE $75 USD EN VENEZUELA ✦
+        </div>
+
+        <div class="brands-band" aria-label="Marcas internacionales curadas">
+          <div class="brands-marquee">
+            <div class="brands-marquee-track">
+              <span class="brand-marquee-item">MEDICUBE</span>
+              <span class="brand-sep" aria-hidden="true">✦</span>
+              <span class="brand-marquee-item">ANUA</span>
+              <span class="brand-sep" aria-hidden="true">✦</span>
+              <span class="brand-marquee-item">PURITO SEOUL</span>
+              <span class="brand-sep" aria-hidden="true">✦</span>
+              <span class="brand-marquee-item">ARENCIA</span>
+              <span class="brand-sep" aria-hidden="true">✦</span>
+              <span class="brand-marquee-item">DR. MELAXIN</span>
+              <span class="brand-sep" aria-hidden="true">✦</span>
+              <span class="brand-marquee-item">DR. ALTHEA</span>
+              <span class="brand-sep" aria-hidden="true">✦</span>
+              <span class="brand-marquee-item">MIXSOON</span>
+              <span class="brand-sep" aria-hidden="true">✦</span>
+              <span class="brand-marquee-item">SKIN1004</span>
+              <span class="brand-sep" aria-hidden="true">✦</span>
+              <span class="brand-marquee-item">LIVING DERMOCOSMÉTICA</span>
+              <span class="brand-sep" aria-hidden="true">✦</span>
+              <span class="brand-marquee-item">LANCÔME</span>
+              <span class="brand-sep" aria-hidden="true">✦</span>
+              <span class="brand-marquee-item">LATTAFA</span>
+              <span class="brand-sep" aria-hidden="true">✦</span>
+              <span class="brand-marquee-item">ARMAF</span>
+              <span class="brand-sep" aria-hidden="true">✦</span>
+              <span class="brand-marquee-item">MAYBELLINE</span>
+              <span class="brand-sep" aria-hidden="true">✦</span>
+            </div>
+            <div class="brands-marquee-track" aria-hidden="true">
+              <span class="brand-marquee-item">MEDICUBE</span>
+              <span class="brand-sep">✦</span>
+              <span class="brand-marquee-item">ANUA</span>
+              <span class="brand-sep">✦</span>
+              <span class="brand-marquee-item">PURITO SEOUL</span>
+              <span class="brand-sep">✦</span>
+              <span class="brand-marquee-item">ARENCIA</span>
+              <span class="brand-sep">✦</span>
+              <span class="brand-marquee-item">DR. MELAXIN</span>
+              <span class="brand-sep">✦</span>
+              <span class="brand-marquee-item">DR. ALTHEA</span>
+              <span class="brand-sep">✦</span>
+              <span class="brand-marquee-item">MIXSOON</span>
+              <span class="brand-sep">✦</span>
+              <span class="brand-marquee-item">SKIN1004</span>
+              <span class="brand-sep">✦</span>
+              <span class="brand-marquee-item">LIVING DERMOCOSMÉTICA</span>
+              <span class="brand-sep">✦</span>
+              <span class="brand-marquee-item">LANCÔME</span>
+              <span class="brand-sep">✦</span>
+              <span class="brand-marquee-item">LATTAFA</span>
+              <span class="brand-sep">✦</span>
+              <span class="brand-marquee-item">ARMAF</span>
+              <span class="brand-sep">✦</span>
+              <span class="brand-marquee-item">MAYBELLINE</span>
+              <span class="brand-sep">✦</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloque de Métricas (#FAF4D8) -->
+      <div class="metrics-section">
+        <div class="container">
+          <div class="section-header-centered">
+            <span class="section-kicker">Autoridad basada en ciencia cosmética</span>
+            <h2 class="section-title">Respaldo real liderado por <em>Dalinda Guzmán</em></h2>
+          </div>
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <span class="metric-value">+116K</span>
+              <h3 class="metric-label">Seguidores en Instagram</h3>
+              <p class="metric-detail">Comunidad activa en @candyblushlife que consulta cada reseña técnica.</p>
+            </article>
+            <article class="metric-card">
+              <span class="metric-value">+314K</span>
+              <h3 class="metric-label">Seguidores en TikTok</h3>
+              <p class="metric-detail">Análisis de ingredientes INCI, pruebas de pH y piel blindada tropical.</p>
+            </article>
+            <article class="metric-card">
+              <span class="metric-value">+4.3M</span>
+              <h3 class="metric-label">Alcance Promedio</h3>
+              <p class="metric-detail">Impacto orgánico mensual educando a mujeres en Venezuela y Latinoamérica.</p>
+            </article>
+            <article class="metric-card">
+              <span class="metric-value">+50</span>
+              <h3 class="metric-label">Marcas Internacionales</h3>
+              <p class="metric-detail">Curaduría estricta encabezada por Medicube, K-Beauty clínico y perfumería.</p>
+            </article>
+          </div>
+          <figure class="dalinda-editorial-quote">
+            <blockquote>
+              “La verdadera belleza comienza cuando entiendes tu piel: cada fórmula que recomendamos y cada técnica que enseñamos está respaldada por pH, ciencia INCI y resultados reales en clima tropical.”
+            </blockquote>
+            <cite>— Dalinda Guzmán · Fundadora de Candy Blush &amp; Roma's Beauty</cite>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Vista previa rápida de ambas líneas -->
+      <div class="home-previews-section">
+        <div class="container">
+          <div class="preview-block">
+            <div class="preview-header">
+              <div>
+                <span class="section-kicker">Flujo A · Productos Físicos</span>
+                <h2 class="section-title">Favoritos de <span class="romas-display-inline">Roma's Beauty</span> · Medicube</h2>
+              </div>
+              <a href="#tienda" class="btn btn-outline-wine btn-sm" data-route="tienda">Ver los 117 productos →</a>
+            </div>
+            <div class="products-grid" id="homeFeaturedProducts"></div>
+          </div>
+
+          <div class="preview-block preview-block-courses">
+            <div class="preview-header">
+              <div>
+                <span class="section-kicker">Flujo B · Inscripción Académica Directa</span>
+                <h2 class="section-title">Próximos Cursos en <em>Candy Blush Academy</em></h2>
+              </div>
+              <a href="#cursos" class="btn btn-outline-wine btn-sm" data-route="cursos">Ver todos los cursos →</a>
+            </div>
+            <div class="courses-grid courses-grid-2" id="homeFeaturedCourses"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 2: TIENDA ROMA'S BEAUTY (#tienda) — CATÁLOGO MEDICUBE
+    ========================================================== -->
+    <section class="page-view" id="view-tienda" data-view="tienda" hidden>
+      <div class="page-hero-band page-hero-romas">
+        <div class="container page-hero-flex">
+          <div>
+            <span class="pill-wine">Flujo A · Tienda Online Venezuela</span>
+            <h1 class="romas-hero-title">
+              R<span class="sparkle-o">o</span>ma's Beauty
+            </h1>
+            <p class="page-hero-sub">
+              Catálogo oficial de skincare coreano, dermocosmética, maquillaje, cuidado capilar/corporal y
+              <strong>perfumería original</strong>. Filtra por marca, categoría o tipo de piel. Envío gratis a toda Venezuela desde <strong>$75.00 USD</strong>.
+            </p>
+          </div>
+          <div class="shop-coupon-pill-card">
+            <span class="pill-fuchsia">Beneficio Club Glow</span>
+            <p>Usa <strong>GLOW15</strong> en tu bolsa para obtener <strong>15% OFF</strong>.</p>
+            <button type="button" class="btn btn-primary btn-sm" data-apply-coupon="GLOW15">Activar GLOW15</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container shop-workspace">
+        <!-- Buscador en tiempo real + Filtros de Marca, Categoría y Tipo de Piel -->
+        <div class="filters-panel" role="region" aria-label="Buscador y filtros de tienda">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input
+                type="search"
+                id="shopSearchInput"
+                placeholder="Buscar por nombre o necesidad (ej. PDRN, colágeno, manchas, cúrcuma, ojeras, booster)..."
+                aria-label="Buscar productos por nombre o necesidad"
+              />
+            </div>
+            <button type="button" class="btn btn-outline-wine btn-sm" id="resetShopFiltersBtn" hidden>
+              Limpiar filtros
+            </button>
+          </div>
+
+          <div class="filters-rows">
+            <div class="filter-group filter-group-brand">
+              <label for="brandFilterSelect" class="filter-label">Marca:</label>
+              <div class="brand-controls-wrap">
+                <select id="brandFilterSelect" class="styled-select brand-select" aria-label="Filtrar por marca">
+                  <option value="Todas">Todas las marcas (117)</option>
+                </select>
+                <div class="filter-pills" id="brandFilterPills">
+                  <button type="button" class="filter-pill is-active" data-filter-brand="Todas">Todas (117)</button>
+                  <button type="button" class="filter-pill" data-filter-brand="Medicube">Medicube (24)</button>
+                  <button type="button" class="filter-pill" data-filter-brand="Living / Dermacells">Living / Dermacells (12)</button>
+                  <button type="button" class="filter-pill" data-filter-brand="ZOAH">ZOAH (11)</button>
+                  <button type="button" class="filter-pill" data-filter-brand="Armaf">Armaf (7)</button>
+                  <button type="button" class="filter-pill" data-filter-brand="Mixsoon">Mixsoon (6)</button>
+                  <button type="button" class="filter-pill" data-filter-brand="SKIN1004">SKIN1004 (6)</button>
+                  <button type="button" class="filter-pill" data-filter-brand="AOA Studio">AOA Studio (5)</button>
+                  <button type="button" class="filter-pill" data-filter-brand="Barunu">Barunu (5)</button>
+                  <button type="button" class="filter-pill" data-filter-brand="Arencia">Arencia (4)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">Categoría:</span>
+              <div class="filter-pills" id="categoryFilterPills">
+                <button type="button" class="filter-pill is-active" data-filter-category="Todas">Todas</button>
+                <button type="button" class="filter-pill" data-filter-category="Sérums y Esencias">Sérums y Esencias</button>
+                <button type="button" class="filter-pill" data-filter-category="Cremas y Bálsamos">Cremas y Bálsamos</button>
+                <button type="button" class="filter-pill" data-filter-category="Protectores Solares">Protectores Solares</button>
+                <button type="button" class="filter-pill" data-filter-category="Mascarillas y Parches">Mascarillas y Parches</button>
+                <button type="button" class="filter-pill" data-filter-category="Tónicos y Pads">Tónicos y Pads</button>
+                <button type="button" class="filter-pill" data-filter-category="Limpiadores">Limpiadores</button>
+                <button type="button" class="filter-pill" data-filter-category="Maquillaje">Maquillaje</button>
+                <button type="button" class="filter-pill" data-filter-category="Capilar y Corporal">Capilar y Corporal</button>
+                <button type="button" class="filter-pill" data-filter-category="Dispositivos y Kits">Dispositivos y Kits</button>
+                <button type="button" class="filter-pill" data-filter-category="Perfumería">Perfumería</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">Tipo de Piel:</span>
+              <div class="filter-pills" id="skinFilterPills">
+                <button type="button" class="filter-pill is-active" data-filter-skin="Todos">Todos</button>
+                <button type="button" class="filter-pill" data-filter-skin="Grasa">Grasa</button>
+                <button type="button" class="filter-pill" data-filter-skin="Mixta">Mixta</button>
+                <button type="button" class="filter-pill" data-filter-skin="Seca">Seca</button>
+                <button type="button" class="filter-pill" data-filter-skin="Sensible">Sensible</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-status-row">
+          <p class="catalog-count" id="catalogCountText">Mostrando 24 de 24 productos de Medicube</p>
+          <span class="catalog-badge-info">Precios en USD + referencia BCV</span>
+        </div>
+
+        <div class="products-grid" id="productsGrid" aria-live="polite"></div>
+
+        <div class="empty-catalog-state" id="emptyCatalogState" hidden>
+          <p>No encontramos productos que coincidan con tu búsqueda o filtros actuales.</p>
+          <button type="button" class="btn btn-outline-wine btn-sm" id="emptyResetBtn">Ver todo el catálogo Medicube</button>
+        </div>
+
+        <!-- Calculadora de Envíos Venezuela dentro de Tienda -->
+        <div class="shipping-card-shell shipping-embedded">
+          <div class="shipping-left">
+            <span class="section-kicker">Calculadora de Envíos Venezuela</span>
+            <h2 class="section-title">Calcula tu envío <em>antes de pagar</em></h2>
+            <p class="section-subtitle">
+              Maturín ($2.00) · Caracas / Valencia / Maracay / Barquisimeto / Puerto La Cruz ($5.00) ·
+              Maracaibo / San Cristóbal / Mérida / Puerto Ordaz ($6.50). <strong>Envío Gratis desde $75.00 USD</strong>.
+            </p>
+            <div class="shipping-form-grid">
+              <div class="form-field">
+                <label for="shippingCitySelect">Ciudad de entrega</label>
+                <select id="shippingCitySelect" class="styled-select">
+                  <option value="Maturín">Maturín — Delivery local ($2.00 USD)</option>
+                  <option value="Caracas">Caracas — Zoom / MRW / Tealca ($5.00 USD)</option>
+                  <option value="Valencia">Valencia — Zoom / MRW / Tealca ($5.00 USD)</option>
+                  <option value="Maracay">Maracay — Zoom / MRW / Tealca ($5.00 USD)</option>
+                  <option value="Barquisimeto">Barquisimeto — Zoom / MRW / Tealca ($5.00 USD)</option>
+                  <option value="Puerto La Cruz / Lechería">Puerto La Cruz / Lechería ($5.00 USD)</option>
+                  <option value="Maracaibo">Maracaibo — Zoom / MRW / Tealca ($6.50 USD)</option>
+                  <option value="San Cristóbal">San Cristóbal — Zoom / MRW / Tealca ($6.50 USD)</option>
+                  <option value="Mérida">Mérida — Zoom / MRW / Tealca ($6.50 USD)</option>
+                  <option value="Puerto Ordaz">Puerto Ordaz — Zoom / MRW / Tealca ($6.50 USD)</option>
+                  <option value="Otras ciudades">Otras ciudades de Venezuela ($6.50 USD)</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="shippingAmountInput">
+                  Monto estimado (USD)
+                  <button type="button" class="sync-cart-link" id="syncCartAmountBtn">Usar monto de mi bolsa</button>
+                </label>
+                <div class="amount-input-wrap">
+                  <span class="currency-prefix">$</span>
+                  <input type="number" id="shippingAmountInput" min="0" max="500" step="1" value="55" />
+                  <span class="currency-suffix">USD</span>
+                </div>
+                <input type="range" id="shippingAmountRange" min="0" max="150" step="1" value="55" />
+              </div>
+            </div>
+          </div>
+
+          <div class="shipping-result-panel" aria-live="polite">
+            <div class="shipping-result-header">
+              <span class="shipping-city-badge" id="calcCityLabel">Maturín</span>
+              <span class="shipping-eta-badge" id="calcEtaLabel">Delivery local 24h</span>
+            </div>
+            <div class="shipping-cost-display">
+              <span class="shipping-cost-caption">Costo de envío estimado</span>
+              <strong class="shipping-cost-value" id="calcCostValue">$2.00 USD</strong>
+              <span class="shipping-courier-text" id="calcCourierText">Delivery Local Maturín / Retiro Estudio</span>
+            </div>
+            <div class="free-shipping-meter">
+              <div class="meter-labels">
+                <span id="calcProgressMessage">Te faltan <strong>$20.00 USD</strong> para Envío Gratis</span>
+                <span id="calcProgressPercent">73%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="calcProgressFill" style="width: 73%;"></div></div>
+            </div>
+            <div class="shipping-result-footer">
+              <div>
+                <span class="summary-mini-label">Total estimado</span>
+                <strong class="summary-mini-total" id="calcEstimatedTotal">$57.00 USD</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="applyCityToCartBtn">Usar en mi Bolsa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 3: KITS PARA ALUMNAS (#kits)
+    ========================================================== -->
+    <section class="page-view" id="view-kits" data-view="kits" hidden>
+      <div class="page-hero-band page-hero-cream">
+        <div class="container">
+          <span class="pill-fuchsia">Sub-Catálogo Curado · Flujo A (Productos Físicos)</span>
+          <h1 class="section-title page-h1">Kits para <em>Alumnas</em> Candy Blush</h1>
+          <p class="page-hero-sub">
+            Selección cerrada de fórmulas <strong>Medicube</strong> armadas por Dalinda Guzmán para acompañar
+            tus prácticas de automaquillaje y preparación de piel. Todos los kits suman para el
+            <strong>Envío Gratis desde $75.00 USD</strong> y aceptan el cupón <strong>GLOW15</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="container page-content-pad">
+        <div class="kits-grid" id="kitsGrid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 4: CANDY BLUSH ACADEMY (#cursos) — FLUJO B EXCLUSIVO
+    ========================================================== -->
+    <section class="page-view" id="view-cursos" data-view="cursos" hidden>
+      <div class="page-hero-band page-hero-blush">
+        <div class="container academy-hero-grid">
+          <div>
+            <span class="pill-wine">Flujo B · Inscripción Académica Directa (Sin Envío Físico)</span>
+            <h1 class="section-title page-h1">Candy Blush <em>Academy</em></h1>
+            <p class="page-hero-sub">
+              Formación profesional y talleres prácticos de automaquillaje y química cosmética dictados por
+              <strong>Dalinda Guzmán</strong>. Los cursos tienen su propio proceso de matrícula independiente
+              (no se mezclan con la bolsa física ni generan envío) y descuentan tu cupo al instante en SQLite.
+            </p>
+          </div>
+          <div class="academy-feature-visual">
+            <div class="editorial-fallback academy-fallback">
+              <div class="academy-fallback-badge">MATRÍCULA ONLINE · CUPOS REALES</div>
+              <p class="academy-fallback-title">Candy Blush Academy</p>
+              <span class="academy-fallback-sub">Piel blindada, lectura INCI y visagismo con certificado digital</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container page-content-pad">
+        <div class="academy-filter-bar">
+          <span class="filter-label">Modalidad:</span>
+          <div class="filter-pills" id="courseModalityFilters">
+            <button type="button" class="filter-pill is-active" data-course-filter="Todos">Todos</button>
+            <button type="button" class="filter-pill" data-course-filter="Online">Online en Vivo</button>
+            <button type="button" class="filter-pill" data-course-filter="Presencial">Presencial (Maturín)</button>
+          </div>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 5: NOSOTROS (#nosotros)
+    ========================================================== -->
+    <section class="page-view" id="view-nosotros" data-view="nosotros" hidden>
+      <div class="page-hero-band page-hero-cream">
+        <div class="container">
+          <span class="section-kicker">Respaldo Profesional · Maturín, Venezuela</span>
+          <h1 class="section-title page-h1">La ciencia detrás de <em>Candy Blush &amp; Roma's Beauty</em></h1>
+          <p class="page-hero-sub">
+            Unimos educación técnica en química cosmética con curaduría verificada de K-Beauty para que cada mujer
+            invierta únicamente en fórmulas compatibles con su biotipo cutáneo y el clima tropical venezolano.
+          </p>
+        </div>
+      </div>
+
+      <div class="container page-content-pad">
+        <div class="about-story-grid">
+          <article class="about-card">
+            <span class="pill-fuchsia">Fundadora &amp; Educadora</span>
+            <h2>Dalinda Guzmán (@candyblushlife)</h2>
+            <p>
+              Formadora en belleza y especialista con formación técnica en <strong>química cosmética</strong>.
+              Su enfoque se basa en evaluar el <strong>pH cutáneo</strong> y la lista completa de ingredientes
+              <strong>INCI</strong> antes de recomendar o enseñar cualquier producto, evitando irritaciones y
+              maximizando resultados reales en pieles latinas.
+            </p>
+            <p>
+              Con una comunidad orgánica de más de <strong>+116K en Instagram</strong> y <strong>+314K en TikTok</strong>,
+              lidera la profesionalización del autocuidado facial y el automaquillaje en Venezuela.
+            </p>
+          </article>
+
+          <article class="about-card about-card-cream">
+            <span class="pill-wine">Dos Marcas, Un Ecosistema</span>
+            <h2>Candy Blush + <span class="romas-display-inline">Roma's Beauty</span></h2>
+            <p>
+              <strong>Candy Blush Academy</strong> nace como el espacio de educación donde las alumnas aprenden
+              el porqué de cada activo y técnica. <strong>Roma's Beauty (@romasbeauty.ve)</strong> complementa esa
+              educación ofreciendo cosméticos coreanos 100% originales —comenzando con la línea clínica de
+              <strong>Medicube</strong>— con entregas transparentes en toda Venezuela.
+            </p>
+            <div class="about-cta-row">
+              <a href="#tienda" class="btn btn-primary btn-sm" data-route="tienda">Explorar Medicube</a>
+              <a href="#cursos" class="btn btn-outline-wine btn-sm" data-route="cursos">Conocer la Academia</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="value-prop-section">
+        <div class="container">
+          <div class="section-header-centered">
+            <span class="section-kicker kicker-light">Pilares de Confianza</span>
+            <h2 class="section-title title-light">Por qué elegir nuestra <em>plataforma unificada</em></h2>
+          </div>
+          <div class="value-cards-grid value-cards-4">
+            <article class="value-card">
+              <span class="value-num">01</span>
+              <h3>Fórmulas Originales Verificadas</h3>
+              <p>Importación directa de marcas clínicas coreanas como Medicube, garantizando lotes auténticos y frescos.</p>
+            </article>
+            <article class="value-card">
+              <span class="value-num">02</span>
+              <h3>Asesoría por pH e INCI</h3>
+              <p>Cada ficha detalla el tipo de piel ideal, activos clave y modo de uso para evitar combinaciones irritantes.</p>
+            </article>
+            <article class="value-card">
+              <span class="value-num">03</span>
+              <h3>Flujos Independientes Claros</h3>
+              <p>Los productos físicos se gestionan con envío calculado en la Bolsa (Flujo A), mientras los cursos se matriculan sin envío (Flujo B).</p>
+            </article>
+            <article class="value-card">
+              <span class="value-num">04</span>
+              <h3>Registro Seguro en SQLite</h3>
+              <p>Cada compra y comprobante queda registrado con número de orden oficial y verificación directa por nuestro equipo.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 6: CLUB GLOW BLUSH (#club-glow)
+    ========================================================== -->
+    <section class="page-view" id="view-club-glow" data-view="club-glow" hidden>
+      <div class="club-section">
+        <div class="container">
+          <div class="club-grid">
+            <div class="club-copy">
+              <span class="section-kicker">Programa de Fidelización Post-Compra</span>
+              <h1 class="section-title page-h1">Bienvenido al <em>Club Glow Blush</em></h1>
+              <p class="section-subtitle">
+                Tu experiencia no termina al comprar. Cada caja de Roma's Beauty incluye una tarjeta con
+                <strong>Código QR</strong> que desbloquea tu guía digital de aplicación y el cupón VIP
+                <strong>GLOW15</strong> (15% OFF).
+              </p>
+
+              <div class="club-perks">
+                <div class="club-perk-item">
+                  <span class="perk-icon">01</span>
+                  <div>
+                    <h3>Recibes tu pedido físico de Roma's Beauty</h3>
+                    <p>Enviado con protección térmica y seguimiento asegurado a tu ciudad en Venezuela.</p>
+                  </div>
+                </div>
+                <div class="club-perk-item">
+                  <span class="perk-icon">02</span>
+                  <div>
+                    <h3>Escaneas el Código QR impreso en tu caja</h3>
+                    <p>Accedes a la guía digital de orden correcto de activos (PDRN, Ácido Kójico, Colágeno y pH balanceado).</p>
+                  </div>
+                </div>
+                <div class="club-perk-item">
+                  <span class="perk-icon">03</span>
+                  <div>
+                    <h3>Desbloqueas 15% OFF con GLOW15</h3>
+                    <p>Aplica tu cupón VIP en productos individuales Medicube o en tu próximo Kit para Alumnas.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="club-coupon-bar">
+                <div class="coupon-code-box">
+                  <span class="coupon-label">CÓDIGO VIP ACTIVO</span>
+                  <strong class="coupon-code">GLOW15</strong>
+                </div>
+                <button type="button" class="btn btn-primary" data-apply-coupon="GLOW15">
+                  Copiar y Aplicar GLOW15 (-15%)
+                </button>
+                <button type="button" class="btn btn-outline-wine" id="openGuideModalBtn">
+                  Vista Previa Guía QR
+                </button>
+              </div>
+            </div>
+
+            <div class="club-vip-card">
+              <div class="vip-card-header">
+                <span class="vip-badge">CLUB GLOW BLUSH · VENEZUELA</span>
+                <span class="vip-discount">15% OFF</span>
+              </div>
+              <div class="vip-qr-wrap">
+                <div class="qr-frame" aria-label="Código QR Guía Digital Club Glow Blush">
+                  <svg viewBox="0 0 120 120" width="144" height="144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Club Glow Blush">
+                    <rect width="120" height="120" rx="10" fill="#FFFFFF"/>
+                    <rect x="10" y="10" width="30" height="30" rx="4" fill="none" stroke="#710838" stroke-width="6"/>
+                    <rect x="19" y="19" width="12" height="12" rx="2" fill="#B93160"/>
+                    <rect x="80" y="10" width="30" height="30" rx="4" fill="none" stroke="#710838" stroke-width="6"/>
+                    <rect x="89" y="19" width="12" height="12" rx="2" fill="#B93160"/>
+                    <rect x="10" y="80" width="30" height="30" rx="4" fill="none" stroke="#710838" stroke-width="6"/>
+                    <rect x="19" y="89" width="12" height="12" rx="2" fill="#B93160"/>
+                    <g fill="#3D1A2B">
+                      <rect x="48" y="12" width="6" height="6" rx="1"/>
+                      <rect x="60" y="12" width="6" height="12" rx="1"/>
+                      <rect x="48" y="24" width="6" height="12" rx="1"/>
+                      <rect x="66" y="24" width="6" height="6" rx="1"/>
+                      <rect x="12" y="48" width="12" height="6" rx="1"/>
+                      <rect x="30" y="48" width="6" height="18" rx="1"/>
+                      <rect x="12" y="60" width="12" height="6" rx="1"/>
+                      <rect x="48" y="48" width="24" height="24" rx="5" fill="#FCECF4" stroke="#E21B79" stroke-width="2.5"/>
+                      <circle cx="60" cy="60" r="5" fill="#B93160"/>
+                      <rect x="78" y="48" width="12" height="6" rx="1"/>
+                      <rect x="96" y="48" width="12" height="6" rx="1"/>
+                      <rect x="84" y="60" width="6" height="12" rx="1"/>
+                      <rect x="102" y="60" width="6" height="18" rx="1"/>
+                      <rect x="48" y="80" width="12" height="6" rx="1"/>
+                      <rect x="66" y="80" width="6" height="18" rx="1"/>
+                      <rect x="48" y="92" width="6" height="16" rx="1"/>
+                      <rect x="60" y="102" width="18" height="6" rx="1"/>
+                      <rect x="84" y="84" width="12" height="12" rx="2" fill="#710838"/>
+                      <rect x="102" y="90" width="6" height="18" rx="1"/>
+                      <rect x="84" y="102" width="12" height="6" rx="1"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="vip-qr-text">
+                  <strong>Tarjeta incluida en tu paquete</strong>
+                  <p>Escanea al recibir tu compra de Medicube para acceder a tu protocolo AM/PM diseñado por Dalinda Guzmán.</p>
+                  <span class="vip-code-pill">Cupón VIP: GLOW15</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER EDITORIAL (#FCECF4 con borde #F3D6E4) + LOGO OFICIAL + /admin
+  ========================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-lockup">
+          <img
+            src="./assets/logo-candy-blush-oficial.png"
+            alt="Candy Blush — Logotipo Oficial"
+            class="footer-logo-official"
+          />
+          <span class="brand-lockup-divider" aria-hidden="true"></span>
+          <span class="footer-romas-accent">R<span class="sparkle-o">o</span>ma's Beauty</span>
+        </div>
+        <p class="footer-desc">
+          Skincare coreano original, maquillaje, perfumería y formación profesional en química cosmética liderada por <strong>Dalinda Guzmán</strong>.
+        </p>
+        <p class="footer-academic-credit">
+          Créditos académicos: Instituto Universitario de Tecnología Superior de Oriente (IUTSO), Maturín, Estado Monagas.
+        </p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/candyblushlife" target="_blank" rel="noopener noreferrer">@candyblushlife</a>
+          <a href="https://instagram.com/romasbeauty.ve" target="_blank" rel="noopener noreferrer">@romasbeauty.ve</a>
+          <a href="https://candyblush.com.es" target="_blank" rel="noopener noreferrer">candyblush.com.es</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Páginas</h4>
+        <ul>
+          <li><a href="#inicio" data-route="inicio">Inicio</a></li>
+          <li><a href="#tienda" data-route="tienda">Tienda Roma's Beauty</a></li>
+          <li><a href="#kits" data-route="kits">Kits para Alumnas</a></li>
+          <li><a href="#cursos" data-route="cursos">Candy Blush Academy</a></li>
+          <li><a href="#nosotros" data-route="nosotros">Nosotros</a></li>
+          <li><a href="#club-glow" data-route="club-glow">Club Glow Blush</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Envíos Venezuela</h4>
+        <ul>
+          <li>Maturín ($2.00) · Retiro en Tienda</li>
+          <li>Caracas · Valencia · Maracay ($5.00)</li>
+          <li>Maracaibo · Mérida · Pto. Ordaz ($6.50)</li>
+          <li><strong>Envío GRATIS desde $75.00 USD</strong></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pagos Aceptados</h4>
+        <div class="footer-payment-tags">
+          <span>Pago Móvil (BCV)</span>
+          <span>Transferencia Bancaria</span>
+          <span>Zelle</span>
+          <span>Binance USDT</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Candy Blush &amp; Roma's Beauty · Instituto Universitario de Tecnología Superior de Oriente (IUTSO), Maturín, Estado Monagas · candyblush.com.es</p>
+      <a href="/admin" class="footer-admin-link">Panel Administrativo</a>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       BOLSA LATERAL — EXCLUSIVA FLUJO A (PRODUCTOS FÍSICOS Y KITS)
+  ========================================================== -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+
+  <aside
+    class="cart-drawer"
+    id="cartDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartDrawerTitle"
+    aria-hidden="true"
+  >
+    <div class="cart-drawer-header">
+      <div>
+        <h2 id="cartDrawerTitle">Bolsa de Productos</h2>
+        <p class="cart-drawer-sub">Flujo A · Productos Roma's Beauty &amp; Kits para Alumnas</p>
+      </div>
+      <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="Cerrar bolsa">&times;</button>
+    </div>
+
+    <div class="cart-shipping-banner" id="cartShippingBanner">
+      <p id="cartShippingMessage">¡Te faltan <strong>$75.00 USD</strong> para obtener ENVÍO GRATIS a toda Venezuela!</p>
+      <div class="meter-track meter-track-sm">
+        <div class="meter-fill" id="cartShippingFill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="cart-drawer-body">
+      <div class="cart-items-list" id="cartItemsList"></div>
+
+      <div class="cart-empty-state" id="cartEmptyState">
+        <div class="cart-empty-icon" aria-hidden="true">✦</div>
+        <h3>Tu bolsa de productos está vacía</h3>
+        <p>Explora el catálogo oficial de Medicube o los Kits de Práctica para Alumnas.</p>
+        <div class="cart-empty-actions">
+          <a href="#tienda" class="btn btn-primary btn-sm" data-route="tienda" id="emptyGoShopBtn">Ir a Tienda</a>
+          <a href="#kits" class="btn btn-outline-wine btn-sm" data-route="kits" id="emptyGoKitsBtn">Ver Kits</a>
+        </div>
+      </div>
+
+      <div class="cart-checkout-section" id="cartCheckoutSection" hidden>
+        <div class="checkout-block">
+          <label for="cartCitySelect" class="checkout-block-title">Ciudad de envío (Venezuela)</label>
+          <select id="cartCitySelect" class="styled-select">
+            <option value="Maturín">Maturín — Delivery local ($2.00)</option>
+            <option value="Caracas">Caracas ($5.00)</option>
+            <option value="Valencia">Valencia ($5.00)</option>
+            <option value="Maracay">Maracay ($5.00)</option>
+            <option value="Barquisimeto">Barquisimeto ($5.00)</option>
+            <option value="Puerto La Cruz / Lechería">Puerto La Cruz / Lechería ($5.00)</option>
+            <option value="Maracaibo">Maracaibo ($6.50)</option>
+            <option value="San Cristóbal">San Cristóbal ($6.50)</option>
+            <option value="Mérida">Mérida ($6.50)</option>
+            <option value="Puerto Ordaz">Puerto Ordaz ($6.50)</option>
+            <option value="Otras ciudades">Otras ciudades ($6.50)</option>
+          </select>
+        </div>
+
+        <div class="checkout-block">
+          <label for="couponInput" class="checkout-block-title">Cupón promocional VIP</label>
+          <div class="coupon-input-row">
+            <input type="text" id="couponInput" placeholder="Escribe GLOW15" autocomplete="off" />
+            <button type="button" class="btn btn-wine btn-sm" id="applyCouponBtn">Aplicar</button>
+          </div>
+          <p class="coupon-feedback" id="couponFeedback" aria-live="polite"></p>
+        </div>
+
+        <div class="cart-totals-box">
+          <div class="total-row">
+            <span>Subtotal productos</span>
+            <span id="summarySubtotal">$0.00 USD</span>
+          </div>
+          <div class="total-row discount-row" id="summaryDiscountRow" hidden>
+            <span>Cupón GLOW15 (15% OFF)</span>
+            <span id="summaryDiscount">-$0.00 USD</span>
+          </div>
+          <div class="total-row">
+            <span id="summaryShippingLabel">Envío (Maturín)</span>
+            <span id="summaryShipping">$0.00 USD</span>
+          </div>
+          <div class="total-row total-row-grand">
+            <span>Total a pagar</span>
+            <strong id="summaryTotal">$0.00 USD</strong>
+          </div>
+          <div class="total-row total-row-bs">
+            <span>Referencia en Bolívares (BCV)</span>
+            <strong id="summaryBsTotal">Bs. 0,00</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-drawer-footer" id="cartDrawerFooter" hidden>
+      <button type="button" class="btn btn-primary btn-block" id="proceedCheckoutBtn">
+        Finalizar Compra y Subir Comprobante →
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MODAL DETALLE DE PRODUCTO MEDICUBE
+  ========================================================== -->
+  <div class="modal-overlay" id="productDetailModal" role="dialog" aria-modal="true" aria-labelledby="pdTitle" hidden>
+    <div class="modal-card modal-card-detail">
+      <div class="modal-header">
+        <div>
+          <span class="pill-fuchsia" id="pdBrandCat">Medicube · Skincare Coreano</span>
+          <h3 id="pdTitle">Producto Medicube</h3>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal="productDetailModal" aria-label="Cerrar ficha">&times;</button>
+      </div>
+      <div id="pdContent" class="pd-content"></div>
+      <div class="pd-footer">
+        <div>
+          <strong class="pd-price" id="pdPrice">$0.00 USD</strong>
+          <span class="pd-bs" id="pdBs">Bs. 0,00</span>
+        </div>
+        <button type="button" class="btn btn-primary" id="pdAddBtn">Agregar a la bolsa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL FLUJO A: CHECKOUT PRODUCTOS FÍSICOS Y KITS (SQLITE)
+  ========================================================== -->
+  <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle" hidden>
+    <div class="modal-card modal-card-checkout">
+      <div class="modal-header">
+        <div>
+          <span class="pill-fuchsia">Flujo A · Compra de Productos y Kits</span>
+          <h3 id="checkoutModalTitle">Datos de Envío y Comprobante de Pago</h3>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal="checkoutModal" aria-label="Cerrar checkout">&times;</button>
+      </div>
+
+      <form id="checkoutForm" class="checkout-full-form" novalidate>
+        <div class="checkout-error-banner" id="checkoutErrorBanner" hidden></div>
+        <div class="checkout-order-mini" id="checkoutOrderMini"></div>
+
+        <fieldset class="checkout-fieldset">
+          <legend>1. Datos del cliente</legend>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="coName">Nombre y apellido *</label>
+              <input type="text" id="coName" required placeholder="Ej. Valentina Rodríguez" autocomplete="name" />
+            </div>
+            <div class="form-field">
+              <label for="coIdDoc">Cédula de identidad *</label>
+              <input type="text" id="coIdDoc" required placeholder="Ej. V-26458910" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="coEmail">Correo electrónico *</label>
+              <input type="email" id="coEmail" required placeholder="tu@correo.com" autocomplete="email" />
+            </div>
+            <div class="form-field">
+              <label for="coPhone">Teléfono de contacto *</label>
+              <input type="tel" id="coPhone" required placeholder="0414-0000000" autocomplete="tel" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="checkout-fieldset">
+          <legend>2. Entrega y destino ("¿A dónde enviamos?")</legend>
+          <div class="delivery-modes-grid delivery-modes-2" role="radiogroup">
+            <label class="delivery-mode-card">
+              <input type="radio" name="deliveryMode" value="Envío Nacional / Delivery" checked />
+              <span>
+                <strong>Envío Nacional / Delivery</strong>
+                <small>Cálculo automático por ciudad (Gratis +$75)</small>
+              </span>
+            </label>
+            <label class="delivery-mode-card">
+              <input type="radio" name="deliveryMode" value="Retiro en Tienda" />
+              <span>
+                <strong>Retiro en Tienda</strong>
+                <small>Maturín · Sin costo de envío ($0.00)</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="form-row-2" id="coCityAgencyRow">
+            <div class="form-field">
+              <label for="coCity">Ciudad de envío *</label>
+              <select id="coCity" class="styled-select">
+                <option value="Maturín">Maturín ($2.00)</option>
+                <option value="Caracas">Caracas ($5.00)</option>
+                <option value="Valencia">Valencia ($5.00)</option>
+                <option value="Maracay">Maracay ($5.00)</option>
+                <option value="Barquisimeto">Barquisimeto ($5.00)</option>
+                <option value="Puerto La Cruz / Lechería">Puerto La Cruz / Lechería ($5.00)</option>
+                <option value="Maracaibo">Maracaibo ($6.50)</option>
+                <option value="San Cristóbal">San Cristóbal ($6.50)</option>
+                <option value="Mérida">Mérida ($6.50)</option>
+                <option value="Puerto Ordaz">Puerto Ordaz ($6.50)</option>
+                <option value="Otras ciudades">Otras ciudades ($6.50)</option>
+              </select>
+            </div>
+            <div class="form-field" id="coAgencyField">
+              <label for="coAgency">Agencia / Método de despacho *</label>
+              <select id="coAgency" class="styled-select">
+                <option value="Delivery Maturín">Delivery Maturín</option>
+                <option value="MRW">MRW Asegurado</option>
+                <option value="Zoom">Zoom Asegurado</option>
+                <option value="Tealca">Tealca Asegurado</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="coAddress" id="coAddressLabel">¿A dónde enviamos? (Dirección exacta / Agencia y punto de referencia) *</label>
+            <textarea id="coAddress" rows="2" required placeholder="Ej. Av. Bolívar, C.C. Plaza Mayor, Oficina Zoom / Urb. Las Mercedes, Casa 12..."></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="checkout-fieldset">
+          <legend>3. Método de pago y comprobante ("capture")</legend>
+          <div class="payment-methods-grid" role="radiogroup">
+            <button type="button" class="payment-option is-selected" data-co-payment="Pago Móvil" aria-checked="true">
+              <strong>Pago Móvil</strong><span>Bs. BCV</span>
+            </button>
+            <button type="button" class="payment-option" data-co-payment="Transferencia Bancaria" aria-checked="false">
+              <strong>Transferencia</strong><span>Bancos VE</span>
+            </button>
+            <button type="button" class="payment-option" data-co-payment="Zelle" aria-checked="false">
+              <strong>Zelle</strong><span>USD</span>
+            </button>
+            <button type="button" class="payment-option" data-co-payment="Binance USDT" aria-checked="false">
+              <strong>Binance USDT</strong><span>Pay/TRC20</span>
+            </button>
+          </div>
+
+          <div class="payment-instructions-card" id="coPaymentInstructions"></div>
+
+          <div class="form-field">
+            <label for="coReference">Número de referencia del pago *</label>
+            <input type="text" id="coReference" required placeholder="Ej. 00482916 / ID de transacción" />
+          </div>
+
+          <div class="form-field">
+            <label for="coReceiptFile">Subir comprobante de pago ("capture" JPG, PNG o WEBP) *</label>
+            <div class="upload-dropzone">
+              <input type="file" id="coReceiptFile" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required />
+              <div class="upload-placeholder" id="coUploadPlaceholder">
+                <span class="upload-icon" aria-hidden="true">⬆</span>
+                <strong>Selecciona o arrastra tu comprobante de pago</strong>
+                <small>JPG, PNG o WEBP (máx. 8 MB)</small>
+              </div>
+              <div class="upload-preview" id="coUploadPreview" hidden>
+                <img src="" alt="Vista previa del comprobante" id="coReceiptPreviewImg" />
+                <div>
+                  <strong id="coReceiptFileName">capture.png</strong>
+                  <small>Comprobante cargado y listo</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="checkout-final-bar">
+          <div>
+            <span class="checkout-final-label">Total final a pagar</span>
+            <strong class="checkout-final-usd" id="checkoutFinalUsd">$0.00 USD</strong>
+            <span class="checkout-final-bs" id="checkoutFinalBs">Ref. BCV: Bs. 0,00</span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="submitOrderBtn">Confirmar Compra</button>
+        </div>
+      </form>
+
+      <div class="order-confirmation-view" id="orderConfirmationView" hidden>
+        <div class="confirmation-check-circle" aria-hidden="true">✓</div>
+        <span class="pill-fuchsia">Orden Guardada en SQLite</span>
+        <h3 class="confirmation-title">¡Pedido Confirmado!</h3>
+        <p class="confirmation-sub">
+          Tu orden de Roma's Beauty y tu comprobante fueron registrados. Recuerda escanear el <strong>Código QR Club Glow Blush</strong> incluido en tu paquete al recibirlo.
+        </p>
+        <div class="confirmation-order-number-box">
+          <span>NÚMERO DE ORDEN OFICIAL</span>
+          <strong id="confirmedOrderNumber">RB-2026-0001</strong>
+          <span class="confirmed-status-pill" id="confirmedOrderStatus">Estado: Pago por verificar</span>
+        </div>
+        <div class="confirmation-details-card" id="confirmedOrderDetails"></div>
+        <button type="button" class="btn btn-primary btn-block" data-close-modal="checkoutModal">
+          Seguir Explorando la Tienda
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL FLUJO B: TEMARIO E INSCRIPCIÓN EXCLUSIVA A CURSO (SQLITE)
+  ========================================================== -->
+  <div class="modal-overlay" id="courseEnrollModal" role="dialog" aria-modal="true" aria-labelledby="ceModalTitle" hidden>
+    <div class="modal-card modal-card-checkout">
+      <div class="modal-header">
+        <div>
+          <span class="pill-wine">Flujo B · Matrícula Exclusiva Candy Blush Academy</span>
+          <h3 id="ceModalTitle">Temario e Inscripción al Curso</h3>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal="courseEnrollModal" aria-label="Cerrar inscripción">&times;</button>
+      </div>
+
+      <!-- Ficha del curso + temario + enlace a kits -->
+      <div class="course-modal-brief" id="ceCourseBrief"></div>
+
+      <!-- Formulario de Inscripción Flujo B (sin carrito físico ni envío) -->
+      <form id="courseEnrollForm" class="checkout-full-form" novalidate>
+        <input type="hidden" id="ceCourseId" />
+        <div class="checkout-error-banner" id="ceErrorBanner" hidden></div>
+
+        <fieldset class="checkout-fieldset">
+          <legend>1. Datos de la alumna y cohorte</legend>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="ceName">Nombre y apellido completo *</label>
+              <input type="text" id="ceName" required placeholder="Ej. María Fernanda López" />
+            </div>
+            <div class="form-field">
+              <label for="ceIdDoc">Cédula de identidad *</label>
+              <input type="text" id="ceIdDoc" required placeholder="Ej. V-25123456" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="ceEmail">Correo electrónico *</label>
+              <input type="email" id="ceEmail" required placeholder="alumna@correo.com" />
+            </div>
+            <div class="form-field">
+              <label for="cePhone">Teléfono de contacto *</label>
+              <input type="tel" id="cePhone" required placeholder="0414-0000000" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="ceCity">Ciudad de residencia *</label>
+              <input type="text" id="ceCity" required placeholder="Ej. Maturín / Caracas / Valencia" />
+            </div>
+            <div class="form-field">
+              <label for="ceCohort">Fecha / Cohorte disponible *</label>
+              <select id="ceCohort" class="styled-select" required></select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="checkout-fieldset">
+          <legend>2. Pago de matrícula y comprobante ("capture")</legend>
+          <div class="payment-methods-grid" role="radiogroup">
+            <button type="button" class="payment-option is-selected" data-ce-payment="Pago Móvil" aria-checked="true">
+              <strong>Pago Móvil</strong><span>Bs. BCV</span>
+            </button>
+            <button type="button" class="payment-option" data-ce-payment="Transferencia Bancaria" aria-checked="false">
+              <strong>Transferencia</strong><span>Bancos VE</span>
+            </button>
+            <button type="button" class="payment-option" data-ce-payment="Zelle" aria-checked="false">
+              <strong>Zelle</strong><span>USD</span>
+            </button>
+            <button type="button" class="payment-option" data-ce-payment="Binance USDT" aria-checked="false">
+              <strong>Binance USDT</strong><span>Pay/TRC20</span>
+            </button>
+          </div>
+
+          <div class="payment-instructions-card" id="cePaymentInstructions"></div>
+
+          <div class="form-field">
+            <label for="ceReference">Número de referencia del pago *</label>
+            <input type="text" id="ceReference" required placeholder="Ej. 00912834 / ID de transacción" />
+          </div>
+
+          <div class="form-field">
+            <label for="ceReceiptFile">Subir comprobante de pago ("capture" JPG, PNG o WEBP) *</label>
+            <div class="upload-dropzone">
+              <input type="file" id="ceReceiptFile" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required />
+              <div class="upload-placeholder" id="ceUploadPlaceholder">
+                <span class="upload-icon" aria-hidden="true">⬆</span>
+                <strong>Selecciona o arrastra el capture de tu matrícula</strong>
+                <small>JPG, PNG o WEBP (máx. 8 MB)</small>
+              </div>
+              <div class="upload-preview" id="ceUploadPreview" hidden>
+                <img src="" alt="Vista previa del comprobante de matrícula" id="ceReceiptPreviewImg" />
+                <div>
+                  <strong id="ceReceiptFileName">matricula.png</strong>
+                  <small>Comprobante listo para enviar</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="checkout-final-bar">
+          <div>
+            <span class="checkout-final-label">Matrícula cerrada (Sin costo de envío)</span>
+            <strong class="checkout-final-usd" id="ceFinalUsd">$0.00 USD</strong>
+            <span class="checkout-final-bs" id="ceFinalBs">Ref. BCV: Bs. 0,00</span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="submitCourseBtn">
+            Confirmar Inscripción
+          </button>
+        </div>
+      </form>
+
+      <!-- Confirmación Digital de Matrícula -->
+      <div class="order-confirmation-view" id="courseConfirmationView" hidden>
+        <div class="confirmation-check-circle" aria-hidden="true">✓</div>
+        <span class="pill-wine">Cupo Descontado en SQLite</span>
+        <h3 class="confirmation-title">¡Matrícula Registrada!</h3>
+        <p class="confirmation-sub">
+          Tu cupo en Candy Blush Academy quedó reservado y tu comprobante fue enviado a verificación administrativa.
+        </p>
+        <div class="confirmation-order-number-box">
+          <span>COMPROBANTE DIGITAL DE MATRÍCULA</span>
+          <strong id="confirmedCourseNumber">CBA-2026-0001</strong>
+          <span class="confirmed-status-pill" id="confirmedCourseStatus">Estado: Pago por verificar</span>
+        </div>
+        <div class="confirmation-details-card" id="confirmedCourseDetails"></div>
+        <button type="button" class="btn btn-primary btn-block" data-close-modal="courseEnrollModal">
+          Volver a Candy Blush Academy
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL GUÍA DIGITAL QR (CLUB GLOW BLUSH)
+  ========================================================== -->
+  <div class="modal-overlay" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="pill-wine">Guía Digital · Club Glow Blush</span>
+          <h3 id="guideModalTitle">Protocolo Coreano Medicube (pH Balanceado)</h3>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal="guideModal" aria-label="Cerrar guía">&times;</button>
+      </div>
+      <ol class="guide-steps-list">
+        <li>
+          <strong>Paso 1 · Limpieza equilibrada</strong>
+          <p>Usa <em>PDRN Hydrating Gel Cleanser</em> o <em>Pink Glutathione Foam</em> para limpiar sin resecar la barrera cutánea.</p>
+        </li>
+        <li>
+          <strong>Paso 2 · Tonificación y preparación</strong>
+          <p>Aplica <em>PDRN Pink Cica Soothing Toner</em> o <em>Kojic Acid Turmeric Pads</em> según tu necesidad de calma o luminosidad.</p>
+        </li>
+        <li>
+          <strong>Paso 3 · Sérum concentrado</strong>
+          <p><em>PDRN Pink Peptide Serum</em> para elasticidad o <em>Kojic Acid Turmeric Niacinamide Serum</em> para unificar manchas.</p>
+        </li>
+        <li>
+          <strong>Paso 4 · Sellado tipo Glass Skin</strong>
+          <p>Finaliza con <em>PDRN Pink Collagen Capsule Cream</em> o <em>Collagen Jelly Cream</em> y protector solar en tu rutina AM.</p>
+        </li>
+      </ol>
+      <button type="button" class="btn btn-primary btn-block" data-apply-coupon="GLOW15" data-close-modal="guideModal">
+        Activar Cupón VIP GLOW15 (15% OFF)
+      </button>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

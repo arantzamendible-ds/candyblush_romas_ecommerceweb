@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrativo | Candy Blush &amp; Roma's Beauty</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-blush-soft: #FCECF4;
+      --bg-cream-warm: #FAF4D8;
+      --bg-card-white: #FFFFFF;
+      --brand-raspberry: #B93160;
+      --brand-magenta-cta: #E21B79;
+      --brand-magenta-hover: #C21466;
+      --brand-pink-ribbon: #FF94C8;
+      --brand-burgundy: #710838;
+      --text-primary: #3D1A2B;
+      --text-muted: #7D4F63;
+      --border-soft: #F3D6E4;
+
+      --blush: var(--bg-blush-soft);
+      --fuchsia: var(--brand-magenta-cta);
+      --fuchsia-bright: var(--brand-magenta-cta);
+      --fuchsia-hover: var(--brand-magenta-hover);
+      --wine: var(--brand-burgundy);
+      --cream: var(--bg-cream-warm);
+      --white: var(--bg-card-white);
+      --ink: var(--text-primary);
+      --ink-muted: var(--text-muted);
+      --border-strong: rgba(185, 49, 96, 0.34);
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--blush);
+      min-height: 100vh;
+    }
+
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; }
+
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top right, #f9d8e8 0%, var(--blush) 50%, var(--cream) 100%);
+    }
+
+    .login-card {
+      width: min(440px, 100%);
+      background: var(--white);
+      border-radius: 26px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(109, 14, 54, 0.14);
+      border: 1px solid var(--border-soft);
+    }
+
+    .login-brand { text-align: center; margin-bottom: 24px; }
+    .login-logo-official {
+      height: 58px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 8px;
+    }
+    .login-brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--brand-raspberry);
+      display: block;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .login-card h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--wine);
+      text-align: center;
+    }
+
+    .login-subtitle {
+      margin: 0 0 24px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .field-group label { font-size: 0.82rem; font-weight: 700; color: var(--wine); }
+    .field-group input {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(109, 14, 54, 0.22);
+      font-size: 0.94rem;
+      color: var(--ink);
+      outline: none;
+    }
+    .field-group input:focus {
+      border-color: var(--fuchsia);
+      box-shadow: 0 0 0 3px rgba(194, 39, 104, 0.14);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 12px 22px;
+      border: 1.5px solid transparent;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--fuchsia);
+      color: var(--white);
+      box-shadow: 0 10px 22px rgba(194, 39, 104, 0.24);
+    }
+    .btn-primary:hover { background: var(--fuchsia-hover); transform: translateY(-1px); }
+    .btn-outline-wine { background: var(--white); border-color: var(--wine); color: var(--wine); }
+    .btn-outline-wine:hover { background: var(--wine); color: var(--white); }
+    .btn-sm { padding: 8px 16px; font-size: 0.82rem; }
+    .btn-block { width: 100%; }
+
+    .login-error {
+      background: #fff0f3;
+      color: #b71540;
+      border: 1px solid rgba(183, 21, 64, 0.25);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .back-store-link {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.84rem;
+      color: var(--wine);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .back-store-link:hover { color: var(--fuchsia); text-decoration: underline; }
+
+    /* ---- DASHBOARD ---- */
+    .admin-header {
+      background: var(--wine);
+      color: var(--white);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 8px 24px rgba(109, 14, 54, 0.18);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .admin-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .admin-title-wrap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .admin-title-wrap strong { font-family: var(--font-serif); font-size: 1.5rem; color: var(--cream); }
+    .admin-title-wrap span {
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .admin-user-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .admin-email-pill {
+      font-size: 0.82rem;
+      background: rgba(253, 245, 223, 0.16);
+      color: var(--cream);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .btn-header-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-header-ghost:hover { background: var(--fuchsia); border-color: var(--fuchsia); }
+
+    .dashboard-main { padding: 34px 0 64px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 26px rgba(109, 14, 54, 0.05);
+    }
+    .kpi-card.is-cream { background: var(--cream); }
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .kpi-val { font-family: var(--font-serif); font-size: 1.95rem; font-weight: 700; color: var(--fuchsia); line-height: 1.1; }
+    .kpi-card.is-wine .kpi-val { color: var(--wine); }
+
+    .admin-toolbar {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 18px 22px;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .status-tabs, .kind-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .status-tab, .kind-tab {
+      border: 1.5px solid var(--border-soft);
+      background: var(--blush);
+      color: var(--wine);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+    .kind-tab { background: var(--white); font-size: 0.78rem; padding: 6px 13px; }
+    .tab-count {
+      background: var(--white);
+      color: var(--wine);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+    }
+    .status-tab.is-active { background: var(--fuchsia); border-color: var(--fuchsia); color: var(--white); }
+    .status-tab.is-active .tab-count { background: rgba(255, 255, 255, 0.22); color: var(--white); }
+    .kind-tab.is-active { background: var(--wine); border-color: var(--wine); color: var(--white); }
+
+    .search-box { flex: 1; max-width: 340px; min-width: 220px; }
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--fuchsia); }
+
+    .orders-list { display: grid; gap: 18px; }
+
+    .order-card {
+      background: var(--white);
+      border-radius: 22px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 30px rgba(43, 27, 34, 0.05);
+      overflow: hidden;
+    }
+
+    .order-card-head {
+      background: var(--cream);
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .order-id-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .order-number-badge { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; color: var(--wine); }
+    .kind-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .kind-pill.kind-product { background: var(--blush); color: var(--fuchsia-bright); border: 1px solid rgba(224, 30, 122, 0.25); }
+    .kind-pill.kind-course { background: var(--wine); color: var(--cream); }
+    .order-date-text { font-size: 0.81rem; color: var(--ink-muted); font-weight: 500; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .status-pill[data-status="Pago por verificar"] { background: #FFF0D6; color: #9A5500; border: 1px solid #F2C97D; }
+    .status-pill[data-status="Pago confirmado"] { background: #E7F7EE; color: #13733D; border: 1px solid #9BD9B4; }
+    .status-pill[data-status="Entregado / Completado"] { background: var(--wine); color: var(--white); border: 1px solid var(--wine); }
+
+    .order-card-body {
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr 0.95fr 210px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .detail-block h4 {
+      margin: 0 0 8px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--fuchsia);
+    }
+    .detail-block p { margin: 0 0 5px; font-size: 0.85rem; color: var(--ink); }
+    .detail-muted { color: var(--ink-muted) !important; font-size: 0.8rem !important; }
+
+    .order-items-ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+    .order-items-ul li { background: var(--blush); border-radius: 10px; padding: 8px 11px; font-size: 0.82rem; }
+    .order-items-ul li strong { color: var(--wine); }
+
+    .order-total-amount { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--fuchsia); margin-top: 6px; }
+
+    .receipt-box { border: 1.5px solid var(--border-soft); border-radius: 14px; padding: 10px; background: var(--blush); text-align: center; }
+    .receipt-thumb-btn { border: none; background: transparent; padding: 0; width: 100%; display: block; }
+    .receipt-thumb { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(109, 14, 54, 0.16); background: var(--white); }
+    .receipt-caption { display: block; margin-top: 7px; font-size: 0.76rem; font-weight: 700; color: var(--wine); }
+
+    .order-card-footer {
+      padding: 14px 22px;
+      background: #fffafd;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .workflow-label { font-size: 0.8rem; font-weight: 700; color: var(--wine); }
+    .state-stepper { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .state-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--white);
+      color: var(--wine);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .state-btn:hover { border-color: var(--fuchsia); color: var(--fuchsia); }
+    .state-btn.is-current[data-target-status="Pago por verificar"] { background: #9A5500; border-color: #9A5500; color: var(--white); }
+    .state-btn.is-current[data-target-status="Pago confirmado"] { background: #13733D; border-color: #13733D; color: var(--white); }
+    .state-btn.is-current[data-target-status="Entregado / Completado"] { background: var(--wine); border-color: var(--wine); color: var(--white); }
+
+    .empty-orders { background: var(--white); border-radius: 22px; padding: 56px 24px; text-align: center; border: 1px dashed var(--border-strong); }
+    .empty-orders h3 { margin: 0 0 8px; font-family: var(--font-serif); color: var(--wine); }
+    .empty-orders p { margin: 0; color: var(--ink-muted); font-size: 0.9rem; }
+
+    .lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(43, 27, 34, 0.82); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .lightbox-inner { background: var(--white); border-radius: 20px; padding: 18px; max-width: min(860px, 95vw); max-height: 92vh; display: flex; flex-direction: column; gap: 12px; }
+    .lightbox-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .lightbox-top strong { font-family: var(--font-serif); color: var(--wine); font-size: 1.15rem; }
+    .lightbox-img { max-height: 75vh; max-width: 100%; object-fit: contain; border-radius: 12px; background: #f5f5f5; }
+
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 140; background: var(--wine); color: var(--white); padding: 12px 22px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; box-shadow: 0 14px 32px rgba(43, 27, 34, 0.25); }
+
+    @media (max-width: 1080px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .order-card-body { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .order-card-body { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="./assets/logo-candy-blush-oficial.png" alt="Candy Blush — Logotipo Oficial" class="login-logo-official" />
+        <span class="login-brand-sub">&amp; Roma's Beauty · Admin</span>
+      </div>
+      <h1>Panel Administrativo</h1>
+      <p class="login-subtitle">Inicia sesión para verificar comprobantes de pago y gestionar pedidos e inscripciones en SQLite.</p>
+
+      <div class="login-error" id="loginError" hidden></div>
+
+      <form id="adminLoginForm">
+        <div class="field-group">
+          <label for="adminEmail">Correo de administrador</label>
+          <input type="email" id="adminEmail" required autocomplete="username" placeholder="usuario@correo.com" />
+        </div>
+        <div class="field-group">
+          <label for="adminPassword">Contraseña</label>
+          <input type="password" id="adminPassword" required autocomplete="current-password" placeholder="••••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">
+          Ingresar al Panel
+        </button>
+      </form>
+
+      <a href="/" class="back-store-link">← Volver a la Tienda Candy Blush</a>
+    </div>
+  </section>
+
+  <div id="dashboardView" hidden>
+    <header class="admin-header">
+      <div class="container admin-header-inner">
+        <div class="admin-title-wrap">
+          <strong>Candy Blush &amp; Roma's Beauty</strong>
+          <span>Panel SQLite · Órdenes e Inscripciones</span>
+        </div>
+        <div class="admin-user-bar">
+          <span class="admin-email-pill" id="loggedAdminEmail"></span>
+          <a href="/" class="btn-header-ghost">Ver Tienda</a>
+          <button type="button" class="btn-header-ghost" id="refreshOrdersBtn">Actualizar</button>
+          <button type="button" class="btn-header-ghost" id="logoutBtn">Cerrar Sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <div class="container">
+        <section class="kpi-grid" aria-label="Resumen de órdenes">
+          <article class="kpi-card">
+            <span class="kpi-label">Total Registros</span>
+            <strong class="kpi-val" id="kpiTotal">0</strong>
+          </article>
+          <article class="kpi-card is-cream">
+            <span class="kpi-label">1. Pago por verificar</span>
+            <strong class="kpi-val" id="kpiPorVerificar">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">2. Pago confirmado</span>
+            <strong class="kpi-val" id="kpiConfirmado">0</strong>
+          </article>
+          <article class="kpi-card is-wine">
+            <span class="kpi-label">3. Entregado / Completado</span>
+            <strong class="kpi-val" id="kpiCompletado">0</strong>
+          </article>
+          <article class="kpi-card is-cream">
+            <span class="kpi-label">Ingresos Registrados</span>
+            <strong class="kpi-val" id="kpiRevenue">$0.00</strong>
+          </article>
+        </section>
+
+        <section class="admin-toolbar" aria-label="Filtros de órdenes">
+          <div class="toolbar-row">
+            <div class="status-tabs" role="tablist" aria-label="Filtrar por estado">
+              <button type="button" class="status-tab is-active" data-status-filter="">
+                Todas <span class="tab-count" id="tabCountAll">0</span>
+              </button>
+              <button type="button" class="status-tab" data-status-filter="Pago por verificar">
+                1. Pago por verificar <span class="tab-count" id="tabCountPorVerificar">0</span>
+              </button>
+              <button type="button" class="status-tab" data-status-filter="Pago confirmado">
+                2. Pago confirmado <span class="tab-count" id="tabCountConfirmado">0</span>
+              </button>
+              <button type="button" class="status-tab" data-status-filter="Entregado / Completado">
+                3. Entregado / Completado <span class="tab-count" id="tabCountCompletado">0</span>
+              </button>
+            </div>
+
+            <div class="search-box">
+              <input type="search" id="orderSearchInput" placeholder="Buscar orden, cliente, cédula, ciudad o referencia..." />
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="kind-tabs" role="group" aria-label="Filtrar por tipo de flujo">
+              <button type="button" class="kind-tab is-active" data-kind-filter="">Todos los flujos</button>
+              <button type="button" class="kind-tab" data-kind-filter="product">Flujo A: Productos y Kits (<span id="countFlowProducts">0</span>)</button>
+              <button type="button" class="kind-tab" data-kind-filter="course">Flujo B: Cursos Academy (<span id="countFlowCourses">0</span>)</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="orders-list" id="ordersList" aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+
+  <div class="lightbox" id="receiptLightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada del comprobante" hidden>
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <strong id="lightboxTitle">Comprobante de Pago</strong>
+        <button type="button" class="btn btn-outline-wine btn-sm" id="closeLightboxBtn">Cerrar</button>
+      </div>
+      <img src="" alt="Comprobante de pago ampliado" class="lightbox-img" id="lightboxImg" />
+    </div>
+  </div>
+
+  <div id="adminToastMount"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STATES = ['Pago por verificar', 'Pago confirmado', 'Entregado / Completado'];
+      let activeStatusFilter = '';
+      let activeKindFilter = '';
+      let searchQuery = '';
+
+      function showToast(msg) {
+        const mount = document.getElementById('adminToastMount');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        mount.innerHTML = '';
+        mount.appendChild(el);
+        setTimeout(() => el.remove(), 2800);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      async function checkAuth() {
+        try {
+          const res = await fetch('/api/admin/me');
+          if (res.ok) {
+            const data = await res.json();
+            showDashboard(data.email);
+            await loadOrders();
+          } else {
+            showLogin();
+          }
+        } catch (_) {
+          showLogin();
+        }
+      }
+
+      function showLogin() {
+        document.getElementById('loginScreen').hidden = false;
+        document.getElementById('dashboardView').hidden = true;
+      }
+
+      function showDashboard(email) {
+        document.getElementById('loginScreen').hidden = true;
+        document.getElementById('dashboardView').hidden = false;
+        document.getElementById('loggedAdminEmail').textContent = email;
+      }
+
+      async function loadOrders() {
+        const params = new URLSearchParams();
+        if (activeStatusFilter) params.set('status', activeStatusFilter);
+        if (activeKindFilter) params.set('kind', activeKindFilter);
+        if (searchQuery) params.set('q', searchQuery);
+
+        const res = await fetch(`/api/admin/orders?${params.toString()}`);
+        if (res.status === 401) {
+          showLogin();
+          return;
+        }
+        const data = await res.json();
+        if (!data.ok) return;
+
+        const c = data.counts || {};
+        document.getElementById('kpiTotal').textContent = c.all ?? 0;
+        document.getElementById('kpiPorVerificar').textContent = c['Pago por verificar'] ?? 0;
+        document.getElementById('kpiConfirmado').textContent = c['Pago confirmado'] ?? 0;
+        document.getElementById('kpiCompletado').textContent = c['Entregado / Completado'] ?? 0;
+        document.getElementById('kpiRevenue').textContent = `$${Number(data.total_revenue_usd || 0).toFixed(2)}`;
+
+        document.getElementById('tabCountAll').textContent = c.all ?? 0;
+        document.getElementById('tabCountPorVerificar').textContent = c['Pago por verificar'] ?? 0;
+        document.getElementById('tabCountConfirmado').textContent = c['Pago confirmado'] ?? 0;
+        document.getElementById('tabCountCompletado').textContent = c['Entregado / Completado'] ?? 0;
+        document.getElementById('countFlowProducts').textContent = c.products_count ?? 0;
+        document.getElementById('countFlowCourses').textContent = c.courses_count ?? 0;
+
+        renderOrders(data.orders || []);
+      }
+
+      function renderOrders(orders) {
+        const container = document.getElementById('ordersList');
+        if (!orders.length) {
+          container.innerHTML = `
+            <div class="empty-orders">
+              <h3>No hay registros para mostrar</h3>
+              <p>${activeStatusFilter ? `No existen registros en el estado "${escapeHtml(activeStatusFilter)}" por el momento.` : 'Las nuevas compras de Roma\'s Beauty e inscripciones de Candy Blush Academy aparecerán aquí.'}</p>
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = orders.map((order) => {
+          const isCourse = order.order_kind === 'course';
+          const itemsHtml = (order.items || []).map((it) => {
+            const typeBadge = it.type === 'course' ? 'Academy' : (it.brand || "Roma's Beauty");
+            const studentNote = it.student
+              ? `<br/><span class="detail-muted">Alumna: ${escapeHtml(it.student.name)}${it.student.cohort ? ` · Cohorte: ${escapeHtml(it.student.cohort)}` : ''}${it.student.campus ? ` · Sede: ${escapeHtml(it.student.campus)}` : ''}</span>`
+              : '';
+            return `
+              <li>
+                <strong>[${escapeHtml(typeBadge)}]</strong> ${escapeHtml(it.title)} ×${it.qty} — <strong>$${Number(it.line_total || it.price * it.qty).toFixed(2)} USD</strong>
+                ${studentNote}
+              </li>`;
+          }).join('');
+
+          const stateBtnsHtml = STATES.map((st, idx) => `
+            <button
+              type="button"
+              class="state-btn ${order.status === st ? 'is-current' : ''}"
+              data-order-id="${order.id}"
+              data-target-status="${st}"
+              aria-pressed="${order.status === st}"
+            >
+              ${idx + 1}. ${st}
+            </button>
+          `).join('');
+
+          const couponLine = order.coupon_code
+            ? `<p class="detail-muted">Cupón ${escapeHtml(order.coupon_code)}: -$${Number(order.discount_usd).toFixed(2)} USD</p>`
+            : '';
+
+          const showBs = order.payment_method === 'Pago Móvil' || order.payment_method === 'Transferencia Bancaria';
+          const bsLine = showBs
+            ? `<p class="detail-muted">Ref. BCV: Bs. ${Number(order.total_bs).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>`
+            : '';
+
+          const idDocLine = order.customer_id_doc
+            ? `<p class="detail-muted">🪪 C.I.: ${escapeHtml(order.customer_id_doc)}</p>`
+            : '';
+
+          return `
+            <article class="order-card" data-order-row="${order.id}">
+              <div class="order-card-head">
+                <div class="order-id-group">
+                  <span class="order-number-badge">${escapeHtml(order.order_number)}</span>
+                  <span class="kind-pill ${isCourse ? 'kind-course' : 'kind-product'}">
+                    ${isCourse ? 'Flujo B · Inscripción Curso' : 'Flujo A · Productos / Kits'}
+                  </span>
+                  <span class="order-date-text">📅 ${escapeHtml(order.created_at)}</span>
+                </div>
+                <span class="status-pill" data-status="${escapeHtml(order.status)}">
+                  Estado: ${escapeHtml(order.status)}
+                </span>
+              </div>
+
+              <div class="order-card-body">
+                <div class="detail-block">
+                  <h4>${isCourse ? 'Alumna y Cohorte' : 'Cliente y Destino'}</h4>
+                  <p><strong>${escapeHtml(order.customer_name)}</strong></p>
+                  ${idDocLine}
+                  <p class="detail-muted">✉ ${escapeHtml(order.customer_email)}</p>
+                  <p class="detail-muted">📞 ${escapeHtml(order.customer_phone)}</p>
+                  <p style="margin-top:10px;"><strong>Modalidad:</strong> ${escapeHtml(order.delivery_mode)}</p>
+                  <p><strong>Ciudad:</strong> ${escapeHtml(order.delivery_city)}</p>
+                  <p><strong>${isCourse ? 'Detalle:' : '¿A dónde?:'}</strong> ${escapeHtml(order.delivery_address)}</p>
+                </div>
+
+                <div class="detail-block">
+                  <h4>${isCourse ? 'Curso Inscrito' : 'Productos / Kits Comprados'}</h4>
+                  <ul class="order-items-ul">${itemsHtml}</ul>
+                </div>
+
+                <div class="detail-block">
+                  <h4>Pago y Totales</h4>
+                  <p><strong>Método:</strong> ${escapeHtml(order.payment_method)}</p>
+                  <p><strong>Referencia:</strong> <code>${escapeHtml(order.payment_reference)}</code></p>
+                  <p class="detail-muted">Subtotal: $${Number(order.subtotal_usd).toFixed(2)} · Envío: ${Number(order.shipping_usd) === 0 ? 'GRATIS / $0.00' : '$' + Number(order.shipping_usd).toFixed(2)}</p>
+                  ${couponLine}
+                  <div class="order-total-amount">$${Number(order.total_usd).toFixed(2)} USD</div>
+                  ${bsLine}
+                </div>
+
+                <div class="receipt-box">
+                  <button
+                    type="button"
+                    class="receipt-thumb-btn"
+                    data-open-receipt="${escapeHtml(order.receipt_path)}"
+                    data-receipt-title="${escapeHtml(order.order_number)} — ${escapeHtml(order.payment_method)} (Ref: ${escapeHtml(order.payment_reference)})"
+                  >
+                    <img src="${escapeHtml(order.receipt_path)}" alt="Comprobante de pago orden ${escapeHtml(order.order_number)}" class="receipt-thumb" />
+                    <span class="receipt-caption">🔍 Ver capture completo</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="order-card-footer">
+                <span class="workflow-label">Actualizar estado en SQLite:</span>
+                <div class="state-stepper">${stateBtnsHtml}</div>
+              </div>
+            </article>`;
+        }).join('');
+      }
+
+      async function updateStatus(orderId, newStatus) {
+        const res = await fetch(`/api/admin/orders/${orderId}/status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus }),
+        });
+        if (res.status === 401) {
+          showLogin();
+          return;
+        }
+        const data = await res.json();
+        if (data.ok) {
+          showToast(`✓ Orden ${data.order.order_number} actualizada a "${newStatus}"`);
+          await loadOrders();
+        } else {
+          showToast(data.error || 'No se pudo actualizar el estado.');
+        }
+      }
+
+      document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById('loginError');
+        const btn = document.getElementById('loginSubmitBtn');
+        errBox.hidden = true;
+        btn.disabled = true;
+        btn.textContent = 'Verificando...';
+
+        try {
+          const email = document.getElementById('adminEmail').value.trim();
+          const password = document.getElementById('adminPassword').value;
+          const res = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password }),
+          });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            showDashboard(data.email);
+            await loadOrders();
+          } else {
+            errBox.textContent = data.error || 'Credenciales inválidas.';
+            errBox.hidden = false;
+          }
+        } catch (_) {
+          errBox.textContent = 'Error de conexión con el servidor local.';
+          errBox.hidden = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Ingresar al Panel';
+        }
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        await fetch('/api/admin/logout', { method: 'POST' });
+        document.getElementById('adminPassword').value = '';
+        showLogin();
+      });
+
+      document.getElementById('refreshOrdersBtn').addEventListener('click', () => {
+        loadOrders();
+        showToast('Lista actualizada desde SQLite');
+      });
+
+      document.querySelectorAll('[data-status-filter]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeStatusFilter = tab.dataset.statusFilter;
+          document.querySelectorAll('[data-status-filter]').forEach((t) => t.classList.toggle('is-active', t === tab));
+          loadOrders();
+        });
+      });
+
+      document.querySelectorAll('[data-kind-filter]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeKindFilter = tab.dataset.kindFilter;
+          document.querySelectorAll('[data-kind-filter]').forEach((t) => t.classList.toggle('is-active', t === tab));
+          loadOrders();
+        });
+      });
+
+      let searchTimer = null;
+      document.getElementById('orderSearchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim();
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(loadOrders, 220);
+      });
+
+      document.addEventListener('click', (e) => {
+        const stateBtn = e.target.closest('[data-target-status]');
+        if (stateBtn) {
+          updateStatus(stateBtn.dataset.orderId, stateBtn.dataset.targetStatus);
+          return;
+        }
+        const receiptBtn = e.target.closest('[data-open-receipt]');
+        if (receiptBtn) {
+          document.getElementById('lightboxImg').src = receiptBtn.dataset.openReceipt;
+          document.getElementById('lightboxTitle').textContent = receiptBtn.dataset.receiptTitle;
+          document.getElementById('receiptLightbox').hidden = false;
+        }
+      });
+
+      document.getElementById('closeLightboxBtn').addEventListener('click', () => {
+        document.getElementById('receiptLightbox').hidden = true;
+      });
+      document.getElementById('receiptLightbox').addEventListener('click', (e) => {
+        if (e.target.id === 'receiptLightbox') document.getElementById('receiptLightbox').hidden = true;
+      });
+
+      checkAuth();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+Guarda aquí tus imágenes antes de ejecutar el prompt en Antigravity (opcional pero recomendado):
+- logo-candyblush.png (El logotipo de Candy Blush)
+- hero-dalinda.jpg (Foto principal de Dalinda Guzmán / skincare)
+- curso-automaquillaje.jpg (Foto del curso de automaquillaje)
+- producto-skincare.jpg (Foto de productos de skincare)
+
+Antigravity leerá automáticamente todas las imágenes que coloques en esta carpeta /assets.

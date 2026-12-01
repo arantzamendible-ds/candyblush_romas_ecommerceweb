@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{candyblush.db,catalog-extra.json,server.py,uploads/receipts/**}",
+      "excludeFiles": "{assets/**,assets-medicube/**,assets-marcas/**,assets-perfumeria/**,assets avance de marcas/**,docs/**,**/*.docx,**/*.pdf}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/uploads/receipts/(.*)", "destination": "/api/index" },
+    { "source": "/candyblush.db", "destination": "/api/index" },
+    { "source": "/server.py", "destination": "/api/index" },
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/admin/", "destination": "/admin.html" }
+  ]
+}

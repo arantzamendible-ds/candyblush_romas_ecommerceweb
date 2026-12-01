@@ -1,0 +1,2 @@
+# Candy Blush & Roma's Beauty utiliza únicamente la biblioteca estándar de Python
+# (sqlite3, http.server, json, hmac, hashlib, email) — cero dependencias externas.
