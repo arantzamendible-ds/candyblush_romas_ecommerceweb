@@ -21,7 +21,7 @@
         "Fórmula suave apta para pieles sensibles sin sensación grasosa."
       ],
       "usage": "Desliza suavemente sobre rostro, ojos y labios hasta retirar por completo el maquillaje.",
-      "asset": "./assets-marcas/zoah-01-toallas-desmaquillantes.png"
+      "asset": "/assets-marcas/zoah-01-toallas-desmaquillantes.png"
     },
     {
       "id": "zoah-2",
@@ -44,7 +44,7 @@
         "Con niacinamida para ayudar a unificar el tono."
       ],
       "usage": "Humedece la barra, forma espuma suave y masajea rostro o cuerpo antes de enjuagar con agua.",
-      "asset": "./assets-marcas/zoah-02-barra-limpiadora.png"
+      "asset": "/assets-marcas/zoah-02-barra-limpiadora.png"
     },
     {
       "id": "zoah-3",
@@ -63,7 +63,7 @@
         "Controla el frizz y deja acabado luminoso."
       ],
       "usage": "Pulveriza de medios a puntas sobre el cabello húmedo o seco antes de usar secador o plancha.",
-      "asset": "./assets-marcas/zoah-03-thermo-glow.jpg"
+      "asset": "/assets-marcas/zoah-03-thermo-glow.jpg"
     },
     {
       "id": "zoah-4",
@@ -86,7 +86,7 @@
         "Deja la piel fresca, limpia y preparada para tu rutina."
       ],
       "usage": "Impregna un disco de algodón y pásalo suavemente por rostro, ojos y cuello mañana y noche.",
-      "asset": "./assets-marcas/zoah-04-agua-micelar.png"
+      "asset": "/assets-marcas/zoah-04-agua-micelar.png"
     },
     {
       "id": "zoah-5",
@@ -109,7 +109,7 @@
         "Ayuda a prolongar la frescura de tu rutina diaria."
       ],
       "usage": "Rocía uniformemente a 15–20 cm del rostro con los ojos cerrados cuantas veces lo necesites.",
-      "asset": "./assets-marcas/zoah-05-bruma-facial.jpg"
+      "asset": "/assets-marcas/zoah-05-bruma-facial.jpg"
     },
     {
       "id": "zoah-6",
@@ -132,7 +132,7 @@
         "Hidratación ligera que absorbe rápido sin dejar residuo."
       ],
       "usage": "Aplica 3 a 4 gotas sobre la piel limpia antes de tu crema hidratante y protector solar.",
-      "asset": "./assets-marcas/zoah-06-serum-antioxidante.png"
+      "asset": "/assets-marcas/zoah-06-serum-antioxidante.png"
     },
     {
       "id": "zoah-7",
@@ -153,7 +153,7 @@
         "Ayuda a desinflamar y renovar la zona afectada."
       ],
       "usage": "Aplica una pequeña gota directamente sobre la imperfección limpia por la noche (usa SPF de día).",
-      "asset": "./assets-marcas/zoah-07-gel-acne.png"
+      "asset": "/assets-marcas/zoah-07-gel-acne.png"
     },
     {
       "id": "zoah-8",
@@ -176,7 +176,7 @@
         "Niacinamida para cuidar el tono y la barrera cutánea."
       ],
       "usage": "Aplica generosamente cada mañana 15 minutos antes de la exposición solar y reaplica cada 2–3 horas.",
-      "asset": "./assets-marcas/zoah-08-pantalla-solar.png"
+      "asset": "/assets-marcas/zoah-08-pantalla-solar.png"
     },
     {
       "id": "zoah-9",
@@ -198,7 +198,7 @@
         "Textura confortable para uso diario."
       ],
       "usage": "Aplica sobre rostro y cuello limpios mañana y noche; acompaña con protector solar durante el día.",
-      "asset": "./assets-marcas/zoah-09-crema-aclarante.jpg"
+      "asset": "/assets-marcas/zoah-09-crema-aclarante.jpg"
     },
     {
       "id": "zoah-10",
@@ -217,7 +217,7 @@
         "Facilita el desenredo y aporta brillo saludable."
       ],
       "usage": "Aplica sobre el cabello limpio y húmedo de medios a puntas, deja actuar 5–10 minutos y enjuaga.",
-      "asset": "./assets-marcas/zoah-10-glow-mask-capilar.jpg"
+      "asset": "/assets-marcas/zoah-10-glow-mask-capilar.jpg"
     },
     {
       "id": "zoah-11",
@@ -236,7 +236,7 @@
         "Ayuda a mantener la piel corporal flexible y suave."
       ],
       "usage": "Masajea diariamente con movimientos circulares en abdomen, piernas, caderas y brazos.",
-      "asset": "./assets-marcas/zoah-11-crema-corporal-estrias.png"
+      "asset": "/assets-marcas/zoah-11-crema-corporal-estrias.png"
     },
     {
       "id": "barunu-1",
@@ -259,7 +259,7 @@
         "Fórmula ligera no grasa apta para rostro y cuerpo."
       ],
       "usage": "Aplica una capa generosa sobre la zona deseada limpia tantas veces como necesites.",
-      "asset": "./assets-marcas/barunu-01-gel-aloe-vera.jpg"
+      "asset": "/assets-marcas/barunu-01-gel-aloe-vera.jpg"
     },
     {
       "id": "barunu-2",
@@ -281,7 +281,7 @@
         "Protege contra rayos UVA/UVB mientras calma con aloe vera."
       ],
       "usage": "Aplica generosamente al finalizar tu rutina matutina y reaplica cada 2–3 horas.",
-      "asset": "./assets-marcas/barunu-02-sunscreen-spf50.jpg"
+      "asset": "/assets-marcas/barunu-02-sunscreen-spf50.jpg"
     },
     {
       "id": "barunu-3",
@@ -304,7 +304,7 @@
         "Ideal para todo tipo de piel, incluso sensible."
       ],
       "usage": "Aplica con algodón o con las palmas limpias sobre rostro y cuello mañana y noche.",
-      "asset": "./assets-marcas/barunu-03-tonico-sabila.png"
+      "asset": "/assets-marcas/barunu-03-tonico-sabila.png"
     },
     {
       "id": "barunu-4",
@@ -326,7 +326,7 @@
         "Ayuda a retener la humedad sin sensación pesada."
       ],
       "usage": "Aplica cada noche sobre rostro y cuello limpios después de tu tónico o sérum.",
-      "asset": "./assets-marcas/barunu-04-crema-noche.png"
+      "asset": "/assets-marcas/barunu-04-crema-noche.png"
     },
     {
       "id": "barunu-5",
@@ -348,7 +348,7 @@
         "Acción antioxidante e hidratación prolongada."
       ],
       "usage": "Aplica mañana y noche con suaves masajes ascendentes en rostro y cuello.",
-      "asset": "./assets-marcas/barunu-05-crema-antiedad.jpg"
+      "asset": "/assets-marcas/barunu-05-crema-antiedad.jpg"
     },
     {
       "id": "maybelline-1",
@@ -372,7 +372,7 @@
         "Larga duración resistente al ritmo diario."
       ],
       "usage": "Desliza el cepillo desde la raíz hasta las puntas en movimiento zigzag y repite para mayor intensidad.",
-      "asset": "./assets-marcas/maybelline-01-colossal-mascara.png"
+      "asset": "/assets-marcas/maybelline-01-colossal-mascara.png"
     },
     {
       "id": "maybelline-2",
@@ -394,7 +394,7 @@
         "Cobertura modulable con textura ligera y confortable."
       ],
       "usage": "Difumina con esponja húmeda o brocha desde el centro del rostro hacia afuera sobre piel preparada.",
-      "asset": "./assets-marcas/maybelline-02-fit-me-foundation.png"
+      "asset": "/assets-marcas/maybelline-02-fit-me-foundation.png"
     },
     {
       "id": "maybelline-3",
@@ -418,7 +418,7 @@
         "Ideal para técnica baking o matificado ligero diario."
       ],
       "usage": "Aplica con brocha suelta o borla en zona T y contorno de ojos para sellar tu maquillaje.",
-      "asset": "./assets-marcas/maybelline-03-fit-me-loose-powder.jpg"
+      "asset": "/assets-marcas/maybelline-03-fit-me-loose-powder.jpg"
     },
     {
       "id": "bc-1",
@@ -442,7 +442,7 @@
         "Acabado mate luminoso perfecto para fotografías."
       ],
       "usage": "Presiona suavemente con borla o brocha sobre corrector y zona T y retira el exceso.",
-      "asset": "./assets-marcas/beauty-creations-01-sweetheart-powder.jpg"
+      "asset": "/assets-marcas/beauty-creations-01-sweetheart-powder.jpg"
     },
     {
       "id": "aria-1",
@@ -465,7 +465,7 @@
         "Formato compacto ideal para llevar en la cartera."
       ],
       "usage": "Aplica con borla o brocha sobre el rostro limpio o sobre tu base para sellar y retocar.",
-      "asset": "./assets-marcas/aria-01-polvo-compacto.jpg"
+      "asset": "/assets-marcas/aria-01-polvo-compacto.jpg"
     },
     {
       "id": "aria-2",
@@ -489,7 +489,7 @@
         "Versátil para corregir, iluminar o usar en todo el rostro."
       ],
       "usage": "Aplica pequeños puntos en ojeras e imperfecciones y difumina a toques con esponja húmeda.",
-      "asset": "./assets-marcas/aria-02-full-face-corrector.jpg"
+      "asset": "/assets-marcas/aria-02-full-face-corrector.jpg"
     },
     {
       "id": "aria-3",
@@ -513,7 +513,7 @@
         "Ideal solo o sobre tu delineador labial favorito."
       ],
       "usage": "Desliza el aplicador directamente sobre los labios limpios o sobre tu labial.",
-      "asset": "./assets-marcas/aria-03-lip-gloss.jpg"
+      "asset": "/assets-marcas/aria-03-lip-gloss.jpg"
     },
     {
       "id": "got2b-1",
@@ -532,7 +532,7 @@
         "Apto para peinados pulidos y cejas laminadas."
       ],
       "usage": "Aplica una mínima cantidad con cepillo spoolie en cejas o con los dedos sobre el cabello.",
-      "asset": "./assets-marcas/got2b-01-spiking-glue.png"
+      "asset": "/assets-marcas/got2b-01-spiking-glue.png"
     },
     {
       "id": "eos-1",
@@ -551,7 +551,7 @@
         "Aroma dulce envolvente ideal para layering con tus perfumes."
       ],
       "usage": "Aplica generosamente sobre la piel corporal limpia después de la ducha.",
-      "asset": "./assets-marcas/eos-01-vanilla-cashmere-lotion.png"
+      "asset": "/assets-marcas/eos-01-vanilla-cashmere-lotion.png"
     },
     {
       "id": "aoa-1",
@@ -573,7 +573,7 @@
         "Ayuda a controlar brillos en zona T."
       ],
       "usage": "Aplica una pequeña cantidad presionando en zona T y mejillas antes de tu base.",
-      "asset": "./assets-marcas/aoa-01-pore-filling-primer.jpg"
+      "asset": "/assets-marcas/aoa-01-pore-filling-primer.jpg"
     },
     {
       "id": "aoa-2",
@@ -597,7 +597,7 @@
         "Ideal para acabado natural tipo aerógrafo."
       ],
       "usage": "Humedécela con agua, retira el exceso y difumina tu base o corrector a suaves toques.",
-      "asset": "./assets-marcas/aoa-02-paw-paw-blenders.jpg"
+      "asset": "/assets-marcas/aoa-02-paw-paw-blenders.jpg"
     },
     {
       "id": "aoa-3",
@@ -621,7 +621,7 @@
         "Fácil aplicación sin apelmazar."
       ],
       "usage": "Aplica desde la base de las pestañas hacia las puntas con movimientos suaves.",
-      "asset": "./assets-marcas/aoa-03-fat-lash-mascara.png"
+      "asset": "/assets-marcas/aoa-03-fat-lash-mascara.png"
     },
     {
       "id": "aoa-4",
@@ -645,7 +645,7 @@
         "Alta pigmentación modulable y fácil de difuminar."
       ],
       "usage": "Aplica primero el rubor en crema con esponja o brocha y sella encima con el rubor en polvo.",
-      "asset": "./assets-marcas/aoa-04-petal-pop-blush.png"
+      "asset": "/assets-marcas/aoa-04-petal-pop-blush.png"
     },
     {
       "id": "aoa-5",
@@ -669,7 +669,7 @@
         "Fácil aplicación a lo largo de la banda."
       ],
       "usage": "Aplica una línea fina en la banda de la pestaña, espera 20–30 segundos y coloca pegada a tus pestañas.",
-      "asset": "./assets-marcas/aoa-05-lash-adhesive.jpg"
+      "asset": "/assets-marcas/aoa-05-lash-adhesive.jpg"
     }
   ],
   "perfumeria": [
@@ -682,7 +682,7 @@
       "price": 20,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/adidas-pure-game.png"
+      "asset": "/assets-perfumeria/adidas-pure-game.png"
     },
     {
       "id": "perf-21",
@@ -693,7 +693,7 @@
       "price": 55,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/afnan-supremacy-noir.png"
+      "asset": "/assets-perfumeria/afnan-supremacy-noir.png"
     },
     {
       "id": "perf-24",
@@ -704,7 +704,7 @@
       "price": 35,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/antonio-banderas-blue-seduction-men.png"
+      "asset": "/assets-perfumeria/antonio-banderas-blue-seduction-men.png"
     },
     {
       "id": "perf-7",
@@ -715,7 +715,7 @@
       "price": 45,
       "isPerfume": true,
       "perfumeLine": "Dama",
-      "asset": "./assets-perfumeria/antonio-banderas-blue-seduction-woman.png"
+      "asset": "/assets-perfumeria/antonio-banderas-blue-seduction-woman.png"
     },
     {
       "id": "perf-26",
@@ -726,7 +726,7 @@
       "price": 70,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/armaf-club-de-nuit-intense-man.png"
+      "asset": "/assets-perfumeria/armaf-club-de-nuit-intense-man.png"
     },
     {
       "id": "perf-10",
@@ -737,7 +737,7 @@
       "price": 70,
       "isPerfume": true,
       "perfumeLine": "Dama",
-      "asset": "./assets-perfumeria/armaf-club-de-nuit-maleka.png"
+      "asset": "/assets-perfumeria/armaf-club-de-nuit-maleka.png"
     },
     {
       "id": "perf-11",
@@ -748,7 +748,7 @@
       "price": 70,
       "isPerfume": true,
       "perfumeLine": "Unisex / Dama",
-      "asset": "./assets-perfumeria/armaf-club-de-nuit-milestone.png"
+      "asset": "/assets-perfumeria/armaf-club-de-nuit-milestone.png"
     },
     {
       "id": "perf-27",
@@ -759,7 +759,7 @@
       "price": 70,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/armaf-club-de-nuit-sillage.png"
+      "asset": "/assets-perfumeria/armaf-club-de-nuit-sillage.png"
     },
     {
       "id": "perf-25",
@@ -770,7 +770,7 @@
       "price": 70,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/armaf-club-de-nuit-urban-man.png"
+      "asset": "/assets-perfumeria/armaf-club-de-nuit-urban-man.png"
     },
     {
       "id": "perf-16",
@@ -781,7 +781,7 @@
       "price": 55,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/armaf-odyssey-homme-white.jpg"
+      "asset": "/assets-perfumeria/armaf-odyssey-homme-white.jpg"
     },
     {
       "id": "perf-15",
@@ -792,7 +792,7 @@
       "price": 45,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/armaf-odyssey-mandarin-sky.png"
+      "asset": "/assets-perfumeria/armaf-odyssey-mandarin-sky.png"
     },
     {
       "id": "perf-2",
@@ -803,7 +803,7 @@
       "price": 40,
       "isPerfume": true,
       "perfumeLine": "Dama",
-      "asset": "./assets-perfumeria/fragrance-world-flaunt-rouge.png"
+      "asset": "/assets-perfumeria/fragrance-world-flaunt-rouge.png"
     },
     {
       "id": "perf-18",
@@ -814,7 +814,7 @@
       "price": 25,
       "isPerfume": true,
       "perfumeLine": "Caballero / Unisex",
-      "asset": "./assets-perfumeria/fragrance-world-la-santo-orchid.png"
+      "asset": "/assets-perfumeria/fragrance-world-la-santo-orchid.png"
     },
     {
       "id": "perf-1",
@@ -825,7 +825,7 @@
       "price": 50,
       "isPerfume": true,
       "perfumeLine": "Dama",
-      "asset": "./assets-perfumeria/grandeur-flare-pour-femme.png"
+      "asset": "/assets-perfumeria/grandeur-flare-pour-femme.png"
     },
     {
       "id": "perf-3",
@@ -836,7 +836,7 @@
       "price": 45,
       "isPerfume": true,
       "perfumeLine": "Dama",
-      "asset": "./assets-perfumeria/grandeur-pink-aura.jpg"
+      "asset": "/assets-perfumeria/grandeur-pink-aura.jpg"
     },
     {
       "id": "perf-8",
@@ -847,7 +847,7 @@
       "price": 40,
       "isPerfume": true,
       "perfumeLine": "Dama",
-      "asset": "./assets-perfumeria/guess-seductive.jpg"
+      "asset": "/assets-perfumeria/guess-seductive.jpg"
     },
     {
       "id": "perf-5",
@@ -858,7 +858,7 @@
       "price": 120,
       "isPerfume": true,
       "perfumeLine": "Dama",
-      "asset": "./assets-perfumeria/lancome-la-vie-est-belle.jpg"
+      "asset": "/assets-perfumeria/lancome-la-vie-est-belle.jpg"
     },
     {
       "id": "perf-28",
@@ -869,7 +869,7 @@
       "price": 80,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/lattafa-asad-collection.png"
+      "asset": "/assets-perfumeria/lattafa-asad-collection.png"
     },
     {
       "id": "perf-12",
@@ -880,7 +880,7 @@
       "price": 55,
       "isPerfume": true,
       "perfumeLine": "Dama",
-      "asset": "./assets-perfumeria/lattafa-yara-collection.png"
+      "asset": "/assets-perfumeria/lattafa-yara-collection.png"
     },
     {
       "id": "perf-4",
@@ -891,7 +891,7 @@
       "price": 40,
       "isPerfume": true,
       "perfumeLine": "Dama",
-      "asset": "./assets-perfumeria/maison-alhambra-glacier-bella.png"
+      "asset": "/assets-perfumeria/maison-alhambra-glacier-bella.png"
     },
     {
       "id": "perf-6",
@@ -902,7 +902,7 @@
       "price": 50,
       "isPerfume": true,
       "perfumeLine": "Dama",
-      "asset": "./assets-perfumeria/maison-alhambra-philos-rosso.png"
+      "asset": "/assets-perfumeria/maison-alhambra-philos-rosso.png"
     },
     {
       "id": "perf-17",
@@ -913,7 +913,7 @@
       "price": 30,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/maison-alhambra-victorioso.png"
+      "asset": "/assets-perfumeria/maison-alhambra-victorioso.png"
     },
     {
       "id": "perf-13",
@@ -924,7 +924,7 @@
       "price": 40,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/nautica-voyage.png"
+      "asset": "/assets-perfumeria/nautica-voyage.png"
     },
     {
       "id": "perf-14",
@@ -935,7 +935,7 @@
       "price": 40,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/nautica-voyage-sport.png"
+      "asset": "/assets-perfumeria/nautica-voyage-sport.png"
     },
     {
       "id": "perf-19",
@@ -946,7 +946,7 @@
       "price": 30,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/volare-alloy.png"
+      "asset": "/assets-perfumeria/volare-alloy.png"
     },
     {
       "id": "perf-22",
@@ -957,7 +957,7 @@
       "price": 40,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/volare-portrait-blue.png"
+      "asset": "/assets-perfumeria/volare-portrait-blue.png"
     },
     {
       "id": "perf-23",
@@ -968,7 +968,7 @@
       "price": 25,
       "isPerfume": true,
       "perfumeLine": "Caballero",
-      "asset": "./assets-perfumeria/volare-reload-gold.png"
+      "asset": "/assets-perfumeria/volare-reload-gold.png"
     },
     {
       "id": "perf-9",
@@ -979,7 +979,7 @@
       "price": 50,
       "isPerfume": true,
       "perfumeLine": "Dama",
-      "asset": "./assets-perfumeria/zakat-parfum.png"
+      "asset": "/assets-perfumeria/zakat-parfum.png"
     }
   ]
 }

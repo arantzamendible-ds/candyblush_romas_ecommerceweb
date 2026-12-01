@@ -48,7 +48,7 @@
         'Ácido hialurónico y albahaca sagrada para hidratar y calmar piel sensible sin sensación pegajosa.',
       ],
       usage: 'Aplica 2 a 3 gotas mañana y noche después del tónico, dando suaves toques hasta absorber.',
-      asset: './assets-medicube/med-01-pdrn-pink-peptide-serum.jpg',
+      asset: '/assets-medicube/med-01-pdrn-pink-peptide-serum.jpg',
     },
     {
       id: 'med-2',
@@ -68,7 +68,7 @@
         'Hidratación de larga duración ideal para pieles opacas o deshidratadas.',
       ],
       usage: 'Coloca sobre el rostro limpio durante 3–4 horas o durante la noche hasta que se vuelva transparente.',
-      asset: './assets-medicube/med-02-pdrn-pink-collagen-gel-mask.png',
+      asset: '/assets-medicube/med-02-pdrn-pink-collagen-gel-mask.png',
     },
     {
       id: 'med-3',
@@ -88,7 +88,7 @@
         'Vitamina E y Bisabolol para confort inmediato y acabado jugoso.',
       ],
       usage: 'Desliza directamente sobre la zona 1–2 veces al día o 30 minutos antes de eventos. Usa protector solar de día (contiene retinol).',
-      asset: './assets-medicube/med-03-pdrn-pink-collagen-volume-multi-balm.png',
+      asset: '/assets-medicube/med-03-pdrn-pink-collagen-volume-multi-balm.png',
     },
     {
       id: 'med-4',
@@ -108,7 +108,7 @@
         'Absorción rápida sin acabado pegajoso; tono rosado natural por Vitamina B12.',
       ],
       usage: 'Mezcla suavemente las cápsulas con el gel en tu palma y masajea rostro y cuello mañana y noche.',
-      asset: './assets-medicube/med-04-pdrn-pink-collagen-capsule-cream.png',
+      asset: '/assets-medicube/med-04-pdrn-pink-collagen-capsule-cream.png',
     },
     {
       id: 'med-5',
@@ -128,7 +128,7 @@
         'Sella la humedad sin residuos grasos: perfecto bajo el corrector.',
       ],
       usage: 'Aplica a toques suaves en contorno de ojos, surcos nasogenianos y entrecejo (envase generoso de 30ml).',
-      asset: './assets-medicube/med-05-pdrn-pink-peptide-eye-cream.png',
+      asset: '/assets-medicube/med-05-pdrn-pink-peptide-eye-cream.png',
     },
     {
       id: 'med-6',
@@ -147,7 +147,7 @@
         'PDRN + Colágeno + Glutatión + Ácido Hialurónico para firmeza y tono uniforme.',
       ],
       usage: 'Agita suavemente y pulveriza a 15–20 cm sobre el rostro limpio o sobre el maquillaje durante el día.',
-      asset: './assets-medicube/med-06-pdrn-pink-collagen-glow-jelly-mist.png',
+      asset: '/assets-medicube/med-06-pdrn-pink-collagen-glow-jelly-mist.png',
     },
     {
       id: 'med-7',
@@ -166,7 +166,7 @@
         'Ideal para pieles sensibles, cansadas o con rojeces.',
       ],
       usage: 'Aplica con las manos limpias o algodón después de la limpieza facial, mañana y noche.',
-      asset: './assets-medicube/med-07-pdrn-pink-cica-soothing-toner.png',
+      asset: '/assets-medicube/med-07-pdrn-pink-cica-soothing-toner.png',
     },
     {
       id: 'med-8',
@@ -186,7 +186,7 @@
         'Vibraciones sónicas, luces LED y conexión Bluetooth con app móvil AGE-R.',
       ],
       usage: 'Úsalo sobre piel limpia junto a tu sérum o gel conductor favorito de 5 a 10 minutos según el modo.',
-      asset: './assets-medicube/med-08-age-r-booster-pro-pink.png',
+      asset: '/assets-medicube/med-08-age-r-booster-pro-pink.png',
     },
     {
       id: 'med-9',
@@ -206,7 +206,7 @@
         'Niacinamida para un tono más uniforme y luminoso de uso diario.',
       ],
       usage: 'Espuma con agua tibia, masajea en círculos y aclara. Apto como segundo paso de doble limpieza AM y PM.',
-      asset: './assets-medicube/med-09-pdrn-hydrating-gel-cleanser.png',
+      asset: '/assets-medicube/med-09-pdrn-hydrating-gel-cleanser.png',
     },
     {
       id: 'med-10',
@@ -226,7 +226,7 @@
         'Gluconolactona y ácido glicólico para suavizar células muertas.',
       ],
       usage: 'Emulsiona una pequeña cantidad con agua, masajea el rostro evitando ojos y enjuaga con agua tibia.',
-      asset: './assets-medicube/med-10-pdrn-pink-glutathione-cleansing-foam.jpg',
+      asset: '/assets-medicube/med-10-pdrn-pink-glutathione-cleansing-foam.jpg',
     },
     {
       id: 'med-11',
@@ -245,7 +245,7 @@
         'Efecto Korean glass skin glow visible tras una sola aplicación.',
       ],
       usage: 'Aplica sobre la piel tonificada y deja actuar hasta que el hidrogel se torne transparente.',
-      asset: './assets-medicube/med-11-kojic-acid-turmeric-gel-mask.png',
+      asset: '/assets-medicube/med-11-kojic-acid-turmeric-gel-mask.png',
     },
     {
       id: 'med-12',
@@ -264,7 +264,7 @@
         'Formato individual práctico y económico.',
       ],
       usage: 'Coloca sobre el rostro limpio 15–20 minutos, retira y masajea la esencia restante.',
-      asset: './assets-medicube/med-12-pdrn-pink-vita-coating-mask.png',
+      asset: '/assets-medicube/med-12-pdrn-pink-vita-coating-mask.png',
     },
     {
       id: 'med-13',
@@ -283,7 +283,7 @@
         'Deja un acabado equilibrado y radiante tipo glass skin.',
       ],
       usage: 'Mezcla las cápsulas con el gel y aplica uniformemente sobre rostro y cuello como paso sellador.',
-      asset: './assets-medicube/med-13-kojic-acid-turmeric-vita-capsule-cream.png',
+      asset: '/assets-medicube/med-13-kojic-acid-turmeric-vita-capsule-cream.png',
     },
     {
       id: 'med-14',
@@ -302,7 +302,7 @@
         'Refuerza la barrera cutánea mientras potencia claridad y luminosidad.',
       ],
       usage: 'Aplica 2–3 gotas sobre piel limpia antes de tu crema hidratante; acompaña con SPF durante el día.',
-      asset: './assets-medicube/med-14-kojic-acid-turmeric-niacinamide-serum.png',
+      asset: '/assets-medicube/med-14-kojic-acid-turmeric-niacinamide-serum.png',
     },
     {
       id: 'med-15',
@@ -321,7 +321,7 @@
         'Absorción rápida sin pesadez en climas cálidos.',
       ],
       usage: 'Aplica con disco de algodón o palmas por la noche 3 a 5 veces por semana; usa protector solar de día.',
-      asset: './assets-medicube/med-15-kojic-acid-turmeric-resurfacing-toner.png',
+      asset: '/assets-medicube/med-15-kojic-acid-turmeric-resurfacing-toner.png',
     },
     {
       id: 'med-16',
@@ -340,7 +340,7 @@
         'Ácido hialurónico, pantenol y alantoína con sensación fresca inmediata.',
       ],
       usage: 'Aplica una pequeña cantidad alrededor del contorno ocular con ligeros toques usando el dedo anular.',
-      asset: './assets-medicube/med-16-kojic-acid-turmeric-white-eye-gel-serum.png',
+      asset: '/assets-medicube/med-16-kojic-acid-turmeric-white-eye-gel-serum.png',
     },
     {
       id: 'med-17',
@@ -359,7 +359,7 @@
         'Prácticos para uso tanto en rostro como en zonas pigmentadas del cuerpo.',
       ],
       usage: 'Desliza un disco suavemente sobre piel limpia tras lavar el rostro o cuerpo; no requiere enjuague.',
-      asset: './assets-medicube/med-17-kojic-acid-turmeric-pad-70pcs.png',
+      asset: '/assets-medicube/med-17-kojic-acid-turmeric-pad-70pcs.png',
     },
     {
       id: 'med-18',
@@ -378,7 +378,7 @@
         'Pantenol, escualano y alantoína para una piel suave y calmada.',
       ],
       usage: 'Agita y rocía a 10–20 cm como bruma, o más cerca como sérum intensivo.',
-      asset: './assets-medicube/med-18-kojic-acid-turmeric-vita-jelly-mist.png',
+      asset: '/assets-medicube/med-18-kojic-acid-turmeric-vita-jelly-mist.png',
     },
     {
       id: 'med-19',
@@ -397,7 +397,7 @@
         'Protector solar SPF 50 listo para llevar en cartera o viaje.',
       ],
       usage: 'Rocía HOCl para calmar, aplica crema de alivio y sella con protector solar SPF 50 cada 2–3 horas.',
-      asset: './assets-medicube/med-19-summer-ready-travel-kit.png',
+      asset: '/assets-medicube/med-19-summer-ready-travel-kit.png',
     },
     {
       id: 'med-20',
@@ -416,7 +416,7 @@
         'Perfecto como preparación exprés previa al maquillaje o viajes.',
       ],
       usage: 'Aplica en ojeras o líneas de expresión por 15–20 minutos antes de tu corrector.',
-      asset: './assets-medicube/med-20-pdrn-pink-collagen-jelly-eye-mask.png',
+      asset: '/assets-medicube/med-20-pdrn-pink-collagen-jelly-eye-mask.png',
     },
     {
       id: 'med-21',
@@ -435,7 +435,7 @@
         'Dosis diaria de luminosidad coreana lista en segundos.',
       ],
       usage: 'Desliza por el rostro como tónico o deja reposar 5–10 minutos en mejillas como mini-mascarilla.',
-      asset: './assets-medicube/med-21-pdrn-pink-collagen-toning-gel-pad.png',
+      asset: '/assets-medicube/med-21-pdrn-pink-collagen-toning-gel-pad.png',
     },
     {
       id: 'med-22',
@@ -454,7 +454,7 @@
         'Escualano y elastina hidrolizada que retienen la humedad sin sensación grasa.',
       ],
       usage: 'Aplica una cantidad generosa mañana y noche como último paso hidratante.',
-      asset: './assets-medicube/med-22-collagen-jelly-cream.png',
+      asset: '/assets-medicube/med-22-collagen-jelly-cream.png',
     },
     {
       id: 'med-23',
@@ -473,7 +473,7 @@
         'Piel visiblemente más firme, hidratada y radiante al despertar.',
       ],
       usage: 'Aplica una capa uniforme al final de tu rutina nocturna, deja secar 15 min y retira suavemente por la mañana.',
-      asset: './assets-medicube/med-23-collagen-night-wrapping-mask.png',
+      asset: '/assets-medicube/med-23-collagen-night-wrapping-mask.png',
     },
     {
       id: 'med-24',
@@ -492,7 +492,7 @@
         'Textura fresca de acabado ligero ideal como último paso de rutina.',
       ],
       usage: 'Aplica suavemente sobre rostro y cuello mañana y noche para sellar la hidratación.',
-      asset: './assets-medicube/med-24-hyaluronic-ceramide-jelly-cream.png',
+      asset: '/assets-medicube/med-24-hyaluronic-ceramide-jelly-cream.png',
     },
   ];
 
@@ -519,7 +519,7 @@
         'Hidrata profundamente gracias a su complejo de ácido hialurónico y centella asiática.',
       ],
       usage: 'Aplica 2 a 3 gotas sobre el rostro limpio después del tónico, dando suaves toques hasta su absorción. Úsalo mañana y noche acompañado de protector solar en el día.',
-      asset: './assets-marcas/anua-01-azelaic-10-serum.jpg',
+      asset: '/assets-marcas/anua-01-azelaic-10-serum.jpg',
     },
     {
       id: 'anua-2',
@@ -538,7 +538,7 @@
         'Mantiene la hidratación diaria con acabado fresco y no comedogénico.',
       ],
       usage: 'Aplica una cantidad uniforme como último paso hidratante de tu rutina de día y noche.',
-      asset: './assets-marcas/anua-02-azelaic-3-moisturizer.jpg',
+      asset: '/assets-marcas/anua-02-azelaic-3-moisturizer.jpg',
     },
     // --- PURITO SEOUL (2) ---
     {
@@ -558,7 +558,7 @@
         'Calma la tirantez y aporta suavidad inmediata.',
       ],
       usage: 'Extiende una cantidad adecuada sobre rostro y cuello después del sérum y masajea suavemente.',
-      asset: './assets-marcas/purito-01-mighty-bamboo-cream.jpg',
+      asset: '/assets-marcas/purito-01-mighty-bamboo-cream.jpg',
     },
     {
       id: 'purito-2',
@@ -598,7 +598,7 @@
         'Funciona como limpiador diario y mascarilla purificante rápida.',
       ],
       usage: 'Toma una pequeña cantidad, emulsiona con agua hasta formar espuma cremosa, masajea el rostro y enjuaga con agua tibia.',
-      asset: './assets-marcas/arencia-01-fresh-green-rice-cleanser.jpg',
+      asset: '/assets-marcas/arencia-01-fresh-green-rice-cleanser.jpg',
     },
     {
       id: 'arencia-2',
@@ -617,7 +617,7 @@
         'Mantiene la piel suave y equilibrada.',
       ],
       usage: 'Masajea sobre el rostro seco durante 30 segundos, añade agua tibia para emulsionar y aclara por completo antes de tu limpiador acuoso.',
-      asset: './assets-marcas/arencia-02-pore-melt-cleansing-oil.jpg',
+      asset: '/assets-marcas/arencia-02-pore-melt-cleansing-oil.jpg',
     },
     {
       id: 'arencia-3',
@@ -635,7 +635,7 @@
         'Suaviza la textura áspera de la piel.',
       ],
       usage: 'Aplica de manera uniforme sobre rostro y cuello mañana y noche.',
-      asset: './assets-marcas/arencia-03-eraser-soothing-cream.jpg',
+      asset: '/assets-marcas/arencia-03-eraser-soothing-cream.jpg',
     },
     {
       id: 'arencia-4',
@@ -653,7 +653,7 @@
         'Textura concentrada de rápida absorción.',
       ],
       usage: 'Aplica una pequeña cantidad sobre las zonas a tratar o en todo el rostro antes de la crema hidratante.',
-      asset: './assets-marcas/arencia-04-booster-shots.jpg',
+      asset: '/assets-marcas/arencia-04-booster-shots.jpg',
     },
     // --- DR. MELAXIN & DR. ALTHEA (3) ---
     {
@@ -672,7 +672,7 @@
         'Mejora la elasticidad y firmeza del óvalo facial.',
       ],
       usage: 'Aplica por la noche sobre la piel limpia y seca, seguido de crema hidratante. Usa protector solar al día siguiente.',
-      asset: './assets-marcas/melaxin-01-retinal-shot-booster.png',
+      asset: '/assets-marcas/melaxin-01-retinal-shot-booster.png',
     },
     {
       id: 'althea-1',
@@ -690,7 +690,7 @@
         'Hidratación equilibrada con acabado sedoso y ligero.',
       ],
       usage: 'Aplica una capa uniforme como paso final de hidratación en la mañana y noche.',
-      asset: './assets-marcas/althea-01-345-relief-cream.png',
+      asset: '/assets-marcas/althea-01-345-relief-cream.png',
     },
     {
       id: 'melaxin-2',
@@ -708,7 +708,7 @@
         'Elimina células muertas mejorando la suavidad al instante.',
       ],
       usage: 'Pulveriza sobre la piel limpia, masajea suavemente y enjuaga con agua tibia; aplica hidratación y protector solar.',
-      asset: './assets-marcas/melaxin-02-peel-shot-kojic-spray.png',
+      asset: '/assets-marcas/melaxin-02-peel-shot-kojic-spray.png',
     },
     // --- MIXSOON (6) ---
     {
@@ -727,7 +727,7 @@
         'Aporta hidratación profunda y luminosidad glass skin.',
       ],
       usage: 'Aplica 2 a 3 pulsaciones; puedes masajear en círculos para exfoliar suavemente o dar toques para hidratar.',
-      asset: './assets-marcas/mixsoon-01-bean-essence.png',
+      asset: '/assets-marcas/mixsoon-01-bean-essence.png',
     },
     {
       id: 'mixsoon-2',
@@ -745,7 +745,7 @@
         'Mejora la suavidad y firmeza cutánea.',
       ],
       usage: 'Aplica como paso hidratante después de tu esencia o sérum.',
-      asset: './assets-marcas/mixsoon-02-bean-cream.png',
+      asset: '/assets-marcas/mixsoon-02-bean-cream.png',
     },
     {
       id: 'mixsoon-3',
@@ -763,7 +763,7 @@
         'Hidratación intensiva para pieles cansadas.',
       ],
       usage: 'Coloca sobre el rostro limpio durante 30 a 40 minutos (o hasta que se vuelva translúcida), retira y masajea la esencia restante.',
-      asset: './assets-marcas/mixsoon-03-bean-collagen-mask.png',
+      asset: '/assets-marcas/mixsoon-03-bean-collagen-mask.png',
     },
     {
       id: 'mixsoon-4',
@@ -781,7 +781,7 @@
         'Excelente preparación previa al maquillaje.',
       ],
       usage: 'Aplica generosamente como último paso de tu rutina de día 15 minutos antes de la exposición solar.',
-      asset: './assets-marcas/mixsoon-04-centella-sun-cream.jpg',
+      asset: '/assets-marcas/mixsoon-04-centella-sun-cream.jpg',
     },
     {
       id: 'mixsoon-5',
@@ -799,7 +799,7 @@
         'Hidratación suave perfecta antes del maquillaje.',
       ],
       usage: 'Aplica generosamente como último paso de tu rutina de día 15 minutos antes de la exposición solar.',
-      asset: './assets-marcas/mixsoon-05-bean-sunscreen.png',
+      asset: '/assets-marcas/mixsoon-05-bean-sunscreen.png',
     },
     {
       id: 'mixsoon-6',
@@ -817,7 +817,7 @@
         'Ayuda a mantener los poros limpios.',
       ],
       usage: 'Masajea sobre piel seca, emulsiona con agua y enjuaga.',
-      asset: './assets-marcas/mixsoon-06-bean-cleansing-oil.png',
+      asset: '/assets-marcas/mixsoon-06-bean-cleansing-oil.png',
     },
     // --- SKIN1004 (6) ---
     {
@@ -836,7 +836,7 @@
         'Calma y respeta el pH natural de la piel.',
       ],
       usage: 'Paso 1: aceite limpiador sobre piel seca y enjuagar. Paso 2: espuma limpiadora sobre piel húmeda y aclarar.',
-      asset: './assets-marcas/skin1004-01-centella-cleansing-duo.png',
+      asset: '/assets-marcas/skin1004-01-centella-cleansing-duo.png',
     },
     {
       id: 'skin1004-2',
@@ -854,7 +854,7 @@
         'Textura acuosa refrescante de absorción inmediata.',
       ],
       usage: 'Aplica 2 a 3 gotas tras el tónico mañana y noche.',
-      asset: './assets-marcas/skin1004-02-poremizing-ampoule.png',
+      asset: '/assets-marcas/skin1004-02-poremizing-ampoule.png',
     },
     {
       id: 'skin1004-3',
@@ -872,7 +872,7 @@
         'Controla el brillo facial durante el día.',
       ],
       usage: 'Aplica sobre rostro y cuello como paso hidratante.',
-      asset: './assets-marcas/skin1004-03-poremizing-gel-cream.png',
+      asset: '/assets-marcas/skin1004-03-poremizing-gel-cream.png',
     },
     {
       id: 'skin1004-4',
@@ -890,7 +890,7 @@
         'Textura ultraligera tipo sérum que no deja película blanca pesada.',
       ],
       usage: 'Aplica como paso final de tu rutina matutina y reaplica cada 2 a 3 horas.',
-      asset: './assets-marcas/skin1004-04-hyalu-cica-sun-serum.png',
+      asset: '/assets-marcas/skin1004-04-hyalu-cica-sun-serum.png',
     },
     {
       id: 'skin1004-5',
@@ -908,7 +908,7 @@
         'Textura ligera y refrescante sin sensación grasosa.',
       ],
       usage: 'Aplica como paso final de tu rutina matutina y reaplica cada 2 a 3 horas.',
-      asset: './assets-marcas/skin1004-05-tea-trica-sun-milk.png',
+      asset: '/assets-marcas/skin1004-05-tea-trica-sun-milk.png',
     },
     {
       id: 'skin1004-6',
@@ -926,7 +926,7 @@
         'Hidrata sin obstruir poros.',
       ],
       usage: 'Aplica unas gotas sobre el rostro limpio antes de tu crema hidratante.',
-      asset: './assets-marcas/skin1004-06-azelaic-10-ampoule.png',
+      asset: '/assets-marcas/skin1004-06-azelaic-10-ampoule.png',
     },
     // --- LIVING DERMOCOSMÉTICA / DERMACELLS (12) ---
     {
@@ -945,7 +945,7 @@
         'Aporta elasticidad y frescura diaria apta para todo biotipo.',
       ],
       usage: 'Aplica una capa ligera sobre el rostro limpio mañana y noche.',
-      asset: './assets-marcas/living-01-aloe-vera-revitalis-gel.png',
+      asset: '/assets-marcas/living-01-aloe-vera-revitalis-gel.png',
     },
     {
       id: 'living-2',
@@ -963,7 +963,7 @@
         'Enriquecido con 5% de niacinamida para apoyar el control de manchas.',
       ],
       usage: 'Aplica generosamente cada mañana sobre rostro y cuello antes de la exposición solar.',
-      asset: './assets-marcas/living-02-bloqueador-pieles-pigmentadas.png',
+      asset: '/assets-marcas/living-02-bloqueador-pieles-pigmentadas.png',
     },
     {
       id: 'living-3',
@@ -981,7 +981,7 @@
         'Hidrata y protege contra la resequedad gracias al D-pantenol y ácido hialurónico.',
       ],
       usage: 'Aplica generosamente sobre la piel limpia e hidratada 15 minutos antes de exponerte al sol y reaplica cada 2–3 horas.',
-      asset: './assets-marcas/living-03-bloqueador-pieles-secas.png',
+      asset: '/assets-marcas/living-03-bloqueador-pieles-secas.png',
     },
     {
       id: 'living-4',
@@ -999,7 +999,7 @@
         'Suaviza y calma con extractos botánicos de pepino, hamamelis y avena.',
       ],
       usage: 'Aplica sobre rostro y cuello limpios mañana y noche acompañando de protector solar en el día.',
-      asset: './assets-marcas/living-04-crema-despigmentante.png',
+      asset: '/assets-marcas/living-04-crema-despigmentante.png',
     },
     {
       id: 'living-5',
@@ -1017,7 +1017,7 @@
         'Apta para todo tipo de piel en rutina diaria.',
       ],
       usage: 'Masajea suavemente sobre el rostro y retira con algodón húmedo o abundante agua tibia.',
-      asset: './assets-marcas/living-05-crema-limpiadora-desmaquillante.png',
+      asset: '/assets-marcas/living-05-crema-limpiadora-desmaquillante.png',
     },
     {
       id: 'living-6',
@@ -1035,7 +1035,7 @@
         'Textura cremosa reconfortante que respeta la hidratación.',
       ],
       usage: 'Aplica con suaves masajes circulares sobre rostro y cuello y retira con agua tibia o paño húmedo.',
-      asset: './assets-marcas/living-06-leche-limpiadora-acido-lactico.png',
+      asset: '/assets-marcas/living-06-leche-limpiadora-acido-lactico.png',
     },
     {
       id: 'living-7',
@@ -1053,7 +1053,7 @@
         'Calma y suaviza con extractos de manzanilla y lavanda.',
       ],
       usage: 'Aplica uniformemente sobre rostro y cuello limpios mañana y noche.',
-      asset: './assets-marcas/living-07-crema-hidro-nutritiva.png',
+      asset: '/assets-marcas/living-07-crema-hidro-nutritiva.png',
     },
     {
       id: 'living-8',
@@ -1071,7 +1071,7 @@
         'Prepara la piel madura para potenciar la absorción de su crema hidratante.',
       ],
       usage: 'Rocía directamente sobre el rostro limpio o aplica con algodón mañana y noche.',
-      asset: './assets-marcas/living-08-tonico-bio-nutriente.png',
+      asset: '/assets-marcas/living-08-tonico-bio-nutriente.png',
     },
     {
       id: 'living-9',
@@ -1089,7 +1089,7 @@
         'Sin parabenos, sin perfume y sin colorantes.',
       ],
       usage: 'Humedece la barra, crea espuma suave en tus manos y lava el rostro o cuerpo; enjuaga con agua.',
-      asset: './assets-marcas/dermacells-01-jabon-acido-lactico.png',
+      asset: '/assets-marcas/dermacells-01-jabon-acido-lactico.png',
     },
     {
       id: 'living-10',
@@ -1107,7 +1107,7 @@
         'Deja sensación limpia y fresca sin sensación grasosa.',
       ],
       usage: 'Masajea sobre el rostro húmedo mañana y noche y enjuaga abundantemente con agua.',
-      asset: './assets-marcas/living-09-gel-limpiador-poros.png',
+      asset: '/assets-marcas/living-09-gel-limpiador-poros.png',
     },
     {
       id: 'living-11',
@@ -1125,7 +1125,7 @@
         'Apto para todo tipo de pieles sin dejar irritación.',
       ],
       usage: 'Agita bien antes de usar, humedece un pad de algodón y desliza suavemente sobre ojos, labios y rostro.',
-      asset: './assets-marcas/living-10-desmaquillante-bi-facil.png',
+      asset: '/assets-marcas/living-10-desmaquillante-bi-facil.png',
     },
     {
       id: 'living-12',
@@ -1143,7 +1143,7 @@
         'Aporta elasticidad y refresca la piel en cualquier momento del día.',
       ],
       usage: 'Pulveriza a 15–20 cm sobre el rostro limpio antes de tu hidratante o para refrescar durante el día.',
-      asset: './assets-marcas/living-11-vitamina-c-colageno-spray.png',
+      asset: '/assets-marcas/living-11-vitamina-c-colageno-spray.png',
     },
   ];
 
@@ -1765,25 +1765,25 @@
 
     const kitThumbs = {
       'kit-1': [
-        './assets-medicube/med-07-pdrn-pink-cica-soothing-toner.png',
-        './assets-medicube/med-22-collagen-jelly-cream.png',
-        './assets-medicube/med-10-pdrn-pink-glutathione-cleansing-foam.jpg',
-        './assets-medicube/med-20-pdrn-pink-collagen-jelly-eye-mask.png',
+        '/assets-medicube/med-07-pdrn-pink-cica-soothing-toner.png',
+        '/assets-medicube/med-22-collagen-jelly-cream.png',
+        '/assets-medicube/med-10-pdrn-pink-glutathione-cleansing-foam.jpg',
+        '/assets-medicube/med-20-pdrn-pink-collagen-jelly-eye-mask.png',
       ],
       'kit-2': [
-        './assets-medicube/med-01-pdrn-pink-peptide-serum.jpg',
-        './assets-medicube/med-04-pdrn-pink-collagen-capsule-cream.png',
-        './assets-medicube/med-02-pdrn-pink-collagen-gel-mask.png',
+        '/assets-medicube/med-01-pdrn-pink-peptide-serum.jpg',
+        '/assets-medicube/med-04-pdrn-pink-collagen-capsule-cream.png',
+        '/assets-medicube/med-02-pdrn-pink-collagen-gel-mask.png',
       ],
       'kit-3': [
-        './assets-medicube/med-14-kojic-acid-turmeric-niacinamide-serum.png',
-        './assets-medicube/med-17-kojic-acid-turmeric-pad-70pcs.png',
-        './assets-medicube/med-15-kojic-acid-turmeric-resurfacing-toner.png',
+        '/assets-medicube/med-14-kojic-acid-turmeric-niacinamide-serum.png',
+        '/assets-medicube/med-17-kojic-acid-turmeric-pad-70pcs.png',
+        '/assets-medicube/med-15-kojic-acid-turmeric-resurfacing-toner.png',
       ],
       'kit-4': [
-        './assets-medicube/med-08-age-r-booster-pro-pink.png',
-        './assets-medicube/med-01-pdrn-pink-peptide-serum.jpg',
-        './assets-medicube/med-06-pdrn-pink-collagen-glow-jelly-mist.png',
+        '/assets-medicube/med-08-age-r-booster-pro-pink.png',
+        '/assets-medicube/med-01-pdrn-pink-peptide-serum.jpg',
+        '/assets-medicube/med-06-pdrn-pink-collagen-glow-jelly-mist.png',
       ],
     };
 
@@ -2813,7 +2813,7 @@
 
   async function loadExtraCatalog() {
     try {
-      const res = await fetch('./catalog-extra.json');
+      const res = await fetch('/catalog-extra.json');
       if (!res.ok) return;
       const data = await res.json();
       const extra = [...(data.skincareMakeup || []), ...(data.perfumeria || [])];

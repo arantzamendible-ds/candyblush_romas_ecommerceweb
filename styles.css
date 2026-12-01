@@ -65,7 +65,12 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; font-size: 16px; }
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  max-width: 100%;
+  overflow-x: clip;
+}
 
 body {
   margin: 0;
@@ -74,16 +79,17 @@ body {
   background-color: var(--white);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-main { flex: 1; }
+main { flex: 1; min-width: 0; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
-button, input, select, textarea { font-family: inherit; }
+button, input, select, textarea { font-family: inherit; max-width: 100%; }
 button { cursor: pointer; }
 
 .container {
@@ -91,6 +97,23 @@ button { cursor: pointer; }
   max-width: 1220px;
   margin-inline: auto;
   padding-inline: 24px;
+}
+
+.product-card,
+.kit-card,
+.course-card,
+.metric-card,
+.about-card,
+.value-card,
+.hero-copy,
+.hero-visual-stage,
+.shipping-left,
+.shipping-result-panel,
+.club-copy,
+.club-vip-card,
+.footer-brand,
+.footer-col {
+  min-width: 0;
 }
 
 .is-hidden,
@@ -1468,32 +1491,168 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
 .toast { background-color: var(--wine); color: var(--white); padding: 12px 20px; border-radius: var(--radius-pill); font-size: 0.85rem; font-weight: 600; box-shadow: 0 14px 32px rgba(43, 27, 34, 0.25); }
 
 /* ==========================================================================
-   RESPONSIVE
+   RESPONSIVE — TABLET Y TELÉFONOS (SIN DESBORDES EN HEADER, BOTONES Y TARJETAS)
    ========================================================================== */
 @media (max-width: 1120px) {
-  .products-grid { grid-template-columns: repeat(3, 1fr); }
-  .metrics-grid, .value-cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .metrics-grid, .value-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 960px) {
   .main-nav { display: none; }
   .mobile-menu-btn { display: inline-flex; }
-  .hero-grid, .shipping-card-shell, .academy-hero-grid, .club-grid, .about-story-grid { grid-template-columns: 1fr; }
-  .hero-highlight-card { margin: -20px 12px 0 12px; }
+  .header-inner { min-height: 70px; gap: 12px; }
+  .hero-grid, .shipping-card-shell, .academy-hero-grid, .club-grid, .about-story-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero-highlight-card { margin: -18px 8px 0 8px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 720px) {
-  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .courses-grid, .courses-grid-2, .kits-grid, .value-cards-grid, .footer-grid, .delivery-modes-grid, .form-row-2 { grid-template-columns: 1fr; }
-  .payment-methods-grid { grid-template-columns: repeat(2, 1fr); }
-  .shipping-card-shell { padding: 24px 18px; }
-  .checkout-final-bar, .shipping-result-footer { flex-direction: column; align-items: stretch; }
-  .vip-qr-wrap { flex-direction: column; text-align: center; }
+  .container { padding-inline: 16px; }
+
+  .announcement-bar { font-size: 0.74rem; padding: 7px 0; }
+  .announcement-inner p { gap: 4px 6px; line-height: 1.45; }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+    max-width: 100%;
+    padding: 11px 18px;
+    font-size: 0.88rem;
+  }
+  .btn-lg { padding: 13px 20px; font-size: 0.9rem; }
+  .btn-sm { padding: 9px 14px; font-size: 0.81rem; }
+
+  .page-hero-band { padding: 34px 0 30px; }
+  .page-content-pad { padding: 32px 0 60px; }
+  .shop-coupon-pill-card { max-width: 100%; width: 100%; }
+
+  .filters-panel { padding: 16px 14px; gap: 12px; }
+  .search-input-wrap { min-width: 0; width: 100%; padding: 9px 14px; }
+  .filter-group { flex-direction: column; align-items: stretch; gap: 6px; }
+  .filter-label { min-width: 0; padding-top: 0; }
+  .brand-controls-wrap { flex-direction: column; align-items: stretch; gap: 8px; }
+  .brand-select { min-width: 0; width: 100%; }
+  .filter-pill { padding: 6px 12px; font-size: 0.77rem; }
+
+  .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .product-body { padding: 14px 12px 15px; }
+  .product-actions { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .product-actions .btn { width: 100%; padding: 9px 10px; font-size: 0.8rem; }
+  .product-price-row { flex-wrap: wrap; gap: 4px; }
+
+  .courses-grid, .courses-grid-2, .kits-grid, .value-cards-grid, .footer-grid, .delivery-modes-grid, .form-row-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .payment-methods-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .kit-card, .course-card, .about-card, .club-vip-card, .shipping-card-shell { padding: 22px 18px; }
+  .checkout-final-bar, .shipping-result-footer, .kit-footer, .course-price-footer, .pd-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .kit-footer .btn,
+  .pd-footer .btn,
+  .shipping-result-footer .btn,
+  .checkout-final-bar .btn { width: 100%; }
+
+  .vip-qr-wrap { flex-direction: column; text-align: center; padding: 16px; }
+  .club-coupon-bar { flex-direction: column; align-items: stretch; }
+  .club-coupon-bar .btn { width: 100%; }
+  .coupon-code-box { align-items: center; }
+
+  .modal-overlay { padding: 10px; }
+  .modal-card { padding: 20px 16px; border-radius: 18px; max-height: 94vh; }
+  .checkout-fieldset { padding: 12px; }
+  .cart-drawer { width: 100vw; max-width: 100%; }
+  .cart-drawer-header, .cart-shipping-banner, .cart-drawer-body, .cart-drawer-footer { padding-inline: 16px; }
+  .toast-container { width: calc(100% - 24px); max-width: 420px; }
+  .toast { text-align: center; width: 100%; }
 }
 
-@media (max-width: 500px) {
-  .container { padding-inline: 16px; }
-  .products-grid, .metrics-grid { grid-template-columns: 1fr; }
+@media (max-width: 540px) {
+  .container { padding-inline: 14px; }
+
+  /* Encabezado compacto en teléfono: logo + Roma's Beauty + bolsa + menú sin salirse */
+  .header-inner { min-height: 64px; gap: 8px; }
+  .brand-logo { gap: 7px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+  .brand-logo-official { height: 32px; max-width: 66px; flex-shrink: 0; }
+  .brand-lockup-divider { height: 22px; }
+  .brand-romas-stack { min-width: 0; }
+  .brand-romas-amp { font-size: 0.54rem; letter-spacing: 0.08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-romas-stack .romas-script-mini { font-size: 0.82rem; white-space: nowrap; }
+  .header-actions { gap: 6px; flex-shrink: 0; }
+  .cart-trigger-btn { padding: 7px 11px; gap: 5px; font-size: 0.8rem; }
+  .cart-badge { min-width: 20px; height: 20px; font-size: 0.7rem; }
+  .mobile-menu-btn { width: 36px; height: 36px; padding: 8px; flex-shrink: 0; }
+  .mobile-nav-panel { padding: 12px 14px 18px; }
+
+  /* Hero compacto sin solapamientos ni márgenes negativos */
+  .hero-section { padding: 26px 0 44px; }
+  .hero-brand-signature { flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .hero-logo-official { height: 42px; }
+  .hero-signature-sep { height: 28px; }
+  .eyebrow-tag { font-size: 0.65rem; letter-spacing: 0.05em; padding: 6px 11px; margin-bottom: 14px; }
+  .hero-title { font-size: clamp(1.85rem, 7.6vw, 2.35rem); margin-bottom: 14px; }
+  .hero-subtitle { font-size: 0.92rem; margin-bottom: 20px; }
+  .hero-ctas { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 20px; }
   .hero-ctas .btn { width: 100%; }
+  .hero-trust-strip { gap: 6px 14px; font-size: 0.78rem; }
+
+  .hero-product-showcase { padding: 16px 14px 28px; gap: 12px; }
+  .hero-fallback-top { padding-right: 92px; gap: 6px; }
+  .editorial-stamp { font-size: 0.62rem; letter-spacing: 0.09em; }
+  .editorial-ph-tag { font-size: 0.66rem; padding: 4px 10px; }
+  .hero-floating-badge { top: 14px; right: 14px; padding: 8px 10px; border-radius: 14px; }
+  .badge-score { font-size: 1.12rem; }
+  .badge-label { font-size: 0.6rem; }
+  .hero-showcase-media { width: min(215px, 100%); height: 192px; padding: 12px; }
+  .hero-highlight-card { margin: -12px 0 0 0; padding: 16px 14px; }
+  .highlight-tabs { display: flex; width: 100%; }
+  .highlight-tab { flex: 1; padding: 7px 10px; font-size: 0.73rem; text-align: center; }
+  .highlight-meta { flex-wrap: wrap; gap: 6px; }
+  .highlight-footer { flex-wrap: wrap; gap: 10px; }
+
+  /* Doble cinta y métricas 2x2 en teléfono */
+  .pink-ribbon-strip { font-size: 0.64rem; letter-spacing: 0.07em; padding: 8px 10px; line-height: 1.4; }
+  .brands-band { padding: 15px 0; }
+  .brand-marquee-item { font-size: 0.92rem; letter-spacing: 0.14em; }
+  .metrics-section { padding: 48px 0; }
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .metric-card { padding: 18px 14px; border-radius: 16px; }
+  .metric-value { font-size: 1.85rem; margin-bottom: 8px; }
+  .metric-label { font-size: 0.85rem; }
+  .metric-detail { font-size: 0.76rem; }
+  .dalinda-editorial-quote { padding: 18px 16px; margin-top: 24px; }
+  .dalinda-editorial-quote blockquote { font-size: 1.02rem; }
+
+  /* Tarjetas de producto a 1 columna limpia en teléfonos */
+  .home-previews-section { padding: 48px 0 60px; }
+  .preview-header { flex-direction: column; align-items: stretch; gap: 12px; }
+  .preview-header .btn { width: 100%; }
+  .products-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .product-media { height: 214px; padding: 24px 14px 30px; }
+  .product-body { padding: 16px 15px 17px; }
+  .product-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .product-card.is-perfume .product-actions { grid-template-columns: minmax(0, 1fr); }
+
+  .coupon-input-row { flex-direction: column; }
+  .coupon-input-row .btn { width: 100%; }
+  .cart-item-card { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .cart-item-controls { flex-direction: row; align-items: center; justify-content: space-between; }
+
+  .footer-brand-lockup { flex-wrap: wrap; gap: 10px; }
+  .footer-logo-official { height: 42px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+@media (max-width: 390px) {
+  .cart-trigger-label { display: none; }
+  .brand-romas-amp { display: none; }
+  .brand-logo-official { height: 29px; max-width: 60px; }
+  .brand-romas-stack .romas-script-mini { font-size: 0.78rem; }
+  .metrics-grid { grid-template-columns: minmax(0, 1fr); }
+  .product-actions { grid-template-columns: minmax(0, 1fr); }
 }

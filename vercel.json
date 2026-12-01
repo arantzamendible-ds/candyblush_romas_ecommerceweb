@@ -2,8 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.py": {
-      "includeFiles": "{candyblush.db,catalog-extra.json,server.py,uploads/receipts/**}",
-      "excludeFiles": "{assets/**,assets-medicube/**,assets-marcas/**,assets-perfumeria/**,assets avance de marcas/**,docs/**,**/*.docx,**/*.pdf}"
+      "includeFiles": "{candyblush.db,catalog-extra.json,server.py,uploads/receipts/**}"
     }
   },
   "rewrites": [

@@ -1,9 +1,8 @@
-# Archivos pesados de documentación/fuente excluidos del despliegue en Vercel
-# (permanecen respaldados en GitHub, pero no se suben al CDN/serverless de Vercel)
-assets avance de marcas/
-docs/
+# Documentos fuente pesados excluidos del despliegue en Vercel
+# (permanecen respaldados en GitHub, sin afectar ninguna carpeta de imágenes ni assets)
 *.docx
 *.pdf
+docs/
 .git/
 __pycache__/
 *.pyc
