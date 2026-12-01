@@ -88,7 +88,7 @@ MAX_RECEIPT_BYTES = 8 * 1024 * 1024  # 8 MB
 FREE_SHIPPING_THRESHOLD = 75.0
 VIP_COUPON_CODE = "GLOW15"
 VIP_COUPON_RATE = 0.15
-BCV_RATE = 52.5
+BCV_RATE = 930.0
 
 # Tarifas de envío Venezuela según Especificación Técnica
 SHIPPING_CITIES = {

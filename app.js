@@ -6,7 +6,7 @@
   'use strict';
 
   const FREE_SHIPPING_THRESHOLD = 75;
-  const BCV_RATE = 52.5;
+  const BCV_RATE = 930;
   const VIP_COUPON_CODE = 'GLOW15';
   const VIP_COUPON_RATE = 0.15;
 
