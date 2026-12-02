@@ -1422,7 +1422,7 @@
 
     if (photo) {
       photo.src = product.asset;
-      photo.alt = `${product.name} — Producto Estrella Medicube en Roma's Beauty`;
+      photo.alt = `Frasco de ${product.name} de ${product.brand} disponible en Roma's Beauty Venezuela`;
     }
     if (stamp) {
       stamp.textContent = feat.units_ordered > 0
@@ -1579,9 +1579,12 @@
     const mediaInner = p.asset
       ? `<img
             src="${p.asset}"
-            alt="${escapeHtml(p.name)} — ${escapeHtml(p.brand)} en Roma's Beauty Venezuela"
+            alt="${escapeHtml(p.name)} de ${escapeHtml(p.brand)} — ${escapeHtml(p.category)} en Roma's Beauty"
+            width="240"
+            height="240"
             class="product-img"
             loading="lazy"
+            decoding="async"
           />`
       : `<div class="product-visual-fallback" data-line="${p.line || 'collagen'}">
             ${getProductSVG(p.visualType, p.line)}
@@ -1795,9 +1798,9 @@
           <span class="pill-wine">Flujo A · Envío Venezuela</span>
         </div>
         <div class="kit-thumbs-row">
-          ${(kitThumbs[kit.id] || []).map((src) => `<img src="${src}" alt="${escapeHtml(kit.name)}" loading="lazy" />`).join('')}
+          ${(kitThumbs[kit.id] || []).map((src, idx) => `<img src="${src}" alt="Producto ${idx + 1} incluido en ${escapeHtml(kit.name)}" width="68" height="68" loading="lazy" decoding="async" />`).join('')}
         </div>
-        <h2 class="kit-title">${escapeHtml(kit.name)}</h2>
+        <h3 class="kit-title">${escapeHtml(kit.name)}</h3>
         <p class="kit-desc">${escapeHtml(kit.description)}</p>
         <div class="kit-includes-box">
           <h4>Productos Medicube incluidos:</h4>
@@ -2159,7 +2162,7 @@
     document.getElementById('pdBs').textContent = `Referencia BCV: ${formatBs(p.price)}`;
 
     const heroVisual = p.asset
-      ? `<div class="pd-hero-img-wrap"><img src="${p.asset}" alt="${escapeHtml(p.name)} — ${escapeHtml(p.brand)}" class="pd-hero-img" /></div>`
+      ? `<div class="pd-hero-img-wrap"><img src="${p.asset}" alt="${escapeHtml(p.name)} de ${escapeHtml(p.brand)}" width="360" height="360" decoding="async" class="pd-hero-img" /></div>`
       : `<div class="pd-hero-img-wrap" style="flex-direction:column;gap:8px;background:var(--blush);">${getProductSVG(p.visualType, p.line)}<span class="product-pending-tag">${escapeHtml(p.pendingPhotoNote || 'Imagen HD pendiente')}</span></div>`;
 
     const benefitsList = p.benefits.map((b) => `<li>${escapeHtml(b)}</li>`).join('');

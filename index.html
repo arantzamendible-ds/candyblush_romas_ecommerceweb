@@ -2,13 +2,110 @@
 <html lang="es-VE">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Candy Blush &amp; Roma's Beauty | Skincare Coreano, Maquillaje y Cursos en Venezuela</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skincare Coreano en Venezuela | Candy Blush &amp; Roma's Beauty</title>
   <meta
     name="description"
-    content="Compra skincare coreano, maquillaje y perfumes árabes en Roma's Beauty con envíos a toda Venezuela, o reserva tu cupo en los cursos de automaquillaje de Candy Blush Academy."
+    content="Descubre skincare coreano original, maquillaje y cursos en Candy Blush &amp; Roma's Beauty. Asesoría experta para tu piel con envío a toda Venezuela."
   />
+  <link rel="canonical" href="https://candyblush-romas-ecommerceweb.vercel.app/" />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#710838" />
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_VE" />
+  <meta property="og:site_name" content="Candy Blush &amp; Roma's Beauty" />
+  <meta property="og:url" content="https://candyblush-romas-ecommerceweb.vercel.app/" />
+  <meta property="og:title" content="Skincare Coreano en Venezuela | Candy Blush &amp; Roma's Beauty" />
+  <meta
+    property="og:description"
+    content="Descubre skincare coreano original, maquillaje y cursos en Candy Blush &amp; Roma's Beauty. Asesoría experta para tu piel con envío a toda Venezuela."
+  />
+  <meta property="og:image" content="https://candyblush-romas-ecommerceweb.vercel.app/assets/logo-candy-blush-oficial.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Skincare Coreano en Venezuela | Candy Blush &amp; Roma's Beauty" />
+  <meta
+    name="twitter:description"
+    content="Descubre skincare coreano original, maquillaje y cursos en Candy Blush &amp; Roma's Beauty. Asesoría experta para tu piel con envío a toda Venezuela."
+  />
+
+  <!-- Datos Estructurados JSON-LD (Organization + Store) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://candyblush-romas-ecommerceweb.vercel.app/#organization",
+          "name": "Candy Blush & Roma's Beauty",
+          "alternateName": ["Candy Blush Academy", "Roma's Beauty Venezuela"],
+          "url": "https://candyblush-romas-ecommerceweb.vercel.app/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://candyblush-romas-ecommerceweb.vercel.app/assets/logo-candy-blush-oficial.png",
+            "width": 142,
+            "height": 86
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "Dalinda Guzmán",
+            "sameAs": "https://instagram.com/candyblushlife"
+          },
+          "sameAs": [
+            "https://instagram.com/candyblushlife",
+            "https://instagram.com/romasbeauty.ve",
+            "https://candyblush.com.es"
+          ]
+        },
+        {
+          "@type": "Store",
+          "@id": "https://candyblush-romas-ecommerceweb.vercel.app/#store",
+          "name": "Roma's Beauty — Tienda Oficial de Candy Blush",
+          "description": "Tienda online de skincare coreano original (Medicube, Anua, Purito Seoul, Mixsoon, SKIN1004), maquillaje, perfumería y cursos de automaquillaje en Candy Blush Academy con envíos a toda Venezuela.",
+          "url": "https://candyblush-romas-ecommerceweb.vercel.app/",
+          "image": "https://candyblush-romas-ecommerceweb.vercel.app/assets-medicube/med-01-pdrn-pink-peptide-serum.jpg",
+          "brand": {
+            "@id": "https://candyblush-romas-ecommerceweb.vercel.app/#organization"
+          },
+          "currenciesAccepted": "USD, VES",
+          "paymentAccepted": "Pago Móvil, Transferencia Bancaria, Zelle, Binance USDT",
+          "priceRange": "$2 - $195 USD",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Venezuela"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Maturín",
+            "addressRegion": "Estado Monagas",
+            "addressCountry": "VE"
+          },
+          "makesOffer": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Product",
+                "name": "PDRN Pink Peptide Serum 30ml — Medicube",
+                "category": "Skincare Coreano"
+              },
+              "price": "35.00",
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Course",
+                "name": "Curso Intensivo de Automaquillaje Perfecto — Candy Blush Academy"
+              },
+              "price": "45.00",
+              "priceCurrency": "USD"
+            }
+          ]
+        }
+      ]
+    }
+  </script>
 
   <!-- Tipografía Oficial: Playfair Display (600, 700) + Plus Jakarta Sans (400, 500, 600, 700) + Shrikhand (Roma's Beauty) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,7 +145,10 @@
       <a href="#inicio" class="brand-logo" data-route="inicio" aria-label="Candy Blush &amp; Roma's Beauty Inicio">
         <img
           src="/assets/logo-candy-blush-oficial.png"
-          alt="Candy Blush — Logotipo Oficial"
+          alt="Logotipo oficial de Candy Blush &amp; Roma's Beauty"
+          width="142"
+          height="86"
+          decoding="async"
           class="brand-logo-official"
         />
         <span class="brand-lockup-divider" aria-hidden="true"></span>
@@ -125,7 +225,10 @@
             <div class="hero-brand-signature">
               <img
                 src="/assets/logo-candy-blush-oficial.png"
-                alt="Logotipo oficial de Candy Blush"
+                alt="Emblema editorial de Candy Blush liderado por Dalinda Guzmán"
+                width="142"
+                height="86"
+                decoding="async"
                 class="hero-logo-official"
               />
               <span class="hero-signature-sep" aria-hidden="true"></span>
@@ -141,7 +244,7 @@
             </div>
 
             <h1 class="hero-title">
-              Ciencia cosmética para una <em>piel latina</em> luminosa.
+              Skincare coreano y maquillaje para una <em>piel latina</em> luminosa en Venezuela.
             </h1>
 
             <p class="hero-subtitle">
@@ -159,7 +262,7 @@
                 </svg>
               </a>
               <a href="#cursos" class="btn btn-outline-primary btn-lg" data-route="cursos">
-                Ver Cursos Candy Blush
+                Ver Cursos Candy Blush Academy
               </a>
             </div>
 
@@ -183,7 +286,10 @@
                 <div class="hero-showcase-media">
                   <img
                     src="/assets-medicube/med-01-pdrn-pink-peptide-serum.jpg"
-                    alt="PDRN Pink Peptide Serum 30ml — Producto Estrella Medicube en Roma's Beauty"
+                    alt="Frasco de PDRN Pink Peptide Serum 30ml de Medicube disponible en Roma's Beauty Venezuela"
+                    width="1000"
+                    height="1000"
+                    decoding="async"
                     class="hero-star-photo"
                     id="heroStarPhoto"
                   />
@@ -215,7 +321,7 @@
                   <span class="pill-fuchsia" id="heroProductBadge">Medicube · PDRN Salmón</span>
                   <span class="highlight-price" id="heroProductPrice">$35 <small>USD</small></span>
                 </div>
-                <h2 class="highlight-title" id="heroProductTitle">PDRN Pink Peptide Serum 30ml</h2>
+                <h3 class="highlight-title" id="heroProductTitle">PDRN Pink Peptide Serum 30ml</h3>
                 <p class="highlight-desc" id="heroProductDesc">Regenera, repara y rejuvenece con ADN de salmón, complejo de péptidos y vitamina B12.</p>
                 <div class="highlight-footer">
                   <button type="button" class="link-editorial" id="heroProductDetailBtn" data-open-product="med-1">Ver ficha técnica →</button>
@@ -228,10 +334,10 @@
                   <span class="pill-wine" id="heroCourseSeats">6 cupos disponibles</span>
                   <span class="highlight-price">$45 <small>USD</small></span>
                 </div>
-                <h2 class="highlight-title">Curso Intensivo de Automaquillaje Perfecto</h2>
+                <h3 class="highlight-title">Curso Intensivo de Automaquillaje Perfecto</h3>
                 <p class="highlight-desc">Online en Vivo + Acceso Grabado · 4 clases prácticas de piel blindada y visagismo.</p>
                 <div class="highlight-footer">
-                  <a href="#cursos" class="link-editorial" data-route="cursos">Ver academia →</a>
+                  <a href="#cursos" class="link-editorial" data-route="cursos">Explorar Candy Blush Academy →</a>
                   <button type="button" class="btn btn-wine btn-sm" data-open-course="course-1">Inscribirme</button>
                 </div>
               </div>
@@ -355,7 +461,7 @@
                 <span class="section-kicker">Flujo A · Productos Físicos</span>
                 <h2 class="section-title">Favoritos de <span class="romas-display-inline">Roma's Beauty</span> · Medicube</h2>
               </div>
-              <a href="#tienda" class="btn btn-outline-wine btn-sm" data-route="tienda">Ver los 117 productos →</a>
+              <a href="#tienda" class="btn btn-outline-wine btn-sm" data-route="tienda">Explorar catálogo completo (117 productos) →</a>
             </div>
             <div class="products-grid" id="homeFeaturedProducts"></div>
           </div>
@@ -366,7 +472,7 @@
                 <span class="section-kicker">Flujo B · Inscripción Académica Directa</span>
                 <h2 class="section-title">Próximos Cursos en <em>Candy Blush Academy</em></h2>
               </div>
-              <a href="#cursos" class="btn btn-outline-wine btn-sm" data-route="cursos">Ver todos los cursos →</a>
+              <a href="#cursos" class="btn btn-outline-wine btn-sm" data-route="cursos">Ver todos los cursos de maquillaje →</a>
             </div>
             <div class="courses-grid courses-grid-2" id="homeFeaturedCourses"></div>
           </div>
@@ -382,9 +488,9 @@
         <div class="container page-hero-flex">
           <div>
             <span class="pill-wine">Flujo A · Tienda Online Venezuela</span>
-            <h1 class="romas-hero-title">
+            <h2 class="romas-hero-title">
               R<span class="sparkle-o">o</span>ma's Beauty
-            </h1>
+            </h2>
             <p class="page-hero-sub">
               Catálogo oficial de skincare coreano, dermocosmética, maquillaje, cuidado capilar/corporal y
               <strong>perfumería original</strong>. Filtra por marca, categoría o tipo de piel. Envío gratis a toda Venezuela desde <strong>$75.00 USD</strong>.
@@ -559,7 +665,7 @@
       <div class="page-hero-band page-hero-cream">
         <div class="container">
           <span class="pill-fuchsia">Sub-Catálogo Curado · Flujo A (Productos Físicos)</span>
-          <h1 class="section-title page-h1">Kits para <em>Alumnas</em> Candy Blush</h1>
+          <h2 class="section-title page-h1">Kits para <em>Alumnas</em> Candy Blush</h2>
           <p class="page-hero-sub">
             Selección cerrada de fórmulas <strong>Medicube</strong> armadas por Dalinda Guzmán para acompañar
             tus prácticas de automaquillaje y preparación de piel. Todos los kits suman para el
@@ -581,7 +687,7 @@
         <div class="container academy-hero-grid">
           <div>
             <span class="pill-wine">Flujo B · Inscripción Académica Directa (Sin Envío Físico)</span>
-            <h1 class="section-title page-h1">Candy Blush <em>Academy</em></h1>
+            <h2 class="section-title page-h1">Candy Blush <em>Academy</em></h2>
             <p class="page-hero-sub">
               Formación profesional y talleres prácticos de automaquillaje y química cosmética dictados por
               <strong>Dalinda Guzmán</strong>. Los cursos tienen su propio proceso de matrícula independiente
@@ -619,7 +725,7 @@
       <div class="page-hero-band page-hero-cream">
         <div class="container">
           <span class="section-kicker">Respaldo Profesional · Maturín, Venezuela</span>
-          <h1 class="section-title page-h1">La ciencia detrás de <em>Candy Blush &amp; Roma's Beauty</em></h1>
+          <h2 class="section-title page-h1">La ciencia detrás de <em>Candy Blush &amp; Roma's Beauty</em></h2>
           <p class="page-hero-sub">
             Unimos educación técnica en química cosmética con curaduría verificada de K-Beauty para que cada mujer
             invierta únicamente en fórmulas compatibles con su biotipo cutáneo y el clima tropical venezolano.
@@ -631,7 +737,7 @@
         <div class="about-story-grid">
           <article class="about-card">
             <span class="pill-fuchsia">Fundadora &amp; Educadora</span>
-            <h2>Dalinda Guzmán (@candyblushlife)</h2>
+            <h3>Dalinda Guzmán (@candyblushlife)</h3>
             <p>
               Formadora en belleza y especialista con formación técnica en <strong>química cosmética</strong>.
               Su enfoque se basa en evaluar el <strong>pH cutáneo</strong> y la lista completa de ingredientes
@@ -646,7 +752,7 @@
 
           <article class="about-card about-card-cream">
             <span class="pill-wine">Dos Marcas, Un Ecosistema</span>
-            <h2>Candy Blush + <span class="romas-display-inline">Roma's Beauty</span></h2>
+            <h3>Candy Blush + <span class="romas-display-inline">Roma's Beauty</span></h3>
             <p>
               <strong>Candy Blush Academy</strong> nace como el espacio de educación donde las alumnas aprenden
               el porqué de cada activo y técnica. <strong>Roma's Beauty (@romasbeauty.ve)</strong> complementa esa
@@ -654,8 +760,8 @@
               <strong>Medicube</strong>— con entregas transparentes en toda Venezuela.
             </p>
             <div class="about-cta-row">
-              <a href="#tienda" class="btn btn-primary btn-sm" data-route="tienda">Explorar Medicube</a>
-              <a href="#cursos" class="btn btn-outline-wine btn-sm" data-route="cursos">Conocer la Academia</a>
+              <a href="#tienda" class="btn btn-primary btn-sm" data-route="tienda">Explorar skincare Medicube en tienda</a>
+              <a href="#cursos" class="btn btn-outline-wine btn-sm" data-route="cursos">Conocer cursos de Candy Blush Academy</a>
             </div>
           </article>
         </div>
@@ -702,7 +808,7 @@
           <div class="club-grid">
             <div class="club-copy">
               <span class="section-kicker">Programa de Fidelización Post-Compra</span>
-              <h1 class="section-title page-h1">Bienvenido al <em>Club Glow Blush</em></h1>
+              <h2 class="section-title page-h1">Bienvenido al <em>Club Glow Blush</em></h2>
               <p class="section-subtitle">
                 Tu experiencia no termina al comprar. Cada caja de Roma's Beauty incluye una tarjeta con
                 <strong>Código QR</strong> que desbloquea tu guía digital de aplicación y el cupón VIP
@@ -808,7 +914,11 @@
         <div class="footer-brand-lockup">
           <img
             src="/assets/logo-candy-blush-oficial.png"
-            alt="Candy Blush — Logotipo Oficial"
+            alt="Logotipo oficial de Candy Blush"
+            width="142"
+            height="86"
+            loading="lazy"
+            decoding="async"
             class="footer-logo-official"
           />
           <span class="brand-lockup-divider" aria-hidden="true"></span>
@@ -828,7 +938,7 @@
       </div>
 
       <div class="footer-col">
-        <h4>Páginas</h4>
+        <h3>Páginas</h3>
         <ul>
           <li><a href="#inicio" data-route="inicio">Inicio</a></li>
           <li><a href="#tienda" data-route="tienda">Tienda Roma's Beauty</a></li>
@@ -840,7 +950,7 @@
       </div>
 
       <div class="footer-col">
-        <h4>Envíos Venezuela</h4>
+        <h3>Envíos Venezuela</h3>
         <ul>
           <li>Maturín ($2.00) · Retiro en Tienda</li>
           <li>Caracas · Valencia · Maracay ($5.00)</li>
@@ -850,7 +960,7 @@
       </div>
 
       <div class="footer-col">
-        <h4>Pagos Aceptados</h4>
+        <h3>Pagos Aceptados</h3>
         <div class="footer-payment-tags">
           <span>Pago Móvil (BCV)</span>
           <span>Transferencia Bancaria</span>
@@ -902,8 +1012,8 @@
         <h3>Tu bolsa de productos está vacía</h3>
         <p>Explora el catálogo oficial de Medicube o los Kits de Práctica para Alumnas.</p>
         <div class="cart-empty-actions">
-          <a href="#tienda" class="btn btn-primary btn-sm" data-route="tienda" id="emptyGoShopBtn">Ir a Tienda</a>
-          <a href="#kits" class="btn btn-outline-wine btn-sm" data-route="kits" id="emptyGoKitsBtn">Ver Kits</a>
+          <a href="#tienda" class="btn btn-primary btn-sm" data-route="tienda" id="emptyGoShopBtn">Explorar tienda Roma's Beauty</a>
+          <a href="#kits" class="btn btn-outline-wine btn-sm" data-route="kits" id="emptyGoKitsBtn">Ver Kits para Alumnas</a>
         </div>
       </div>
 

@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Entregable SEO On-Page | Candy Blush &amp; Roma's Beauty</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-ivory: #FAF6EE;
+      --bg-cream: #FAF4D8;
+      --bg-blush: #FCECF4;
+      --card-white: #FFFFFF;
+      --burgundy: #710838;
+      --raspberry: #B93160;
+      --magenta: #E21B79;
+      --pink-ribbon: #FF94C8;
+      --ink: #2E1823;
+      --ink-muted: #6F5360;
+      --border: #ECD9E2;
+      --border-warm: #E8DFC8;
+      --google-blue: #1A0DAB;
+      --google-url: #202124;
+      --google-sub: #4D5156;
+      --ok-bg: #E8F7EE;
+      --ok-text: #13733D;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(252, 236, 244, 0.72) 0%, transparent 42%),
+        var(--bg-ivory);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .top-bar-accent {
+      height: 5px;
+      background: linear-gradient(90deg, var(--pink-ribbon) 0%, var(--magenta) 50%, var(--burgundy) 100%);
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    /* Editorial Deliverable Header */
+    .deliverable-header {
+      background: var(--card-white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 34px;
+      box-shadow: 0 12px 34px rgba(113, 8, 56, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .header-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .header-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .header-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-blush);
+      color: var(--burgundy);
+      border: 1px solid var(--border);
+      padding: 5px 13px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .deliverable-header h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      line-height: 1.12;
+      color: var(--burgundy);
+    }
+
+    .deliverable-header h1 em {
+      font-style: italic;
+      color: var(--raspberry);
+    }
+
+    .deliverable-subtitle {
+      margin: 0;
+      max-width: 650px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .header-nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .jump-pill {
+      padding: 9px 15px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-ivory);
+      color: var(--burgundy);
+      transition: all 0.2s ease;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--raspberry);
+      background: var(--bg-blush);
+    }
+
+    .jump-pill-primary {
+      background: var(--magenta);
+      color: #FFFFFF;
+      border-color: var(--magenta);
+      box-shadow: 0 6px 16px rgba(226, 27, 121, 0.22);
+    }
+
+    .jump-pill-primary:hover {
+      background: #C21466;
+      border-color: #C21466;
+      color: #FFFFFF;
+    }
+
+    /* Section Cards */
+    .seo-section-card {
+      background: var(--card-white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 36px;
+      box-shadow: 0 12px 34px rgba(113, 8, 56, 0.055);
+      margin-bottom: 30px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--raspberry);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .section-badge {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      color: var(--burgundy);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       TARJETA A · VISTA EN GOOGLE (SERP)
+       ============================================================ */
+    .google-stage {
+      background: #F8F9FA;
+      border: 1px solid #E4E6EB;
+      border-radius: 20px;
+      padding: 26px 28px;
+    }
+
+    .google-search-bar {
+      background: #FFFFFF;
+      border: 1px solid #DFE1E5;
+      border-radius: 9999px;
+      padding: 11px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 680px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 6px rgba(32, 33, 36, 0.06);
+    }
+
+    .google-query-text {
+      font-size: 0.92rem;
+      color: #202124;
+      font-weight: 500;
+    }
+
+    .google-search-icon {
+      color: #4285F4;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .serp-result-box {
+      background: #FFFFFF;
+      border: 1px solid #ECEEF2;
+      border-radius: 16px;
+      padding: 22px 24px;
+      max-width: 680px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .serp-site-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .serp-favicon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-blush);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .serp-favicon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .serp-site-name {
+      display: block;
+      font-size: 14px;
+      color: var(--google-url);
+      line-height: 1.25;
+      font-weight: 400;
+    }
+
+    .serp-site-url {
+      display: block;
+      font-size: 12px;
+      color: var(--google-sub);
+      line-height: 1.3;
+      word-break: break-all;
+    }
+
+    .serp-title {
+      display: inline-block;
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--google-blue);
+      font-weight: 400;
+      margin: 2px 0 6px;
+    }
+
+    .serp-title:hover { text-decoration: underline; }
+
+    .serp-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--google-sub);
+    }
+
+    .serp-metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .serp-metric-pill {
+      background: var(--card-white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .serp-metric-pill span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .serp-metric-pill strong {
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .status-ok {
+      display: inline-block;
+      margin-left: 6px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      vertical-align: middle;
+    }
+
+    /* ============================================================
+       TARJETA B · LA PÁGINA COMPLETA, ANOTADA (MARCADORES 1 A 5)
+       ============================================================ */
+    .annotated-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .wireframe-browser {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(113, 8, 56, 0.08);
+    }
+
+    .wireframe-chrome {
+      background: #F4EDF0;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chrome-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .chrome-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #D9B7C6;
+      display: block;
+    }
+
+    .chrome-url {
+      flex: 1;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 4px 12px;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .wf-zone {
+      position: relative;
+      padding: 16px 20px;
+      border-bottom: 1px dashed rgba(185, 49, 96, 0.22);
+    }
+
+    .wf-zone:last-child { border-bottom: none; }
+
+    .pin-marker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(113, 8, 56, 0.35);
+      border: 2px solid #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .wf-pin-float {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 3;
+    }
+
+    .wf-header {
+      background: var(--bg-blush);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-right: 52px;
+    }
+
+    .wf-header-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wf-header-brand img {
+      height: 24px;
+      width: auto;
+    }
+
+    .wf-header-brand span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--magenta);
+    }
+
+    .wf-nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .wf-nav-links span.is-active {
+      background: var(--magenta);
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: 9999px;
+    }
+
+    .wf-hero {
+      background: linear-gradient(180deg, var(--bg-blush) 0%, #FFFFFF 100%);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .wf-tag-chip {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--burgundy);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 9999px;
+      margin-bottom: 8px;
+    }
+
+    .wf-h1-box {
+      position: relative;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(185, 49, 96, 0.35);
+      background: rgba(255, 255, 255, 0.82);
+      margin-bottom: 10px;
+    }
+
+    .wf-h1-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .wf-h1-text em { color: var(--raspberry); font-style: italic; }
+
+    .wf-cta-wrap {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding-top: 4px;
+    }
+
+    .wf-cta-primary {
+      background: var(--magenta);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 9999px;
+      box-shadow: 0 4px 12px rgba(226, 27, 121, 0.25);
+    }
+
+    .wf-cta-secondary {
+      background: #FFFFFF;
+      color: var(--raspberry);
+      border: 1.5px solid var(--raspberry);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9999px;
+    }
+
+    .wf-hero-media-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .wf-hero-media-card img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      margin: 0 auto 6px;
+    }
+
+    .wf-alt-pill {
+      display: inline-block;
+      font-size: 0.62rem;
+      background: var(--bg-cream);
+      color: var(--burgundy);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .wf-ribbon-strip {
+      background: var(--burgundy);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      font-family: var(--font-serif);
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-align: center;
+    }
+
+    .wf-metrics {
+      background: var(--bg-cream);
+    }
+
+    .wf-section-h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .wf-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .wf-mini-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .wf-mini-card strong {
+      display: block;
+      font-family: var(--font-serif);
+      color: var(--magenta);
+      font-size: 0.88rem;
+    }
+
+    .wf-mini-card span {
+      display: block;
+      font-size: 0.6rem;
+      color: var(--ink-muted);
+      line-height: 1.25;
+    }
+
+    .wf-links-zone {
+      background: #FFFFFF;
+    }
+
+    .wf-anchor-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .wf-anchor-chip {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--burgundy);
+      background: var(--bg-blush);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 4px 10px;
+    }
+
+    .wf-footer {
+      background: var(--bg-blush);
+      font-size: 0.67rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Annotation Cards Column */
+    .annotations-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .annotation-card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--bg-ivory);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 17px;
+    }
+
+    .annotation-card h3 {
+      margin: 0 0 4px;
+      font-size: 0.92rem;
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    .annotation-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .annotation-card code {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.76rem;
+      color: var(--raspberry);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       TARJETA C · FICHA SEO
+       ============================================================ */
+    .ficha-top-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .ficha-box {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .ficha-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--raspberry);
+    }
+
+    .ficha-box p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .kw-main {
+      display: inline-block;
+      background: var(--burgundy);
+      color: #FFFFFF;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .kw-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .kw-pill {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--burgundy);
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .ficha-url-code {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      color: var(--burgundy);
+      font-weight: 700;
+      word-break: break-all;
+      margin-bottom: 8px;
+    }
+
+    .ficha-subhead {
+      margin: 26px 0 12px;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--burgundy);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #FFFFFF;
+    }
+
+    .seo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+
+    .seo-table th {
+      background: var(--bg-blush);
+      color: var(--burgundy);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .seo-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #F3E5EC;
+      color: var(--ink);
+      vertical-align: top;
+    }
+
+    .seo-table tr:last-child td { border-bottom: none; }
+
+    .seo-table code {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.77rem;
+      color: var(--burgundy);
+      white-space: nowrap;
+    }
+
+    .schema-panel {
+      margin-top: 22px;
+      background: #28131E;
+      color: #FCECF4;
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+
+    .schema-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .schema-panel-head strong {
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--pink-ribbon);
+    }
+
+    .schema-panel-head span {
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      color: #FAF4D8;
+    }
+
+    .schema-panel pre {
+      margin: 0;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.77rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      color: #FFF7FB;
+    }
+
+    .deliverable-footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .annotated-layout { grid-template-columns: 1fr; }
+      .ficha-top-grid { grid-template-columns: 1fr; }
+      .serp-metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell { padding: 20px 14px 48px; }
+      .deliverable-header, .seo-section-card { padding: 22px 18px; border-radius: 18px; }
+      .wf-hero { grid-template-columns: 1fr; }
+      .wf-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .serp-metrics-strip { grid-template-columns: 1fr; }
+      .google-stage { padding: 16px; }
+      .serp-result-box { padding: 16px; }
+      .serp-title { font-size: 18px; }
+    }
+
+    @media print {
+      body { background: #FFFFFF; }
+      .header-nav-pills { display: none; }
+      .seo-section-card, .deliverable-header { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar-accent" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Encabezado Editorial del Entregable -->
+    <header class="deliverable-header">
+      <div>
+        <div class="header-brand-row">
+          <img
+            src="/assets/logo-candy-blush-oficial.png"
+            alt="Logotipo oficial de Candy Blush"
+            width="142"
+            height="86"
+            class="header-logo"
+          />
+          <span class="header-tag">Entregable SEO On-Page · 2026</span>
+        </div>
+        <h1>Auditoría y Mockup SEO · <em>Candy Blush &amp; Roma's Beauty</em></h1>
+        <p class="deliverable-subtitle">
+          Vista ejecutiva de posicionamiento orgánico basada en los metadatos, jerarquía semántica,
+          imágenes, enlaces internos y datos estructurados reales implementados en la plataforma web.
+        </p>
+      </div>
+
+      <nav class="header-nav-pills" aria-label="Navegación del entregable SEO">
+        <a href="#tarjeta-a" class="jump-pill">Tarjeta A · Google</a>
+        <a href="#tarjeta-b" class="jump-pill">Tarjeta B · Página Anotada</a>
+        <a href="#tarjeta-c" class="jump-pill">Tarjeta C · Ficha SEO</a>
+        <a href="/" class="jump-pill jump-pill-primary">Abrir Tienda en Vivo →</a>
+      </nav>
+    </header>
+
+    <!-- ============================================================
+         TARJETA A · VISTA EN GOOGLE (SERP)
+         ============================================================ -->
+    <section class="seo-section-card" id="tarjeta-a" aria-labelledby="title-tarjeta-a">
+      <div class="section-head">
+        <div>
+          <span class="card-kicker">Tarjeta A · Simulación SERP</span>
+          <h2 id="title-tarjeta-a">Vista en Google</h2>
+        </div>
+        <span class="section-badge">Fragmento enriquecido optimizado</span>
+      </div>
+
+      <div class="google-stage">
+        <div class="google-search-bar" aria-label="Búsqueda simulada en Google">
+          <span class="google-query-text">skincare coreano y maquillaje venezuela</span>
+          <span class="google-search-icon" aria-hidden="true">⌕</span>
+        </div>
+
+        <article class="serp-result-box" aria-label="Resultado orgánico simulado de Candy Blush y Roma's Beauty">
+          <div class="serp-site-row">
+            <span class="serp-favicon">
+              <img src="/assets/logo-candy-blush-oficial.png" alt="Ícono de Candy Blush" width="22" height="13" />
+            </span>
+            <div>
+              <span class="serp-site-name">Candy Blush &amp; Roma's Beauty</span>
+              <span class="serp-site-url">https://candyblush-romas-ecommerceweb.vercel.app</span>
+            </div>
+          </div>
+
+          <a href="https://candyblush-romas-ecommerceweb.vercel.app/" target="_blank" rel="noopener noreferrer" class="serp-title">
+            Skincare Coreano en Venezuela | Candy Blush &amp; Roma's Beauty
+          </a>
+
+          <p class="serp-desc">
+            Descubre skincare coreano original, maquillaje y cursos en Candy Blush &amp; Roma's Beauty.
+            Asesoría experta para tu piel con envío a toda Venezuela.
+          </p>
+        </article>
+
+        <div class="serp-metrics-strip">
+          <div class="serp-metric-pill">
+            <span>Etiqueta &lt;title&gt;</span>
+            <strong>59 / 60 caracteres <span class="status-ok">Óptimo</span></strong>
+          </div>
+          <div class="serp-metric-pill">
+            <span>Meta Description</span>
+            <strong>145 / 155 caracteres <span class="status-ok">Óptimo</span></strong>
+          </div>
+          <div class="serp-metric-pill">
+            <span>URL Canónica</span>
+            <strong>Vercel HTTPS <span class="status-ok">Activa</span></strong>
+          </div>
+          <div class="serp-metric-pill">
+            <span>Datos Estructurados</span>
+            <strong>Organization + Store <span class="status-ok">JSON-LD</span></strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TARJETA B · LA PÁGINA COMPLETA, ANOTADA (MARCADORES 1 A 5)
+         ============================================================ -->
+    <section class="seo-section-card" id="tarjeta-b" aria-labelledby="title-tarjeta-b">
+      <div class="section-head">
+        <div>
+          <span class="card-kicker">Tarjeta B · Anatomía On-Page</span>
+          <h2 id="title-tarjeta-b">La página completa, anotada</h2>
+        </div>
+        <span class="section-badge">5 puntos clave auditados en index.html</span>
+      </div>
+
+      <div class="annotated-layout">
+        <!-- Esquema Visual de la Landing Page -->
+        <div class="wireframe-browser" aria-label="Esquema visual anotado de Candy Blush y Roma's Beauty">
+          <div class="wireframe-chrome">
+            <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="chrome-url">https://candyblush-romas-ecommerceweb.vercel.app/</span>
+          </div>
+
+          <!-- Zona 1: Header / Navegación -->
+          <div class="wf-zone wf-header">
+            <span class="pin-marker wf-pin-float" aria-label="Marcador 1">1</span>
+            <div class="wf-header-brand">
+              <img src="/assets/logo-candy-blush-oficial.png" alt="Logo Candy Blush en esquema" width="142" height="86" />
+              <span>&amp; Roma's Beauty</span>
+            </div>
+            <div class="wf-nav-links">
+              <span class="is-active">Inicio</span>
+              <span>Roma's Beauty</span>
+              <span>Kits Alumnas</span>
+              <span>Academy</span>
+              <span>Nosotros</span>
+              <span>Club Glow</span>
+            </div>
+          </div>
+
+          <!-- Zona 2 & 5 & 3: Hero con H1, CTA y Foto con alt -->
+          <div class="wf-zone wf-hero">
+            <div>
+              <span class="wf-tag-chip">Química Cosmética · Skincare Coreano · Venezuela</span>
+              <div class="wf-h1-box">
+                <span class="pin-marker wf-pin-float" style="top: -12px; right: -12px;" aria-label="Marcador 2">2</span>
+                <p class="wf-h1-text">
+                  <strong>&lt;h1&gt;</strong> Skincare coreano y maquillaje para una <em>piel latina</em> luminosa en Venezuela.
+                </p>
+              </div>
+              <div class="wf-cta-wrap">
+                <span class="wf-cta-primary">Comprar en Roma's Beauty →</span>
+                <span class="wf-cta-secondary">Ver Cursos Candy Blush Academy</span>
+                <span class="pin-marker" aria-label="Marcador 5">5</span>
+              </div>
+            </div>
+
+            <div class="wf-hero-media-card">
+              <span class="pin-marker wf-pin-float" style="top: -10px; right: -10px;" aria-label="Marcador 3">3</span>
+              <img
+                src="/assets-medicube/med-01-pdrn-pink-peptide-serum.jpg"
+                alt="Vista miniatura del PDRN Pink Peptide Serum 30ml de Medicube"
+                width="96"
+                height="96"
+              />
+              <span class="wf-alt-pill">alt + 1000×1000px</span>
+            </div>
+          </div>
+
+          <!-- Cinta de Marcas -->
+          <div class="wf-ribbon-strip">
+            MEDICUBE ✦ ANUA ✦ PURITO SEOUL ✦ ARENCIA ✦ MIXSOON ✦ SKIN1004 ✦ LIVING ✦ LATTAFA
+          </div>
+
+          <!-- Zona 3 (Continuación): Jerarquía H2 · H3 -->
+          <div class="wf-zone wf-metrics">
+            <p class="wf-section-h2"><strong>&lt;h2&gt;</strong> Respaldo real liderado por Dalinda Guzmán</p>
+            <div class="wf-mini-grid">
+              <div class="wf-mini-card">
+                <strong>+116K</strong>
+                <span>&lt;h3&gt; Instagram</span>
+              </div>
+              <div class="wf-mini-card">
+                <strong>+314K</strong>
+                <span>&lt;h3&gt; TikTok</span>
+              </div>
+              <div class="wf-mini-card">
+                <strong>+4.3M</strong>
+                <span>&lt;h3&gt; Alcance</span>
+              </div>
+              <div class="wf-mini-card">
+                <strong>+50</strong>
+                <span>&lt;h3&gt; Marcas</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zona 4: Enlaces internos descriptivos -->
+          <div class="wf-zone wf-links-zone">
+            <span class="pin-marker wf-pin-float" aria-label="Marcador 4">4</span>
+            <p class="wf-section-h2"><strong>&lt;h2&gt;</strong> Favoritos de Roma's Beauty &amp; Candy Blush Academy</p>
+            <div class="wf-anchor-pills">
+              <span class="wf-anchor-chip">Explorar catálogo completo (117 productos) →</span>
+              <span class="wf-anchor-chip">Ver todos los cursos de maquillaje →</span>
+              <span class="wf-anchor-chip">Explorar skincare Medicube en tienda</span>
+              <span class="wf-anchor-chip">Conocer cursos de Candy Blush Academy</span>
+            </div>
+          </div>
+
+          <!-- Pie de página -->
+          <div class="wf-zone wf-footer">
+            <span>© 2026 Candy Blush &amp; Roma's Beauty · IUTSO Maturín, Estado Monagas</span>
+            <span>&lt;h3&gt; Páginas · Envíos Venezuela · Pagos Aceptados</span>
+          </div>
+        </div>
+
+        <!-- Notas Explicativas Numeradas 1 a 5 -->
+        <div class="annotations-list">
+          <article class="annotation-card">
+            <span class="pin-marker" aria-hidden="true">1</span>
+            <div>
+              <h3>Encabezado y navegación semántica</h3>
+              <p>
+                <code>&lt;header&gt;</code> fijo con logotipo oficial (<code>width="142" height="86"</code> y
+                <code>alt</code> descriptivo) junto a un menú <code>&lt;nav&gt;</code> accesible que enlaza
+                las 6 vistas clave (Inicio, Roma's Beauty, Kits Alumnas, Academy, Nosotros y Club Glow).
+              </p>
+            </div>
+          </article>
+
+          <article class="annotation-card">
+            <span class="pin-marker" aria-hidden="true">2</span>
+            <div>
+              <h3>Único &lt;h1&gt; con la keyword principal</h3>
+              <p>
+                Se garantiza exactamente <strong>1 etiqueta <code>&lt;h1&gt;</code></strong> en todo
+                <code>index.html</code>: <em>«Skincare coreano y maquillaje para una piel latina luminosa en Venezuela.»</em>
+                Integra la búsqueda principal de forma natural y editorial.
+              </p>
+            </div>
+          </article>
+
+          <article class="annotation-card">
+            <span class="pin-marker" aria-hidden="true">3</span>
+            <div>
+              <h3>Imágenes con atributo alt + jerarquía H2 · H3</h3>
+              <p>
+                Todas las imágenes tienen <code>alt</code> natural y dimensiones definidas (evitando saltos CLS).
+                Los títulos de sección usan <code>&lt;h2&gt;</code> (11 secciones) y las tarjetas, métricas y columnas
+                del pie usan <code>&lt;h3&gt;</code> (25 subsecciones), sin saltar niveles.
+              </p>
+            </div>
+          </article>
+
+          <article class="annotation-card">
+            <span class="pin-marker" aria-hidden="true">4</span>
+            <div>
+              <h3>Enlaces internos con texto ancla descriptivo</h3>
+              <p>
+                Cada enlace interno indica con claridad su destino y contexto temático
+                (ej. <code>Explorar catálogo completo (117 productos)</code>,
+                <code>Ver todos los cursos de maquillaje</code>, <code>Ver Kits para Alumnas</code>),
+                fortaleciendo la arquitectura interna.
+              </p>
+            </div>
+          </article>
+
+          <article class="annotation-card">
+            <span class="pin-marker" aria-hidden="true">5</span>
+            <div>
+              <h3>Botón CTA principal y recorrido dual</h3>
+              <p>
+                Botón primario en magenta de alto contraste (<code>Comprar en Roma's Beauty</code>) acompañado del
+                recorrido académico separado (<code>Ver Cursos Candy Blush Academy</code>) visibles en el primer pliegue
+                tanto en escritorio como en teléfono.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TARJETA C · FICHA SEO COMPLETA
+         ============================================================ -->
+    <section class="seo-section-card" id="tarjeta-c" aria-labelledby="title-tarjeta-c">
+      <div class="section-head">
+        <div>
+          <span class="card-kicker">Tarjeta C · Especificación Técnica</span>
+          <h2 id="title-tarjeta-c">Ficha SEO</h2>
+        </div>
+        <span class="section-badge">Auditoría real sincronizada con index.html</span>
+      </div>
+
+      <div class="ficha-top-grid">
+        <div class="ficha-box">
+          <h3>Keyword principal y secundarias</h3>
+          <span class="kw-main">skincare coreano y maquillaje en Venezuela</span>
+          <div class="kw-pills">
+            <span class="kw-pill">skincare coreano Venezuela</span>
+            <span class="kw-pill">Medicube Venezuela</span>
+            <span class="kw-pill">Roma's Beauty tienda</span>
+            <span class="kw-pill">Candy Blush Academy</span>
+            <span class="kw-pill">cursos de automaquillaje</span>
+            <span class="kw-pill">perfumería original Venezuela</span>
+          </div>
+        </div>
+
+        <div class="ficha-box">
+          <h3>Intención de búsqueda</h3>
+          <p>
+            <strong>Mixta: Transaccional + Comercial / Educativa.</strong> Atiende a compradoras en Venezuela
+            que buscan adquirir skincare coreano original (Medicube, Anua, Purito Seoul, SKIN1004), maquillaje o
+            perfumería con envío nacional, así como a alumnas interesadas en cursos de automaquillaje con respaldo
+            técnico en química cosmética.
+          </p>
+        </div>
+
+        <div class="ficha-box">
+          <h3>URL final (Canonical)</h3>
+          <code class="ficha-url-code">https://candyblush-romas-ecommerceweb.vercel.app/</code>
+          <p>
+            Idioma declarado <code>lang="es-VE"</code>, <code>meta viewport</code> responsive estándar e indexación
+            habilitada (<code>index, follow</code>).
+          </p>
+        </div>
+      </div>
+
+      <!-- Tabla de Imágenes Principales -->
+      <h3 class="ficha-subhead">Imágenes principales (archivo, dimensiones y atributo alt)</h3>
+      <div class="table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Archivo real</th>
+              <th>Dimensiones</th>
+              <th>Atributo alt implementado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/assets/logo-candy-blush-oficial.png</code></td>
+              <td>142 × 86 px</td>
+              <td>Logotipo oficial de Candy Blush &amp; Roma's Beauty</td>
+            </tr>
+            <tr>
+              <td><code>/assets-medicube/med-01-pdrn-pink-peptide-serum.jpg</code></td>
+              <td>1000 × 1000 px</td>
+              <td>Frasco de PDRN Pink Peptide Serum 30ml de Medicube disponible en Roma's Beauty Venezuela</td>
+            </tr>
+            <tr>
+              <td><code>/assets-medicube/med-04-pdrn-pink-collagen-capsule-cream.png</code></td>
+              <td>1000 × 1000 px</td>
+              <td>PDRN Pink Collagen Capsule Cream 55g de Medicube — Cremas y Bálsamos en Roma's Beauty</td>
+            </tr>
+            <tr>
+              <td><code>/assets-medicube/med-14-kojic-acid-turmeric-niacinamide-serum.png</code></td>
+              <td>1970 × 1970 px</td>
+              <td>Medicube Kojic Acid Turmeric Niacinamide Serum 30ml de Medicube — Sérums y Esencias en Roma's Beauty</td>
+            </tr>
+            <tr>
+              <td><code>/assets-medicube/med-08-age-r-booster-pro-pink.png</code></td>
+              <td>640 × 640 px</td>
+              <td>Medicube AGE-R Booster Pro Pink Edition de Medicube — Dispositivos y Kits en Roma's Beauty</td>
+            </tr>
+            <tr>
+              <td><code>/assets-marcas/anua-01-azelaic-10-serum.jpg</code></td>
+              <td>2000 × 2000 px</td>
+              <td>Anua Azelaic 10 Hyaluron Redness Soothing Serum 30ml de Anua — Sérums y Esencias en Roma's Beauty</td>
+            </tr>
+            <tr>
+              <td><code>/assets-perfumeria/lattafa-yara-collection.png</code></td>
+              <td>1200 × 1200 px</td>
+              <td>Lattafa Yara (Colección Completa 100ml) de Lattafa — Perfumería en Roma's Beauty</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tabla de Enlaces Internos -->
+      <h3 class="ficha-subhead">Enlaces internos y textos ancla descriptivos</h3>
+      <div class="table-wrap">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Ruta interna</th>
+              <th>Ubicación</th>
+              <th>Texto ancla</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>#tienda</code></td>
+              <td>Hero (CTA principal)</td>
+              <td>Comprar en Roma's Beauty</td>
+            </tr>
+            <tr>
+              <td><code>#cursos</code></td>
+              <td>Hero (CTA secundario)</td>
+              <td>Ver Cursos Candy Blush Academy</td>
+            </tr>
+            <tr>
+              <td><code>#tienda</code></td>
+              <td>Vista previa Inicio</td>
+              <td>Explorar catálogo completo (117 productos) →</td>
+            </tr>
+            <tr>
+              <td><code>#cursos</code></td>
+              <td>Vista previa Inicio</td>
+              <td>Ver todos los cursos de maquillaje →</td>
+            </tr>
+            <tr>
+              <td><code>#cursos</code></td>
+              <td>Tarjeta destacada Hero</td>
+              <td>Explorar Candy Blush Academy →</td>
+            </tr>
+            <tr>
+              <td><code>#tienda</code></td>
+              <td>Sección Nosotros</td>
+              <td>Explorar skincare Medicube en tienda</td>
+            </tr>
+            <tr>
+              <td><code>#cursos</code></td>
+              <td>Sección Nosotros</td>
+              <td>Conocer cursos de Candy Blush Academy</td>
+            </tr>
+            <tr>
+              <td><code>#kits</code></td>
+              <td>Navegación y Bolsa vacía</td>
+              <td>Kits para Alumnas / Ver Kits para Alumnas</td>
+            </tr>
+            <tr>
+              <td><code>#club-glow</code></td>
+              <td>Navegación y Pie de página</td>
+              <td>Club Glow Blush</td>
+            </tr>
+            <tr>
+              <td><code>/admin</code></td>
+              <td>Pie de página (acceso discreto)</td>
+              <td>Panel Administrativo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Bloque Schema JSON-LD -->
+      <div class="schema-panel" aria-label="Resumen de Schema JSON-LD implementado">
+        <div class="schema-panel-head">
+          <strong>Tipo de Schema JSON-LD utilizado</strong>
+          <span>@graph: Organization + Store (Schema.org)</span>
+        </div>
+        <pre>{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Candy Blush &amp; Roma's Beauty",
+      "url": "https://candyblush-romas-ecommerceweb.vercel.app/",
+      "logo": "https://candyblush-romas-ecommerceweb.vercel.app/assets/logo-candy-blush-oficial.png",
+      "founder": { "@type": "Person", "name": "Dalinda Guzmán" },
+      "sameAs": [
+        "https://instagram.com/candyblushlife",
+        "https://instagram.com/romasbeauty.ve",
+        "https://candyblush.com.es"
+      ]
+    },
+    {
+      "@type": "Store",
+      "name": "Roma's Beauty — Tienda Oficial de Candy Blush",
+      "currenciesAccepted": "USD, VES",
+      "paymentAccepted": "Pago Móvil, Transferencia Bancaria, Zelle, Binance USDT",
+      "areaServed": { "@type": "Country", "name": "Venezuela" },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Maturín",
+        "addressRegion": "Estado Monagas",
+        "addressCountry": "VE"
+      }
+    }
+  ]
+}</pre>
+      </div>
+    </section>
+
+    <p class="deliverable-footer">
+      Candy Blush &amp; Roma's Beauty · Entregable visual SEO independiente (<code>seo-mockup.html</code>) ·
+      Instituto Universitario de Tecnología Superior de Oriente (IUTSO), Maturín, Estado Monagas.
+    </p>
+  </div>
+</body>
+</html>
