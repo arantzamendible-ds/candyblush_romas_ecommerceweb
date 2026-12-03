@@ -6,7 +6,9 @@
   'use strict';
 
   const FREE_SHIPPING_THRESHOLD = 75;
-  const BCV_RATE = 930;
+  const FALLBACK_BCV_RATE = 930;
+  const BCV_CACHE_KEY = 'candyblush_bcv_rate_v1';
+  const BCV_DIRECT_API_URL = 'https://ve.dolarapi.com/v1/dolares/oficial';
   const VIP_COUPON_CODE = 'GLOW15';
   const VIP_COUPON_RATE = 0.15;
 
@@ -1318,6 +1320,9 @@
     featuredProduct: { product_id: 'med-1', units_ordered: 0, is_default: true },
     activeProductDetailId: null,
     activeCourseEnrollId: null,
+    bcvRate: FALLBACK_BCV_RATE,
+    bcvMode: 'fallback', // 'auto' | 'cache' | 'fallback'
+    bcvUpdatedAt: null,
   };
 
   // =========================================================================
@@ -1327,9 +1332,148 @@
     return `$${Number(n).toFixed(2)} USD`;
   }
 
+  function getActiveBcvRate() {
+    const r = Number(state.bcvRate);
+    return Number.isFinite(r) && r > 10 ? r : FALLBACK_BCV_RATE;
+  }
+
   function formatBs(usd) {
-    const bs = Number(usd) * BCV_RATE;
+    const bs = Number(usd) * getActiveBcvRate();
     return `Bs. ${bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  }
+
+  function formatBcvRateDisplay() {
+    return getActiveBcvRate().toLocaleString('es-VE', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  }
+
+  function getBcvModeLabel() {
+    if (state.bcvMode === 'auto') return 'Automática';
+    if (state.bcvMode === 'cache') return 'Respaldo (caché)';
+    return 'Respaldo';
+  }
+
+  function loadCachedBcvRate() {
+    try {
+      const raw = localStorage.getItem(BCV_CACHE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      const r = Number(parsed?.rate);
+      if (Number.isFinite(r) && r > 10 && r < 1000000) {
+        state.bcvRate = r;
+        state.bcvMode = 'cache';
+        state.bcvUpdatedAt = parsed.updatedAt || null;
+      }
+    } catch (_) {
+      // Mantener respaldo 930
+    }
+  }
+
+  function saveCachedBcvRate(rate, updatedAt) {
+    try {
+      localStorage.setItem(
+        BCV_CACHE_KEY,
+        JSON.stringify({ rate: Number(rate), updatedAt: updatedAt || null, savedAt: Date.now() })
+      );
+    } catch (_) {
+      // Ignorar si almacenamiento no está disponible
+    }
+  }
+
+  function updateBcvRateBadges() {
+    const rateTxt = formatBcvRateDisplay();
+    const modeTxt = getBcvModeLabel();
+    const shopBadge = document.getElementById('bcvRateBadge');
+    if (shopBadge) {
+      shopBadge.textContent = `Tasa BCV: Bs. ${rateTxt} · ${modeTxt}`;
+    }
+    const heroChip = document.getElementById('heroBcvRateChip');
+    if (heroChip) {
+      heroChip.textContent = `✓ Tasa BCV: Bs. ${rateTxt} · ${modeTxt}`;
+    }
+    const summaryLabel = document.getElementById('summaryBsLabel');
+    if (summaryLabel) {
+      summaryLabel.textContent = `Referencia BCV (Bs. ${rateTxt} · ${modeTxt})`;
+    }
+  }
+
+  function refreshAllBsDisplays() {
+    updateBcvRateBadges();
+    renderHomePreviews();
+    renderShopCatalog();
+    renderKits();
+    renderCartUI();
+    const pdModal = document.getElementById('productDetailModal');
+    if (pdModal && !pdModal.hidden && state.activeProductDetailId) {
+      const p = ALL_PRODUCTS.find((x) => x.id === state.activeProductDetailId);
+      if (p) {
+        const pdBs = document.getElementById('pdBs');
+        if (pdBs) pdBs.textContent = `Referencia BCV: ${formatBs(p.price)} (${formatBcvRateDisplay()} Bs/$)`;
+      }
+    }
+    const coModal = document.getElementById('checkoutModal');
+    if (coModal && !coModal.hidden) {
+      updateCheckoutTotalsUI();
+    }
+    const ceModal = document.getElementById('courseEnrollModal');
+    if (ceModal && !ceModal.hidden && state.activeCourseEnrollId) {
+      const c = COURSES.find((x) => x.id === state.activeCourseEnrollId);
+      if (c) {
+        const ceBs = document.getElementById('ceFinalBs');
+        if (ceBs) ceBs.textContent = `Ref. BCV: ${formatBs(c.price)} (${formatBcvRateDisplay()} Bs/$)`;
+        const ceInst = document.getElementById('cePaymentInstructions');
+        if (ceInst) ceInst.innerHTML = getPaymentInstructionsHTML(state.cePaymentMethod, c.price);
+      }
+    }
+  }
+
+  async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    try {
+      const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (_) {
+      return null;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function syncBcvRateFromApi() {
+    // 1) Intentar endpoint del servidor propio (/api/exchange-rate, sin CORS en local y Vercel)
+    const serverData = await fetchJsonWithTimeout('/api/exchange-rate', 4500);
+    if (serverData && serverData.ok) {
+      const r = Number(serverData.rate);
+      if (Number.isFinite(r) && r > 10 && r < 1000000 && serverData.source === 'api') {
+        state.bcvRate = r;
+        state.bcvMode = 'auto';
+        state.bcvUpdatedAt = serverData.updated_at || null;
+        saveCachedBcvRate(r, state.bcvUpdatedAt);
+        refreshAllBsDisplays();
+        return;
+      }
+    }
+
+    // 2) Respaldo directo a ve.dolarapi.com (JSON público oficial BCV con CORS habilitado)
+    const directData = await fetchJsonWithTimeout(BCV_DIRECT_API_URL, 4500);
+    if (directData) {
+      const r = Number(directData.promedio || directData.venta || directData.compra);
+      if (Number.isFinite(r) && r > 10 && r < 1000000) {
+        state.bcvRate = Math.round(r * 10000) / 10000;
+        state.bcvMode = 'auto';
+        state.bcvUpdatedAt = directData.fechaActualizacion || null;
+        saveCachedBcvRate(state.bcvRate, state.bcvUpdatedAt);
+        refreshAllBsDisplays();
+        return;
+      }
+    }
+
+    // 3) Si ambas consultas fallan o no hay red, se conserva caché válido o respaldo 930 Bs
+    updateBcvRateBadges();
   }
 
   function escapeHtml(str) {
@@ -1795,7 +1939,7 @@
       <article class="kit-card">
         <div class="kit-top-row">
           <span class="pill-fuchsia">${kit.badge}</span>
-          <span class="pill-wine">Flujo A · Envío Venezuela</span>
+          <span class="pill-wine">Envío a Venezuela</span>
         </div>
         <div class="kit-thumbs-row">
           ${(kitThumbs[kit.id] || []).map((src, idx) => `<img src="${src}" alt="Producto ${idx + 1} incluido en ${escapeHtml(kit.name)}" width="68" height="68" loading="lazy" decoding="async" />`).join('')}
@@ -2829,9 +2973,11 @@
   }
 
   async function init() {
+    loadCachedBcvRate();
     await loadExtraCatalog();
     loadPersistedState();
     populateBrandSelect();
+    updateBcvRateBadges();
     renderHomePreviews();
     renderShopCatalog();
     renderKits();
@@ -2843,6 +2989,7 @@
     renderHeroFeaturedProduct();
     syncSeatsFromServer();
     syncFeaturedFromServer();
+    syncBcvRateFromApi();
   }
 
   if (document.readyState === 'loading') {

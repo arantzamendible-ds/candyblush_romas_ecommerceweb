@@ -24,6 +24,7 @@ import tempfile
 import threading
 import time
 import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 
 # ==========================================================================
@@ -89,6 +90,57 @@ FREE_SHIPPING_THRESHOLD = 75.0
 VIP_COUPON_CODE = "GLOW15"
 VIP_COUPON_RATE = 0.15
 BCV_RATE = 930.0
+BCV_RATE_API_URL = os.environ.get("BCV_RATE_API_URL", "https://ve.dolarapi.com/v1/dolares/oficial")
+BCV_CACHE_TTL_SECONDS = 1800  # 30 minutos
+_BCV_LOCK = threading.Lock()
+_BCV_CACHE = {
+    "rate": BCV_RATE,
+    "source": "fallback",
+    "updated_at": None,
+    "fetched_at": 0.0,
+}
+
+
+def get_live_bcv_rate(force=False):
+    """Consulta la tasa oficial BCV desde ve.dolarapi.com con caché y respaldo automático en 930 Bs."""
+    now = time.time()
+    with _BCV_LOCK:
+        if not force and _BCV_CACHE["fetched_at"] > 0 and (now - _BCV_CACHE["fetched_at"]) < BCV_CACHE_TTL_SECONDS:
+            return dict(_BCV_CACHE)
+
+    try:
+        req = urllib.request.Request(
+            BCV_RATE_API_URL,
+            headers={"Accept": "application/json", "User-Agent": "CandyBlushRomasBeauty/3.0"},
+        )
+        with urllib.request.urlopen(req, timeout=4.5) as resp:
+            if resp.status == 200:
+                payload = json.loads(resp.read().decode("utf-8"))
+                raw_rate = payload.get("promedio") or payload.get("venta") or payload.get("compra")
+                rate_val = float(raw_rate)
+                if 10.0 < rate_val < 1_000_000.0:
+                    updated_at = payload.get("fechaActualizacion")
+                    with _BCV_LOCK:
+                        _BCV_CACHE.update(
+                            {
+                                "rate": round(rate_val, 4),
+                                "source": "api",
+                                "updated_at": updated_at,
+                                "fetched_at": time.time(),
+                            }
+                        )
+                        return dict(_BCV_CACHE)
+    except Exception as exc:
+        print(f"[WARN] Consulta BCV externa falló, usando respaldo ({_BCV_CACHE['rate']}): {exc}", flush=True)
+
+    with _BCV_LOCK:
+        fallback_source = "cache" if _BCV_CACHE["source"] == "api" else "fallback"
+        return {
+            "rate": _BCV_CACHE["rate"],
+            "source": fallback_source,
+            "updated_at": _BCV_CACHE["updated_at"],
+            "fetched_at": _BCV_CACHE["fetched_at"],
+        }
 
 # Tarifas de envío Venezuela según Especificación Técnica
 SHIPPING_CITIES = {
@@ -678,6 +730,22 @@ class CandyBlushHandler(http.server.BaseHTTPRequestHandler):
             )
             return
 
+        if path == "/api/exchange-rate":
+            qs = urllib.parse.parse_qs(parsed.query)
+            force_refresh = qs.get("refresh", ["0"])[0] in ("1", "true")
+            info = get_live_bcv_rate(force=force_refresh)
+            self.send_json(
+                200,
+                {
+                    "ok": True,
+                    "rate": info["rate"],
+                    "source": info["source"],
+                    "updated_at": info["updated_at"],
+                    "fallback_rate": BCV_RATE,
+                },
+            )
+            return
+
         if path == "/api/seats":
             with get_db() as conn:
                 seats = get_course_seats_map(conn)
@@ -952,7 +1020,8 @@ class CandyBlushHandler(http.server.BaseHTTPRequestHandler):
             shipping_usd = 0.0
 
         total_usd = round(discounted_subtotal + shipping_usd, 2)
-        total_bs = round(total_usd * BCV_RATE, 2)
+        active_bcv_rate = float(get_live_bcv_rate()["rate"])
+        total_bs = round(total_usd * active_bcv_rate, 2)
         full_address = f"[{delivery_agency}] {delivery_address}" if delivery_agency else delivery_address
 
         with get_db() as conn:
@@ -1063,7 +1132,8 @@ class CandyBlushHandler(http.server.BaseHTTPRequestHandler):
 
         course = CATALOG_COURSES[course_id]
         price_usd = round(float(course["price"]), 2)
-        total_bs = round(price_usd * BCV_RATE, 2)
+        active_bcv_rate = float(get_live_bcv_rate()["rate"])
+        total_bs = round(price_usd * active_bcv_rate, 2)
 
         course_item = {
             "type": "course",

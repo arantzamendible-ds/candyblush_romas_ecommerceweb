@@ -889,9 +889,94 @@
     }
 
     @media print {
-      body { background: #FFFFFF; }
-      .header-nav-pills { display: none; }
-      .seo-section-card, .deliverable-header { box-shadow: none; break-inside: avoid; }
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        font-size: 12px;
+      }
+
+      .page-shell {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .header-nav-pills { display: none !important; }
+
+      .deliverable-header {
+        box-shadow: none;
+        padding: 18px 20px;
+        margin-bottom: 16px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .seo-section-card {
+        box-shadow: none;
+        padding: 20px 22px;
+        margin-bottom: 16px;
+        break-inside: auto;
+        page-break-inside: auto;
+      }
+
+      .section-head,
+      .ficha-subhead,
+      h2,
+      h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .google-stage,
+      .serp-result-box,
+      .serp-metric-pill,
+      .wireframe-browser,
+      .annotation-card,
+      .ficha-box,
+      .schema-panel {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .table-wrap {
+        overflow: visible !important;
+        border-radius: 10px;
+      }
+
+      .seo-table {
+        width: 100%;
+        table-layout: auto;
+        border-collapse: collapse;
+      }
+
+      .seo-table thead {
+        display: table-header-group;
+      }
+
+      .seo-table tr,
+      .seo-table td,
+      .seo-table th {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .seo-table code {
+        white-space: normal;
+        word-break: break-word;
+      }
+
+      .schema-panel pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
     }
   </style>
 </head>
@@ -909,6 +994,14 @@
             width="142"
             height="86"
             class="header-logo"
+          />
+          <img
+            src="/assets/logo-romas-beauty-oficial.png"
+            alt="Logotipo oficial de Roma's Beauty"
+            width="600"
+            height="346"
+            class="header-logo"
+            style="height: 36px;"
           />
           <span class="header-tag">Entregable SEO On-Page · 2026</span>
         </div>
@@ -1012,7 +1105,7 @@
             <span class="pin-marker wf-pin-float" aria-label="Marcador 1">1</span>
             <div class="wf-header-brand">
               <img src="/assets/logo-candy-blush-oficial.png" alt="Logo Candy Blush en esquema" width="142" height="86" />
-              <span>&amp; Roma's Beauty</span>
+              <img src="/assets/logo-romas-beauty-oficial.png" alt="Logo Roma's Beauty en esquema" width="600" height="346" style="height: 22px;" />
             </div>
             <div class="wf-nav-links">
               <span class="is-active">Inicio</span>
@@ -1049,7 +1142,7 @@
                 width="96"
                 height="96"
               />
-              <span class="wf-alt-pill">alt + 1000×1000px</span>
+              <span class="wf-alt-pill">alt + 1000 × 1000 px</span>
             </div>
           </div>
 
@@ -1227,7 +1320,12 @@
             <tr>
               <td><code>/assets/logo-candy-blush-oficial.png</code></td>
               <td>142 × 86 px</td>
-              <td>Logotipo oficial de Candy Blush &amp; Roma's Beauty</td>
+              <td>Logotipo oficial de Candy Blush</td>
+            </tr>
+            <tr>
+              <td><code>/assets/logo-romas-beauty-oficial.png</code></td>
+              <td>600 × 346 px</td>
+              <td>Logotipo oficial de Roma's Beauty</td>
             </tr>
             <tr>
               <td><code>/assets-medicube/med-01-pdrn-pink-peptide-serum.jpg</code></td>

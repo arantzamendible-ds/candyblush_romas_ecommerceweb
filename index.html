@@ -122,22 +122,6 @@
   <div class="top-pink-ribbon" aria-hidden="true"></div>
 
   <!-- =========================================================
-       TOP ANNOUNCEMENT BAR (#710838)
-  ========================================================== -->
-  <div class="announcement-bar" role="region" aria-label="Promociones y beneficios">
-    <div class="container announcement-inner">
-      <p>
-        <span class="announcement-pill">VENEZUELA</span>
-        <strong>Envío GRATIS desde $75.00 USD</strong> · Cupón VIP
-        <button type="button" class="inline-coupon-trigger" data-apply-coupon="GLOW15">
-          GLOW15 (15% OFF)
-        </button>
-        · Catálogo Oficial <strong>117 productos</strong>: Skincare, Maquillaje, Capilar/Corporal y Perfumería
-      </p>
-    </div>
-  </div>
-
-  <!-- =========================================================
        HEADER FIJO STICKY (#FCECF4 con backdrop-blur) — 6 VISTAS
   ========================================================== -->
   <header class="site-header" id="siteHeader">
@@ -145,7 +129,7 @@
       <a href="#inicio" class="brand-logo" data-route="inicio" aria-label="Candy Blush &amp; Roma's Beauty Inicio">
         <img
           src="/assets/logo-candy-blush-oficial.png"
-          alt="Logotipo oficial de Candy Blush &amp; Roma's Beauty"
+          alt="Logotipo oficial de Candy Blush"
           width="142"
           height="86"
           decoding="async"
@@ -154,7 +138,14 @@
         <span class="brand-lockup-divider" aria-hidden="true"></span>
         <span class="brand-romas-stack">
           <span class="brand-romas-amp">&amp; Tienda Oficial</span>
-          <span class="romas-script-mini">R<span class="sparkle-o">o</span>ma's Beauty</span>
+          <img
+            src="/assets/logo-romas-beauty-oficial.png"
+            alt="Logotipo oficial de Roma's Beauty"
+            width="600"
+            height="346"
+            decoding="async"
+            class="brand-romas-logo"
+          />
         </span>
       </a>
 
@@ -270,6 +261,7 @@
               <li>✓ Evaluación técnica pH &amp; INCI</li>
               <li>✓ Pago Móvil BCV, Transferencia, Zelle &amp; Binance</li>
               <li>✓ Envío gratis en Venezuela desde $75 USD</li>
+              <li id="heroBcvRateChip">✓ Tasa BCV: Bs. 930,00 · Respaldo</li>
             </ul>
           </div>
 
@@ -458,8 +450,20 @@
           <div class="preview-block">
             <div class="preview-header">
               <div>
-                <span class="section-kicker">Flujo A · Productos Físicos</span>
-                <h2 class="section-title">Favoritos de <span class="romas-display-inline">Roma's Beauty</span> · Medicube</h2>
+                <span class="section-kicker">Tienda Online · Envíos a Venezuela</span>
+                <h2 class="section-title section-title-with-logo">
+                  <span>Favoritos de</span>
+                  <img
+                    src="/assets/logo-romas-beauty-oficial.png"
+                    alt="Roma's Beauty"
+                    width="600"
+                    height="346"
+                    loading="lazy"
+                    decoding="async"
+                    class="inline-romas-logo"
+                  />
+                  <span>· Medicube</span>
+                </h2>
               </div>
               <a href="#tienda" class="btn btn-outline-wine btn-sm" data-route="tienda">Explorar catálogo completo (117 productos) →</a>
             </div>
@@ -469,7 +473,7 @@
           <div class="preview-block preview-block-courses">
             <div class="preview-header">
               <div>
-                <span class="section-kicker">Flujo B · Inscripción Académica Directa</span>
+                <span class="section-kicker">Cursos y Matrícula Online</span>
                 <h2 class="section-title">Próximos Cursos en <em>Candy Blush Academy</em></h2>
               </div>
               <a href="#cursos" class="btn btn-outline-wine btn-sm" data-route="cursos">Ver todos los cursos de maquillaje →</a>
@@ -486,21 +490,37 @@
     <section class="page-view" id="view-tienda" data-view="tienda" hidden>
       <div class="page-hero-band page-hero-romas">
         <div class="container page-hero-flex">
-          <div>
-            <span class="pill-wine">Flujo A · Tienda Online Venezuela</span>
-            <h2 class="romas-hero-title">
-              R<span class="sparkle-o">o</span>ma's Beauty
+          <div class="romas-hero-brand-col">
+            <span class="pill-wine">Envío a toda Venezuela · Tienda Oficial</span>
+            <h2 class="romas-hero-logo-heading">
+              <span class="sr-only">Roma's Beauty</span>
+              <img
+                src="/assets/logo-romas-beauty-oficial.png"
+                alt="Logotipo oficial de Roma's Beauty"
+                width="600"
+                height="346"
+                decoding="async"
+                class="romas-hero-logo-img"
+              />
             </h2>
             <p class="page-hero-sub">
               Catálogo oficial de skincare coreano, dermocosmética, maquillaje, cuidado capilar/corporal y
               <strong>perfumería original</strong>. Filtra por marca, categoría o tipo de piel. Envío gratis a toda Venezuela desde <strong>$75.00 USD</strong>.
             </p>
           </div>
-          <div class="shop-coupon-pill-card">
-            <span class="pill-fuchsia">Beneficio Club Glow</span>
-            <p>Usa <strong>GLOW15</strong> en tu bolsa para obtener <strong>15% OFF</strong>.</p>
-            <button type="button" class="btn btn-primary btn-sm" data-apply-coupon="GLOW15">Activar GLOW15</button>
-          </div>
+          <aside class="shop-coupon-pill-card" aria-label="Cupón VIP Club Glow">
+            <div class="coupon-card-top">
+              <span class="coupon-card-kicker">Club Glow Blush</span>
+              <span class="coupon-card-discount">15% OFF</span>
+            </div>
+            <p class="coupon-card-title">Beneficio VIP en tu bolsa</p>
+            <p class="coupon-card-copy">
+              Aplica el código <strong class="coupon-code-inline">GLOW15</strong> y ahorra en tus favoritos de Roma's Beauty.
+            </p>
+            <button type="button" class="btn btn-primary btn-sm btn-block" data-apply-coupon="GLOW15">
+              Activar GLOW15
+            </button>
+          </aside>
         </div>
       </div>
 
@@ -577,8 +597,8 @@
         </div>
 
         <div class="catalog-status-row">
-          <p class="catalog-count" id="catalogCountText">Mostrando 24 de 24 productos de Medicube</p>
-          <span class="catalog-badge-info">Precios en USD + referencia BCV</span>
+          <p class="catalog-count" id="catalogCountText">Mostrando 117 de 117 productos del catálogo</p>
+          <span class="catalog-badge-info" id="bcvRateBadge" aria-live="polite">Tasa BCV: Bs. 930,00 · Respaldo</span>
         </div>
 
         <div class="products-grid" id="productsGrid" aria-live="polite"></div>
@@ -664,7 +684,7 @@
     <section class="page-view" id="view-kits" data-view="kits" hidden>
       <div class="page-hero-band page-hero-cream">
         <div class="container">
-          <span class="pill-fuchsia">Sub-Catálogo Curado · Flujo A (Productos Físicos)</span>
+          <span class="pill-fuchsia">Sub-Catálogo Curado · Envíos a Venezuela</span>
           <h2 class="section-title page-h1">Kits para <em>Alumnas</em> Candy Blush</h2>
           <p class="page-hero-sub">
             Selección cerrada de fórmulas <strong>Medicube</strong> armadas por Dalinda Guzmán para acompañar
@@ -680,13 +700,13 @@
     </section>
 
     <!-- =========================================================
-         VISTA 4: CANDY BLUSH ACADEMY (#cursos) — FLUJO B EXCLUSIVO
+         VISTA 4: CANDY BLUSH ACADEMY (#cursos)
     ========================================================== -->
     <section class="page-view" id="view-cursos" data-view="cursos" hidden>
       <div class="page-hero-band page-hero-blush">
         <div class="container academy-hero-grid">
           <div>
-            <span class="pill-wine">Flujo B · Inscripción Académica Directa (Sin Envío Físico)</span>
+            <span class="pill-wine">Cursos y Matrícula Online · Cupos Limitados</span>
             <h2 class="section-title page-h1">Candy Blush <em>Academy</em></h2>
             <p class="page-hero-sub">
               Formación profesional y talleres prácticos de automaquillaje y química cosmética dictados por
@@ -752,7 +772,18 @@
 
           <article class="about-card about-card-cream">
             <span class="pill-wine">Dos Marcas, Un Ecosistema</span>
-            <h3>Candy Blush + <span class="romas-display-inline">Roma's Beauty</span></h3>
+            <h3 class="about-brand-heading">
+              <span>Candy Blush +</span>
+              <img
+                src="/assets/logo-romas-beauty-oficial.png"
+                alt="Roma's Beauty"
+                width="600"
+                height="346"
+                loading="lazy"
+                decoding="async"
+                class="inline-romas-logo inline-romas-logo-sm"
+              />
+            </h3>
             <p>
               <strong>Candy Blush Academy</strong> nace como el espacio de educación donde las alumnas aprenden
               el porqué de cada activo y técnica. <strong>Roma's Beauty (@romasbeauty.ve)</strong> complementa esa
@@ -786,8 +817,8 @@
             </article>
             <article class="value-card">
               <span class="value-num">03</span>
-              <h3>Flujos Independientes Claros</h3>
-              <p>Los productos físicos se gestionan con envío calculado en la Bolsa (Flujo A), mientras los cursos se matriculan sin envío (Flujo B).</p>
+              <h3>Compra y Matrícula Separadas</h3>
+              <p>Tus productos físicos se gestionan con envío calculado en la Bolsa, mientras los cursos se matriculan directo en línea sin costo de envío.</p>
             </article>
             <article class="value-card">
               <span class="value-num">04</span>
@@ -922,7 +953,18 @@
             class="footer-logo-official"
           />
           <span class="brand-lockup-divider" aria-hidden="true"></span>
-          <span class="footer-romas-accent">R<span class="sparkle-o">o</span>ma's Beauty</span>
+          <span class="footer-romas-stack">
+            <span class="brand-romas-amp">&amp; Tienda Oficial</span>
+            <img
+              src="/assets/logo-romas-beauty-oficial.png"
+              alt="Logotipo oficial de Roma's Beauty"
+              width="600"
+              height="346"
+              loading="lazy"
+              decoding="async"
+              class="footer-romas-logo"
+            />
+          </span>
         </div>
         <p class="footer-desc">
           Skincare coreano original, maquillaje, perfumería y formación profesional en química cosmética liderada por <strong>Dalinda Guzmán</strong>.
@@ -992,7 +1034,7 @@
     <div class="cart-drawer-header">
       <div>
         <h2 id="cartDrawerTitle">Bolsa de Productos</h2>
-        <p class="cart-drawer-sub">Flujo A · Productos Roma's Beauty &amp; Kits para Alumnas</p>
+        <p class="cart-drawer-sub">Productos Roma's Beauty y Kits para Alumnas</p>
       </div>
       <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="Cerrar bolsa">&times;</button>
     </div>
@@ -1062,7 +1104,7 @@
             <strong id="summaryTotal">$0.00 USD</strong>
           </div>
           <div class="total-row total-row-bs">
-            <span>Referencia en Bolívares (BCV)</span>
+            <span id="summaryBsLabel">Referencia en Bolívares (BCV)</span>
             <strong id="summaryBsTotal">Bs. 0,00</strong>
           </div>
         </div>
@@ -1106,7 +1148,7 @@
     <div class="modal-card modal-card-checkout">
       <div class="modal-header">
         <div>
-          <span class="pill-fuchsia">Flujo A · Compra de Productos y Kits</span>
+          <span class="pill-fuchsia">Compra de Productos y Kits</span>
           <h3 id="checkoutModalTitle">Datos de Envío y Comprobante de Pago</h3>
         </div>
         <button type="button" class="icon-close-btn" data-close-modal="checkoutModal" aria-label="Cerrar checkout">&times;</button>
@@ -1274,7 +1316,7 @@
     <div class="modal-card modal-card-checkout">
       <div class="modal-header">
         <div>
-          <span class="pill-wine">Flujo B · Matrícula Exclusiva Candy Blush Academy</span>
+          <span class="pill-wine">Matrícula Online · Candy Blush Academy</span>
           <h3 id="ceModalTitle">Temario e Inscripción al Curso</h3>
         </div>
         <button type="button" class="icon-close-btn" data-close-modal="courseEnrollModal" aria-label="Cerrar inscripción">&times;</button>

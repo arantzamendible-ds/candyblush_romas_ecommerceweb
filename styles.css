@@ -121,6 +121,18 @@ button { cursor: pointer; }
   display: none !important;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 [data-asset-img].is-missing {
   display: none !important;
 }
@@ -345,21 +357,63 @@ button { cursor: pointer; }
 .brand-romas-stack {
   display: flex;
   flex-direction: column;
-  line-height: 1.05;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+  line-height: 1;
 }
 
 .brand-romas-amp {
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--brand-raspberry);
+  line-height: 1.1;
 }
 
-.brand-romas-stack .romas-script-mini {
-  font-size: 0.95rem;
-  color: var(--brand-magenta-cta);
-  line-height: 1.15;
+.brand-romas-logo {
+  height: 30px;
+  width: auto;
+  max-width: 82px;
+  object-fit: contain;
+  display: block;
+}
+
+.section-title-with-logo,
+.about-brand-heading {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.inline-romas-logo {
+  height: clamp(34px, 4.2vw, 48px);
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.inline-romas-logo-sm {
+  height: 34px;
+  max-width: 112px;
+}
+
+.romas-hero-logo-heading {
+  margin: 14px 0 12px;
+  line-height: 1;
+}
+
+.romas-hero-logo-img {
+  height: clamp(64px, 8.5vw, 94px);
+  width: auto;
+  max-width: min(260px, 82vw);
+  object-fit: contain;
+  display: block;
 }
 
 .main-nav { display: flex; align-items: center; gap: 6px; }
@@ -471,15 +525,80 @@ button { cursor: pointer; }
 .page-content-pad { padding: 52px 0 84px; }
 
 .shop-coupon-pill-card {
-  background: var(--white);
-  border: 1.5px dashed var(--primary);
-  border-radius: var(--radius-lg);
-  padding: 18px 22px;
-  max-width: 310px;
-  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, #FFF7FB 58%, #FAF4D8 100%);
+  border: 1px solid rgba(185, 49, 96, 0.22);
+  border-radius: 20px;
+  padding: 22px 24px 20px;
+  width: 100%;
+  max-width: 336px;
+  box-shadow: 0 14px 34px rgba(113, 8, 56, 0.09);
+  backdrop-filter: blur(8px);
 }
 
-.shop-coupon-pill-card p { margin: 8px 0 12px; font-size: 0.86rem; color: var(--ink); }
+.shop-coupon-pill-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand-pink-ribbon) 0%, var(--brand-magenta-cta) 55%, var(--brand-burgundy) 100%);
+}
+
+.coupon-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.coupon-card-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-raspberry);
+}
+
+.coupon-card-discount {
+  background: var(--brand-burgundy);
+  color: var(--bg-cream-warm);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.coupon-card-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.coupon-card-copy {
+  margin: 0 0 15px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+.coupon-code-inline {
+  display: inline-block;
+  background: var(--bg-blush-soft);
+  color: var(--brand-burgundy);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 1px 7px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
 
 /* ==========================================================================
    HERO EDITORIAL (VISTA INICIO) — FONDO #FCECF4
@@ -1321,12 +1440,20 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
   object-fit: contain;
   display: block;
 }
-.footer-romas-accent {
-  font-family: var(--font-romas);
-  font-size: 1.1rem;
-  color: var(--brand-magenta-cta);
-  font-weight: 400;
-  line-height: 1.1;
+.footer-romas-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+}
+
+.footer-romas-logo {
+  height: 38px;
+  width: auto;
+  max-width: 102px;
+  object-fit: contain;
+  display: block;
 }
 .footer-desc { margin: 0 0 10px; font-size: 0.85rem; color: var(--text-muted); max-width: 390px; }
 .footer-academic-credit {
@@ -1583,8 +1710,8 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
   .brand-logo-official { height: 32px; max-width: 66px; flex-shrink: 0; }
   .brand-lockup-divider { height: 22px; }
   .brand-romas-stack { min-width: 0; }
-  .brand-romas-amp { font-size: 0.54rem; letter-spacing: 0.08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .brand-romas-stack .romas-script-mini { font-size: 0.82rem; white-space: nowrap; }
+  .brand-romas-amp { font-size: 0.52rem; letter-spacing: 0.08em; white-space: nowrap; }
+  .brand-romas-logo { height: 23px; max-width: 64px; }
   .header-actions { gap: 6px; flex-shrink: 0; }
   .cart-trigger-btn { padding: 7px 11px; gap: 5px; font-size: 0.8rem; }
   .cart-badge { min-width: 20px; height: 20px; font-size: 0.7rem; }
@@ -1652,9 +1779,9 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
 
 @media (max-width: 390px) {
   .cart-trigger-label { display: none; }
-  .brand-romas-amp { display: none; }
+  .brand-romas-amp { font-size: 0.48rem; letter-spacing: 0.05em; }
   .brand-logo-official { height: 29px; max-width: 60px; }
-  .brand-romas-stack .romas-script-mini { font-size: 0.78rem; }
+  .brand-romas-logo { height: 20px; max-width: 56px; }
   .metrics-grid { grid-template-columns: minmax(0, 1fr); }
   .product-actions { grid-template-columns: minmax(0, 1fr); }
 }
