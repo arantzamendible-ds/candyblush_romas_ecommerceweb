@@ -317,10 +317,11 @@ button { cursor: pointer; }
   position: sticky;
   top: 0;
   z-index: 60;
-  background-color: rgba(252, 236, 244, 0.92);
+  background: linear-gradient(90deg, rgba(255, 148, 200, 0.96) 0%, rgba(247, 141, 194, 0.96) 100%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 2px solid var(--brand-burgundy);
+  box-shadow: 0 6px 20px rgba(113, 8, 56, 0.14);
 }
 
 .header-inner {
@@ -336,12 +337,17 @@ button { cursor: pointer; }
   align-items: center;
   gap: 11px;
   flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(113, 8, 56, 0.16);
+  box-shadow: 0 4px 12px rgba(113, 8, 56, 0.1);
 }
 
 .brand-logo-official {
-  height: 44px;
+  height: 40px;
   width: auto;
-  max-width: 110px;
+  max-width: 102px;
   object-fit: contain;
   display: block;
 }
@@ -421,18 +427,18 @@ button { cursor: pointer; }
 .nav-link {
   font-family: var(--font-sans);
   font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-primary);
+  font-weight: 700;
+  color: #3D1A2B;
   padding: 8px 14px;
   border-radius: 9999px;
   transition: all var(--transition);
 }
 
-.nav-link:hover { color: var(--brand-raspberry); background: rgba(185, 49, 96, 0.08); }
+.nav-link:hover { color: var(--brand-burgundy); background: rgba(255, 255, 255, 0.5); }
 .nav-link.is-active {
-  background-color: var(--brand-magenta-cta);
+  background-color: var(--brand-burgundy);
   color: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(226, 27, 121, 0.25);
+  box-shadow: 0 6px 16px rgba(113, 8, 56, 0.28);
 }
 
 .header-actions { display: flex; align-items: center; gap: 10px; }
@@ -443,15 +449,16 @@ button { cursor: pointer; }
   gap: 8px;
   background-color: var(--brand-burgundy);
   color: #FFFFFF;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 9999px;
   padding: 9px 16px;
   font-size: 0.87rem;
   font-weight: 600;
+  box-shadow: 0 4px 12px rgba(113, 8, 56, 0.22);
   transition: all var(--transition);
 }
 
-.cart-trigger-btn:hover { background-color: var(--brand-magenta-cta); transform: translateY(-1px); }
+.cart-trigger-btn:hover { background-color: var(--wine-deep); transform: translateY(-1px); }
 
 .cart-badge {
   display: inline-flex;
@@ -461,8 +468,8 @@ button { cursor: pointer; }
   height: 22px;
   padding-inline: 6px;
   border-radius: 9999px;
-  background-color: var(--brand-magenta-cta);
-  color: #FFFFFF;
+  background-color: var(--bg-cream-warm);
+  color: var(--brand-burgundy);
   font-size: 0.74rem;
   font-weight: 700;
 }
@@ -1706,12 +1713,12 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
 
   /* Encabezado compacto en teléfono: logo + Roma's Beauty + bolsa + menú sin salirse */
   .header-inner { min-height: 64px; gap: 8px; }
-  .brand-logo { gap: 7px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
-  .brand-logo-official { height: 32px; max-width: 66px; flex-shrink: 0; }
-  .brand-lockup-divider { height: 22px; }
+  .brand-logo { gap: 7px; min-width: 0; flex: 0 1 auto; overflow: hidden; padding: 4px 10px; }
+  .brand-logo-official { height: 29px; max-width: 60px; flex-shrink: 0; }
+  .brand-lockup-divider { height: 20px; }
   .brand-romas-stack { min-width: 0; }
-  .brand-romas-amp { font-size: 0.52rem; letter-spacing: 0.08em; white-space: nowrap; }
-  .brand-romas-logo { height: 23px; max-width: 64px; }
+  .brand-romas-amp { font-size: 0.5rem; letter-spacing: 0.07em; white-space: nowrap; }
+  .brand-romas-logo { height: 21px; max-width: 58px; }
   .header-actions { gap: 6px; flex-shrink: 0; }
   .cart-trigger-btn { padding: 7px 11px; gap: 5px; font-size: 0.8rem; }
   .cart-badge { min-width: 20px; height: 20px; font-size: 0.7rem; }
@@ -1779,9 +1786,10 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
 
 @media (max-width: 390px) {
   .cart-trigger-label { display: none; }
-  .brand-romas-amp { font-size: 0.48rem; letter-spacing: 0.05em; }
-  .brand-logo-official { height: 29px; max-width: 60px; }
-  .brand-romas-logo { height: 20px; max-width: 56px; }
+  .brand-logo { padding: 3px 8px; gap: 6px; }
+  .brand-romas-amp { font-size: 0.46rem; letter-spacing: 0.04em; }
+  .brand-logo-official { height: 26px; max-width: 54px; }
+  .brand-romas-logo { height: 19px; max-width: 52px; }
   .metrics-grid { grid-template-columns: minmax(0, 1fr); }
   .product-actions { grid-template-columns: minmax(0, 1fr); }
 }
