@@ -387,12 +387,19 @@ button { cursor: pointer; }
   display: block;
 }
 
-.section-title-with-logo,
-.about-brand-heading {
+.section-title-with-logo {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 12px;
+}
+
+.about-brand-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  width: 100%;
 }
 
 .inline-romas-logo {
@@ -1655,6 +1662,9 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
   border-radius: 20px;
   padding: 32px;
   box-shadow: 0 10px 30px rgba(113, 8, 56, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .about-card-cream { background: var(--bg-card-white); border-top: 3px solid var(--brand-raspberry); }
 .about-card h2,
