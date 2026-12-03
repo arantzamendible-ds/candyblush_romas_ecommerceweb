@@ -142,14 +142,14 @@ def get_live_bcv_rate(force=False):
             "fetched_at": _BCV_CACHE["fetched_at"],
         }
 
-# Tarifas de envío Venezuela según Especificación Técnica
+# Tarifas de envío Venezuela — Sede principal en Lechería, Estado Anzoátegui
 SHIPPING_CITIES = {
-    "Maturín": 2.0,
+    "Lechería / Puerto La Cruz": 2.0,
+    "Barcelona": 3.0,
     "Caracas": 5.0,
     "Valencia": 5.0,
     "Maracay": 5.0,
     "Barquisimeto": 5.0,
-    "Puerto La Cruz / Lechería": 5.0,
     "Maracaibo": 6.5,
     "San Cristóbal": 6.5,
     "Mérida": 6.5,
@@ -264,13 +264,13 @@ CATALOG_COURSES = {
     },
     "course-3": {
         "title": "Certificación Inicial en Maquillaje Social y Piel Luminosa",
-        "modality": "Presencial (Maturín)",
+        "modality": "Presencial (Lechería)",
         "price": 120.0,
         "total_seats": 5,
     },
     "course-4": {
         "title": "Taller Piel Blindada y Glass Skin para Clima Tropical",
-        "modality": "Presencial (Maturín)",
+        "modality": "Presencial (Lechería)",
         "price": 55.0,
         "total_seats": 6,
     },
@@ -941,7 +941,7 @@ class CandyBlushHandler(http.server.BaseHTTPRequestHandler):
         customer_phone = str(fields.get("customer_phone", "")).strip()
         delivery_mode = str(fields.get("delivery_mode", "Envío Nacional / Delivery")).strip()
         delivery_agency = str(fields.get("delivery_agency", "")).strip()
-        delivery_city = str(fields.get("delivery_city", "Maturín")).strip()
+        delivery_city = str(fields.get("delivery_city", "Lechería / Puerto La Cruz")).strip()
         delivery_address = str(fields.get("delivery_address", "")).strip()
         payment_method = str(fields.get("payment_method", "")).strip()
         payment_reference = str(fields.get("payment_reference", "")).strip()

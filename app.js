@@ -12,15 +12,15 @@
   const VIP_COUPON_CODE = 'GLOW15';
   const VIP_COUPON_RATE = 0.15;
 
-  const VALID_VIEWS = ['inicio', 'tienda', 'kits', 'cursos', 'nosotros', 'club-glow'];
+  const VALID_VIEWS = ['inicio', 'tienda', 'kits', 'cursos', 'nosotros', 'club-glow', 'asesoria'];
 
   const SHIPPING_CITIES = {
-    'Maturín': { cost: 2.0, eta: 'Delivery local 24h', courier: 'Delivery Local Maturín / Retiro Estudio' },
+    'Lechería / Puerto La Cruz': { cost: 2.0, eta: 'Delivery local 24h', courier: 'Delivery Local Lechería / Retiro en Estudio' },
+    Barcelona: { cost: 3.0, eta: 'Delivery 24h', courier: 'Delivery Anzoátegui / Zoom / MRW' },
     Caracas: { cost: 5.0, eta: '24–48h hábiles', courier: 'Zoom / MRW / Tealca Asegurado' },
     Valencia: { cost: 5.0, eta: '24–48h hábiles', courier: 'Zoom / MRW / Tealca Asegurado' },
     Maracay: { cost: 5.0, eta: '24–48h hábiles', courier: 'Zoom / MRW / Tealca Asegurado' },
     Barquisimeto: { cost: 5.0, eta: '24–48h hábiles', courier: 'Zoom / MRW / Tealca Asegurado' },
-    'Puerto La Cruz / Lechería': { cost: 5.0, eta: '24–48h hábiles', courier: 'Zoom / MRW / Tealca Asegurado' },
     Maracaibo: { cost: 6.5, eta: '48–72h hábiles', courier: 'Zoom / MRW / Tealca Asegurado' },
     'San Cristóbal': { cost: 6.5, eta: '48–72h hábiles', courier: 'Zoom / MRW / Tealca Asegurado' },
     'Mérida': { cost: 6.5, eta: '48–72h hábiles', courier: 'Zoom / MRW / Tealca Asegurado' },
@@ -1257,16 +1257,16 @@
     {
       id: 'course-3',
       title: 'Certificación Inicial en Maquillaje Social y Piel Luminosa',
-      modality: 'Presencial (Maturín)',
+      modality: 'Presencial (Lechería)',
       modalityGroup: 'Presencial',
       duration: '3 jornadas intensivas · Nivel Profesional',
       totalSeats: 5,
       price: 120,
       featured: true,
       cohorts: [
-        'Edición Maturín: 11–13 Dic (9:00 AM)',
-        'Edición Maturín: 18–20 Dic (9:00 AM)',
-        'Edición Maturín: 08–10 Ene (9:00 AM)',
+        'Edición Lechería: 11–13 Dic (9:00 AM)',
+        'Edición Lechería: 18–20 Dic (9:00 AM)',
+        'Edición Lechería: 08–10 Ene (9:00 AM)',
       ],
       summary: 'Formación presencial con prácticas supervisadas por Dalinda Guzmán en piel latina luminosa, difuminado e higiene de maletín.',
       modules: [
@@ -1279,16 +1279,16 @@
     {
       id: 'course-4',
       title: 'Taller Piel Blindada y Glass Skin para Clima Tropical',
-      modality: 'Presencial (Maturín)',
+      modality: 'Presencial (Lechería)',
       modalityGroup: 'Presencial',
       duration: '1 jornada intensiva (5 horas) · Todo Nivel',
       totalSeats: 6,
       price: 55,
       featured: false,
       cohorts: [
-        'Sábado 06 Dic · 2:00 PM (Maturín)',
-        'Sábado 13 Dic · 2:00 PM (Maturín)',
-        'Sábado 20 Dic · 2:00 PM (Maturín)',
+        'Sábado 06 Dic · 2:00 PM (Lechería)',
+        'Sábado 13 Dic · 2:00 PM (Lechería)',
+        'Sábado 20 Dic · 2:00 PM (Lechería)',
       ],
       summary: 'Taller práctico presencial para lograr el efecto glass skin coreano de Medicube manteniendo fijación en climas húmedos.',
       modules: [
@@ -1309,7 +1309,7 @@
     selectedCategory: 'Todas',
     selectedSkin: 'Todos',
     courseFilter: 'Todos',
-    selectedCity: 'Maturín',
+    selectedCity: 'Lechería / Puerto La Cruz',
     shippingSimAmount: 55,
     deliveryMode: 'Envío Nacional / Delivery',
     couponCode: null,
@@ -1914,8 +1914,8 @@
       img: '/assets-medicube/med-08-age-r-booster-pro-pink.png',
     },
     'Perfumería': {
-      subtitle: 'Fragancias originales y colección árabe',
-      img: '/assets-perfumeria/lattafa-yara-collection.png',
+      subtitle: 'Fragancias originales y colección árabe curadas por Dalinda Guzmán',
+      img: '/assets/dalinda-perfumeria-thameen.jpg',
     },
   };
 
@@ -2097,7 +2097,7 @@
     if (subtotalAfterDiscount <= 0 || mode !== 'Envío Nacional / Delivery') {
       return { cost: 0, isFree: true, remaining: Math.max(0, FREE_SHIPPING_THRESHOLD - subtotalAfterDiscount) };
     }
-    const info = SHIPPING_CITIES[city] || SHIPPING_CITIES['Caracas'];
+    const info = SHIPPING_CITIES[city] || SHIPPING_CITIES['Lechería / Puerto La Cruz'];
     if (subtotalAfterDiscount >= FREE_SHIPPING_THRESHOLD) {
       return { cost: 0, isFree: true, remaining: 0 };
     }
@@ -2116,7 +2116,7 @@
     if (!sel || !costEl) return;
 
     sel.value = state.selectedCity;
-    const info = SHIPPING_CITIES[state.selectedCity] || SHIPPING_CITIES['Maturín'];
+    const info = SHIPPING_CITIES[state.selectedCity] || SHIPPING_CITIES['Lechería / Puerto La Cruz'];
     const sim = Math.max(0, Number(state.shippingSimAmount) || 0);
     if (input && Number(input.value) !== sim) input.value = sim;
     if (range) range.value = Math.min(150, sim);
@@ -2408,7 +2408,7 @@
       const itemsLine = state.cart.map((i) => `${i.title} (×${i.qty})`).join(' · ');
       const shipLabel =
         state.deliveryMode === 'Retiro en Tienda'
-          ? 'Retiro en Tienda Maturín ($0.00)'
+          ? 'Retiro en Estudio Lechería ($0.00)'
           : totals.isFreeShipping
             ? `Envío a ${state.selectedCity}: GRATIS 🎉`
             : `Envío a ${state.selectedCity}: ${formatUSD(totals.shippingCost)}`;
@@ -2461,7 +2461,7 @@
     if (state.deliveryMode === 'Retiro en Tienda') {
       if (agencyField) agencyField.hidden = true;
       if (addrLabel) addrLabel.textContent = 'Sede y horario estimado de retiro *';
-      if (addrInput) addrInput.placeholder = 'Ej. Retiro en Estudio Maturín, horario 3:00 PM...';
+      if (addrInput) addrInput.placeholder = 'Ej. Retiro en Estudio Lechería, Estado Anzoátegui, horario 3:00 PM...';
     } else {
       if (agencyField) agencyField.hidden = false;
       if (addrLabel) addrLabel.textContent = '¿A dónde enviamos? (Dirección exacta / Agencia y punto de referencia) *';
@@ -2713,7 +2713,20 @@
       if (routeLink) {
         e.preventDefault();
         closeCartDrawer();
+        const jumpCat = routeLink.dataset.jumpCategory;
         navigateTo(routeLink.dataset.route, true);
+        if (jumpCat && routeLink.dataset.route === 'tienda') {
+          state.selectedCategory = jumpCat;
+          document.querySelectorAll('[data-filter-category]').forEach((b) => {
+            const active = b.dataset.filterCategory === jumpCat;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          renderShopCatalog();
+          setTimeout(() => {
+            document.getElementById('categoryFocusBanner')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 90);
+        }
         return;
       }
 

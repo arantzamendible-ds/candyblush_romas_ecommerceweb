@@ -328,33 +328,33 @@ button { cursor: pointer; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 80px;
+  gap: 12px;
+  min-height: 86px;
 }
 
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.9);
-  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 7px 16px;
   border-radius: 9999px;
   border: 1px solid rgba(113, 8, 56, 0.16);
-  box-shadow: 0 4px 12px rgba(113, 8, 56, 0.1);
+  box-shadow: 0 4px 14px rgba(113, 8, 56, 0.11);
 }
 
 .brand-logo-official {
-  height: 40px;
+  height: 48px;
   width: auto;
-  max-width: 102px;
+  max-width: 118px;
   object-fit: contain;
   display: block;
 }
 
 .brand-lockup-divider {
   width: 1px;
-  height: 30px;
+  height: 34px;
   background: var(--border-strong);
   display: inline-block;
   flex-shrink: 0;
@@ -380,9 +380,9 @@ button { cursor: pointer; }
 }
 
 .brand-romas-logo {
-  height: 30px;
+  height: 36px;
   width: auto;
-  max-width: 82px;
+  max-width: 98px;
   object-fit: contain;
   display: block;
 }
@@ -403,17 +403,17 @@ button { cursor: pointer; }
 }
 
 .inline-romas-logo {
-  height: clamp(34px, 4.2vw, 48px);
+  height: clamp(42px, 4.8vw, 56px);
   width: auto;
-  max-width: 140px;
+  max-width: 168px;
   object-fit: contain;
   display: inline-block;
   vertical-align: middle;
 }
 
 .inline-romas-logo-sm {
-  height: 34px;
-  max-width: 112px;
+  height: 42px;
+  max-width: 138px;
 }
 
 .romas-hero-logo-heading {
@@ -422,21 +422,21 @@ button { cursor: pointer; }
 }
 
 .romas-hero-logo-img {
-  height: clamp(64px, 8.5vw, 94px);
+  height: clamp(78px, 10vw, 118px);
   width: auto;
-  max-width: min(260px, 82vw);
+  max-width: min(320px, 86vw);
   object-fit: contain;
   display: block;
 }
 
-.main-nav { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.main-nav { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; }
 
 .nav-link {
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: #3D1A2B;
-  padding: 8px 12px;
+  padding: 7px 10px;
   border-radius: 9999px;
   white-space: nowrap;
   flex-shrink: 0;
@@ -1189,6 +1189,16 @@ button { cursor: pointer; }
   transition: transform 0.26s ease;
 }
 
+.cat-circle-img-box:has(.cat-circle-portrait) {
+  padding: 0;
+}
+
+.cat-circle-img-box img.cat-circle-portrait {
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 50%;
+}
+
 .cat-circle-label {
   font-family: var(--font-sans);
   font-size: 0.66rem;
@@ -1649,6 +1659,277 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
 .course-no-shipping { font-size: 0.73rem; color: var(--wine); font-weight: 700; background: var(--cream); padding: 3px 10px; border-radius: var(--radius-pill); }
 
 /* ==========================================================================
+   VITRINA PERFUMERÍA, DALINDA DOS PARTES Y ASESORÍA PERSONALIZADA
+   ========================================================================== */
+.perfumeria-editorial-banner {
+  margin-top: 34px;
+  background: linear-gradient(135deg, #FFFDF9 0%, #FDF3F8 58%, #FAF4D8 100%);
+  border: 1px solid #EED3E1;
+  border-radius: 26px;
+  padding: 26px;
+  display: grid;
+  grid-template-columns: minmax(250px, 310px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  box-shadow: 0 14px 34px rgba(113, 8, 56, 0.08);
+}
+
+.perfumeria-editorial-media {
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bg-blush-soft);
+  aspect-ratio: 3 / 4;
+  max-height: 380px;
+  width: 100%;
+  border: 1px solid rgba(113, 8, 56, 0.12);
+}
+
+.perfumeria-editorial-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.perfumeria-editorial-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.perfumeria-editorial-copy h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  line-height: 1.18;
+  color: var(--brand-burgundy);
+}
+
+.perfumeria-editorial-copy h3 em {
+  color: var(--brand-magenta-cta);
+  font-style: italic;
+}
+
+.perfumeria-editorial-copy p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  max-width: 580px;
+}
+
+.perfumeria-editorial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.home-dalinda-section {
+  background-color: var(--bg-cream-warm);
+  padding: 72px 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.home-dalinda-header {
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+
+.dalinda-two-part-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.dalinda-feature-card {
+  background: var(--bg-card-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 32px rgba(113, 8, 56, 0.07);
+}
+
+.dalinda-feature-card-accent {
+  border-top: 3px solid var(--brand-raspberry);
+}
+
+.dalinda-photo-frame {
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  background: var(--bg-blush-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.dalinda-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.dalinda-photo-frame.is-portrait img {
+  object-position: center 15%;
+}
+
+.dalinda-feature-card:hover .dalinda-photo-frame img {
+  transform: scale(1.03);
+}
+
+.dalinda-feature-body {
+  padding: 26px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.dalinda-feature-body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  color: var(--brand-raspberry);
+  margin: 12px 0 12px;
+  line-height: 1.24;
+}
+
+.dalinda-feature-body p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  margin: 0 0 14px;
+  line-height: 1.65;
+}
+
+.dalinda-feature-body .about-cta-row {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.home-advisory-section {
+  background: linear-gradient(180deg, #FDF8F5 0%, #FCECF4 100%);
+  padding: 76px 0;
+}
+
+.advisory-shell {
+  display: grid;
+  grid-template-columns: minmax(270px, 360px) minmax(0, 1fr);
+  gap: 34px;
+  align-items: start;
+}
+
+.advisory-photo-card {
+  background: var(--bg-card-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(113, 8, 56, 0.1);
+}
+
+.advisory-photo-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  max-height: 380px;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.advisory-photo-caption {
+  padding: 16px 20px;
+  background: var(--brand-burgundy);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.advisory-photo-caption strong {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--bg-cream-warm);
+}
+
+.advisory-photo-caption span {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.4;
+}
+
+.advisory-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.advisory-cards-grid-page {
+  margin-top: 0;
+}
+
+.advisory-option-card {
+  background: var(--bg-card-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  box-shadow: 0 10px 26px rgba(113, 8, 56, 0.06);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.advisory-option-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(113, 8, 56, 0.11);
+}
+
+.advisory-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-blush-soft);
+  color: var(--brand-magenta-cta);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.advisory-option-card h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.28;
+  color: var(--brand-burgundy);
+}
+
+.advisory-option-card p {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.advisory-option-card .btn {
+  margin-top: auto;
+  white-space: normal;
+  text-align: center;
+}
+
+/* ==========================================================================
    NOSOTROS (#FAF4D8) & CLUB GLOW BLUSH
    ========================================================================== */
 #view-nosotros {
@@ -1718,9 +1999,9 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
   margin-bottom: 14px;
 }
 .footer-logo-official {
-  height: 50px;
+  height: 62px;
   width: auto;
-  max-width: 126px;
+  max-width: 152px;
   object-fit: contain;
   display: block;
 }
@@ -1733,9 +2014,9 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
 }
 
 .footer-romas-logo {
-  height: 38px;
+  height: 50px;
   width: auto;
-  max-width: 102px;
+  max-width: 136px;
   object-fit: contain;
   display: block;
 }
@@ -1907,18 +2188,18 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
    RESPONSIVE — TABLET Y TELÉFONOS (SIN DESBORDES EN HEADER, BOTONES Y TARJETAS)
    ========================================================================== */
 @media (max-width: 1120px) {
-  .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .metrics-grid, .value-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 1060px) {
   .main-nav { display: none; }
   .mobile-menu-btn { display: inline-flex; }
+  .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .metrics-grid, .value-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .advisory-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 960px) {
-  .header-inner { min-height: 70px; gap: 12px; }
-  .hero-grid, .shipping-card-shell, .academy-hero-grid, .club-grid, .about-story-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .header-inner { min-height: 74px; gap: 12px; }
+  .hero-grid, .shipping-card-shell, .academy-hero-grid, .club-grid, .about-story-grid, .dalinda-two-part-grid, .advisory-shell, .perfumeria-editorial-banner { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .perfumeria-editorial-media { max-height: 360px; max-width: 360px; margin-inline: auto; }
+  .advisory-photo-card { max-width: 420px; margin-inline: auto; }
   .hero-highlight-card { margin: -18px 8px 0 8px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -1967,12 +2248,15 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
   .product-actions .btn { width: 100%; padding: 9px 10px; font-size: 0.8rem; }
   .product-price-row { flex-wrap: wrap; gap: 4px; }
 
-  .courses-grid, .courses-grid-2, .kits-grid, .value-cards-grid, .footer-grid, .delivery-modes-grid, .form-row-2 {
+  .courses-grid, .courses-grid-2, .kits-grid, .value-cards-grid, .footer-grid, .delivery-modes-grid, .form-row-2, .advisory-cards-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .payment-methods-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  .kit-card, .course-card, .about-card, .club-vip-card, .shipping-card-shell { padding: 22px 18px; }
+  .kit-card, .course-card, .about-card, .club-vip-card, .shipping-card-shell, .perfumeria-editorial-banner { padding: 22px 18px; }
+  .dalinda-photo-frame { height: 300px; }
+  .dalinda-feature-body { padding: 22px 18px 24px; }
+  .home-dalinda-section, .home-advisory-section { padding: 52px 0; }
   .checkout-final-bar, .shipping-result-footer, .kit-footer, .course-price-footer, .pd-footer {
     flex-direction: column;
     align-items: stretch;
@@ -2001,13 +2285,13 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
   .container { padding-inline: 14px; }
 
   /* Encabezado compacto en teléfono: logo + Roma's Beauty + bolsa + menú sin salirse */
-  .header-inner { min-height: 64px; gap: 8px; }
-  .brand-logo { gap: 7px; min-width: 0; flex: 0 1 auto; overflow: hidden; padding: 4px 10px; }
-  .brand-logo-official { height: 29px; max-width: 60px; flex-shrink: 0; }
-  .brand-lockup-divider { height: 20px; }
+  .header-inner { min-height: 66px; gap: 8px; }
+  .brand-logo { gap: 7px; min-width: 0; flex: 0 1 auto; overflow: hidden; padding: 5px 11px; }
+  .brand-logo-official { height: 32px; max-width: 68px; flex-shrink: 0; }
+  .brand-lockup-divider { height: 22px; }
   .brand-romas-stack { min-width: 0; }
-  .brand-romas-amp { font-size: 0.5rem; letter-spacing: 0.07em; white-space: nowrap; }
-  .brand-romas-logo { height: 21px; max-width: 58px; }
+  .brand-romas-amp { font-size: 0.5rem; letter-spacing: 0.06em; white-space: nowrap; }
+  .brand-romas-logo { height: 24px; max-width: 66px; }
   .header-actions { gap: 6px; flex-shrink: 0; }
   .cart-trigger-btn { padding: 7px 11px; gap: 5px; font-size: 0.8rem; }
   .cart-badge { min-width: 20px; height: 20px; font-size: 0.7rem; }
@@ -2069,16 +2353,17 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
   .cart-item-controls { flex-direction: row; align-items: center; justify-content: space-between; }
 
   .footer-brand-lockup { flex-wrap: wrap; gap: 10px; }
-  .footer-logo-official { height: 42px; }
+  .footer-logo-official { height: 50px; max-width: 122px; }
+  .footer-romas-logo { height: 40px; max-width: 108px; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
 
 @media (max-width: 390px) {
   .cart-trigger-label { display: none; }
-  .brand-logo { padding: 3px 8px; gap: 6px; }
+  .brand-logo { padding: 4px 9px; gap: 6px; }
   .brand-romas-amp { font-size: 0.46rem; letter-spacing: 0.04em; }
-  .brand-logo-official { height: 26px; max-width: 54px; }
-  .brand-romas-logo { height: 19px; max-width: 52px; }
+  .brand-logo-official { height: 29px; max-width: 62px; }
+  .brand-romas-logo { height: 22px; max-width: 58px; }
   .metrics-grid { grid-template-columns: minmax(0, 1fr); }
   .product-actions { grid-template-columns: minmax(0, 1fr); }
 }

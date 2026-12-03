@@ -77,8 +77,8 @@
           },
           "address": {
             "@type": "PostalAddress",
-            "addressLocality": "Maturín",
-            "addressRegion": "Estado Monagas",
+            "addressLocality": "Lechería",
+            "addressRegion": "Estado Anzoátegui",
             "addressCountry": "VE"
           },
           "makesOffer": [
@@ -151,11 +151,12 @@
 
       <nav class="main-nav" aria-label="Navegación principal por páginas">
         <a href="#inicio" class="nav-link is-active" data-route="inicio">Inicio</a>
-        <a href="#tienda" class="nav-link" data-route="tienda">Roma's Beauty</a>
+        <a href="#tienda" class="nav-link" data-route="tienda">Tienda</a>
         <a href="#kits" class="nav-link" data-route="kits">Kits Alumnas</a>
         <a href="#cursos" class="nav-link" data-route="cursos">Academy</a>
         <a href="#nosotros" class="nav-link" data-route="nosotros">Nosotros</a>
         <a href="#club-glow" class="nav-link" data-route="club-glow">Club Glow</a>
+        <a href="#asesoria" class="nav-link" data-route="asesoria">Asesoría</a>
       </nav>
 
       <div class="header-actions">
@@ -193,11 +194,12 @@
     <!-- Menú Móvil -->
     <div class="mobile-nav-panel" id="mobileNavPanel" hidden>
       <a href="#inicio" class="mobile-nav-link" data-route="inicio">Inicio</a>
-      <a href="#tienda" class="mobile-nav-link" data-route="tienda">Roma's Beauty (Tienda)</a>
-      <a href="#kits" class="mobile-nav-link" data-route="kits">Kits para Alumnas</a>
-      <a href="#cursos" class="mobile-nav-link" data-route="cursos">Candy Blush Academy (Cursos)</a>
+      <a href="#tienda" class="mobile-nav-link" data-route="tienda">Tienda (Roma's Beauty)</a>
+      <a href="#kits" class="mobile-nav-link" data-route="kits">Kits Alumnas</a>
+      <a href="#cursos" class="mobile-nav-link" data-route="cursos">Candy Blush Academy</a>
       <a href="#nosotros" class="mobile-nav-link" data-route="nosotros">Nosotros</a>
-      <a href="#club-glow" class="mobile-nav-link" data-route="club-glow">Club Glow Blush</a>
+      <a href="#club-glow" class="mobile-nav-link" data-route="club-glow">Club Glow</a>
+      <a href="#asesoria" class="mobile-nav-link" data-route="asesoria">Asesoría · Habla con nosotros</a>
       <button type="button" class="btn btn-primary btn-block" id="mobileOpenCartBtn">
         Ver Bolsa de Productos
       </button>
@@ -253,7 +255,7 @@
                 </svg>
               </a>
               <a href="#cursos" class="btn btn-outline-primary btn-lg" data-route="cursos">
-                Ver Cursos Candy Blush Academy
+                Ver Cursos Academy
               </a>
             </div>
 
@@ -469,6 +471,47 @@
             <div class="products-grid" id="homeFeaturedProducts"></div>
           </div>
 
+          <div class="preview-block preview-block-perfumeria">
+            <div class="perfumeria-editorial-banner">
+              <div class="perfumeria-editorial-media">
+                <img
+                  src="/assets/dalinda-perfumeria-thameen.jpg"
+                  alt="Dalinda Guzmán presentando perfumería original de lujo Thameen Bohemian Infusion para Roma's Beauty Venezuela"
+                  width="960"
+                  height="1280"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="perfumeria-editorial-copy">
+                <span class="pill-wine">Vitrina Exclusiva · Perfumería Original</span>
+                <h2 class="section-title section-title-with-logo">
+                  <span>Perfumería de</span>
+                  <img
+                    src="/assets/logo-romas-beauty-oficial.png"
+                    alt="Roma's Beauty"
+                    width="600"
+                    height="346"
+                    loading="lazy"
+                    decoding="async"
+                    class="inline-romas-logo inline-romas-logo-sm"
+                  />
+                </h2>
+                <p class="perfumeria-editorial-desc">
+                  Fragancias 100 % originales de perfumería árabe y de diseñador —<strong>Lattafa, Armaf, Lancôme, Maison Alhambra, Fragrance World y Nautica</strong>— seleccionadas por su estela y fijación con envío asegurado desde <strong>Lechería, Estado Anzoátegui</strong> a toda Venezuela.
+                </p>
+                <div class="perfumeria-editorial-actions">
+                  <a href="#tienda" class="btn btn-primary" data-route="tienda" data-jump-category="Perfumería">
+                    Explorar Perfumería Original (28 fragancias) →
+                  </a>
+                  <a href="#asesoria" class="btn btn-outline-wine btn-sm" data-route="asesoria">
+                    Pedir recomendación de aroma
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="preview-block preview-block-courses">
             <div class="preview-header">
               <div>
@@ -478,6 +521,154 @@
               <a href="#cursos" class="btn btn-outline-wine btn-sm" data-route="cursos">Ver todos los cursos de maquillaje →</a>
             </div>
             <div class="courses-grid courses-grid-2" id="homeFeaturedCourses"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Presentación de Dalinda y Ecosistema en Dos Partes (Home) -->
+      <div class="home-dalinda-section">
+        <div class="container">
+          <div class="section-header-centered">
+            <span class="section-kicker">Sede Principal · Lechería, Estado Anzoátegui · Envíos a toda Venezuela</span>
+            <h2 class="section-title">Ciencia cosmética y curaduría liderada por <em>Dalinda Guzmán</em></h2>
+          </div>
+
+          <div class="dalinda-two-part-grid">
+            <!-- Parte 1: Autoridad y Química Cosmética -->
+            <article class="dalinda-feature-card">
+              <div class="dalinda-photo-frame is-square">
+                <img
+                  src="/assets/dalinda-skincare-mixsoon.jpg"
+                  alt="Dalinda Guzmán sosteniendo rutina de skincare coreano Mixsoon en Candy Blush Venezuela"
+                  width="1280"
+                  height="1280"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="dalinda-feature-body">
+                <span class="pill-fuchsia">Autoridad &amp; Química Cosmética</span>
+                <h3>Dalinda Guzmán (<span class="handle">@candyblushlife</span>)</h3>
+                <p>
+                  Especialista en <strong>química cosmética</strong> enfocada en el análisis técnico de <strong>pH cutáneo</strong> e ingredientes <strong>INCI</strong> adaptados a la piel latina y al clima tropical venezolano.
+                </p>
+                <p>
+                  Respaldada por una comunidad orgánica de <strong>+116K en Instagram</strong> y <strong>+314K en TikTok</strong>, transforma rutinas con criterio científico y resultados comprobables.
+                </p>
+              </div>
+            </article>
+
+            <!-- Parte 2: Dos Marcas, Un Ecosistema -->
+            <article class="dalinda-feature-card dalinda-feature-card-accent">
+              <div class="dalinda-photo-frame is-portrait">
+                <img
+                  src="/assets/dalinda-fundadora-retrato.jpg"
+                  alt="Retrato editorial de Dalinda Guzmán, fundadora de Candy Blush y Roma's Beauty en Lechería"
+                  width="960"
+                  height="1280"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="dalinda-feature-body">
+                <span class="pill-wine">Dos Marcas, Un Ecosistema</span>
+                <h3 class="about-brand-heading">
+                  <span>Candy Blush +</span>
+                  <img
+                    src="/assets/logo-romas-beauty-oficial.png"
+                    alt="Logotipo oficial de Roma's Beauty"
+                    width="600"
+                    height="346"
+                    loading="lazy"
+                    decoding="async"
+                    class="inline-romas-logo inline-romas-logo-sm"
+                  />
+                </h3>
+                <p>
+                  <strong>Candy Blush Academy</strong> te enseña el porqué detrás de cada activo y técnica de automaquillaje; <strong>Roma's Beauty (@romasbeauty.ve)</strong> pone en tus manos skincare coreano, maquillaje y perfumería 100 % originales con envíos desde <strong>Lechería, Estado Anzoátegui</strong> a todo el país.
+                </p>
+                <div class="about-cta-row">
+                  <a href="#tienda" class="btn btn-primary btn-sm" data-route="tienda">Comprar en Roma's Beauty</a>
+                  <a href="#cursos" class="btn btn-outline-wine btn-sm" data-route="cursos">Explorar Academy</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección de Asesoría Personalizada · Habla con nosotros (Home) -->
+      <div class="home-advisory-section" id="homeAsesoriaBlock">
+        <div class="container">
+          <div class="advisory-shell">
+            <div class="advisory-visual-col">
+              <div class="advisory-photo-card">
+                <img
+                  src="/assets/dalinda-mascarilla-arencia.jpg"
+                  alt="Dalinda Guzmán aplicando mascarilla limpiadora Arencia durante una rutina guiada de skincare coreano"
+                  width="1280"
+                  height="1280"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="advisory-photo-caption">
+                  <strong>Venta Consultiva Real</strong>
+                  <span>Recomendaciones según tu biotipo, pH y objetivos de piel</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="advisory-content-col">
+              <span class="section-kicker">Venta Consultiva · Lechería &amp; Toda Venezuela</span>
+              <h2 class="section-title">Asesoría Personalizada · <em>Habla con nosotros</em></h2>
+              <p class="section-subtitle">
+                ¿No sabes qué activos combinar o qué curso elegir? Escríbenos directamente con tu consulta prellenada y recibe orientación experta de nuestro equipo.
+              </p>
+
+              <div class="advisory-cards-grid">
+                <article class="advisory-option-card">
+                  <span class="advisory-num">01</span>
+                  <h3>Asesoría de Rutina &amp; Tipo de Piel</h3>
+                  <p>Te ayudamos a elegir tu rutina coreana ideal (PDRN, Centella, Azelaico o SPF) según tu tipo de piel y presupuesto.</p>
+                  <a
+                    href="https://wa.me/584140000000?text=Hola%20Candy%20Blush%20%26%20Roma%27s%20Beauty%2C%20quiero%20una%20Asesor%C3%ADa%20de%20Rutina%20y%20Tipo%20de%20Piel%20para%20elegir%20mis%20productos."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm btn-block"
+                  >
+                    Hablar por WhatsApp →
+                  </a>
+                </article>
+
+                <article class="advisory-option-card">
+                  <span class="advisory-num">02</span>
+                  <h3>Cursos &amp; Kits de Alumnas</h3>
+                  <p>Consulta fechas de cohortes online o presenciales en Lechería y arma tu kit ideal de práctica con Medicube.</p>
+                  <a
+                    href="https://wa.me/584140000000?text=Hola%20Candy%20Blush%20Academy%2C%20quisiera%20informaci%C3%B3n%20sobre%20los%20Cursos%20y%20Kits%20de%20Alumnas."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline-wine btn-sm btn-block"
+                  >
+                    Consultar Cursos y Kits →
+                  </a>
+                </article>
+
+                <article class="advisory-option-card">
+                  <span class="advisory-num">03</span>
+                  <h3>Atención Mayorista / Aliados B2B</h3>
+                  <p>Catálogo de alianzas comerciales, reposición para cabinas, estudios de maquillaje y tiendas aliadas en Venezuela.</p>
+                  <a
+                    href="https://wa.me/584140000000?text=Hola%20Roma%27s%20Beauty%2C%20me%20interesa%20Atenci%C3%B3n%20Mayorista%20%2F%20Aliados%20B2B%20en%20Venezuela."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-wine btn-sm btn-block"
+                  >
+                    Solicitar Catálogo B2B →
+                  </a>
+                </article>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -656,7 +847,7 @@
               <button type="button" class="cat-circle-btn" data-filter-category="Perfumería" aria-pressed="false">
                 <span class="cat-circle-ring">
                   <span class="cat-circle-img-box">
-                    <img src="/assets-perfumeria/lattafa-yara-collection.png" alt="Perfumería" width="76" height="76" loading="lazy" decoding="async" />
+                    <img src="/assets/dalinda-perfumeria-thameen.jpg" alt="Perfumería original en Roma's Beauty" width="76" height="76" loading="lazy" decoding="async" class="cat-circle-portrait" />
                   </span>
                 </span>
                 <span class="cat-circle-label">Perfumería</span>
@@ -703,19 +894,19 @@
             <span class="section-kicker">Calculadora de Envíos Venezuela</span>
             <h2 class="section-title">Calcula tu envío <em>antes de pagar</em></h2>
             <p class="section-subtitle">
-              Maturín ($2.00) · Caracas / Valencia / Maracay / Barquisimeto / Puerto La Cruz ($5.00) ·
+              Lechería / Puerto La Cruz ($2.00) · Barcelona ($3.00) · Caracas / Valencia / Maracay / Barquisimeto ($5.00) ·
               Maracaibo / San Cristóbal / Mérida / Puerto Ordaz ($6.50). <strong>Envío Gratis desde $75.00 USD</strong>.
             </p>
             <div class="shipping-form-grid">
               <div class="form-field">
                 <label for="shippingCitySelect">Ciudad de entrega</label>
                 <select id="shippingCitySelect" class="styled-select">
-                  <option value="Maturín">Maturín — Delivery local ($2.00 USD)</option>
+                  <option value="Lechería / Puerto La Cruz">Lechería / Puerto La Cruz — Delivery local ($2.00 USD)</option>
+                  <option value="Barcelona">Barcelona — Delivery Anzoátegui ($3.00 USD)</option>
                   <option value="Caracas">Caracas — Zoom / MRW / Tealca ($5.00 USD)</option>
                   <option value="Valencia">Valencia — Zoom / MRW / Tealca ($5.00 USD)</option>
                   <option value="Maracay">Maracay — Zoom / MRW / Tealca ($5.00 USD)</option>
                   <option value="Barquisimeto">Barquisimeto — Zoom / MRW / Tealca ($5.00 USD)</option>
-                  <option value="Puerto La Cruz / Lechería">Puerto La Cruz / Lechería ($5.00 USD)</option>
                   <option value="Maracaibo">Maracaibo — Zoom / MRW / Tealca ($6.50 USD)</option>
                   <option value="San Cristóbal">San Cristóbal — Zoom / MRW / Tealca ($6.50 USD)</option>
                   <option value="Mérida">Mérida — Zoom / MRW / Tealca ($6.50 USD)</option>
@@ -740,13 +931,13 @@
 
           <div class="shipping-result-panel" aria-live="polite">
             <div class="shipping-result-header">
-              <span class="shipping-city-badge" id="calcCityLabel">Maturín</span>
+              <span class="shipping-city-badge" id="calcCityLabel">Lechería / Puerto La Cruz</span>
               <span class="shipping-eta-badge" id="calcEtaLabel">Delivery local 24h</span>
             </div>
             <div class="shipping-cost-display">
               <span class="shipping-cost-caption">Costo de envío estimado</span>
               <strong class="shipping-cost-value" id="calcCostValue">$2.00 USD</strong>
-              <span class="shipping-courier-text" id="calcCourierText">Delivery Local Maturín / Retiro Estudio</span>
+              <span class="shipping-courier-text" id="calcCourierText">Delivery Local Lechería / Retiro Estudio</span>
             </div>
             <div class="free-shipping-meter">
               <div class="meter-labels">
@@ -819,7 +1010,7 @@
           <div class="filter-pills" id="courseModalityFilters">
             <button type="button" class="filter-pill is-active" data-course-filter="Todos">Todos</button>
             <button type="button" class="filter-pill" data-course-filter="Online">Online en Vivo</button>
-            <button type="button" class="filter-pill" data-course-filter="Presencial">Presencial (Maturín)</button>
+            <button type="button" class="filter-pill" data-course-filter="Presencial">Presencial (Lechería)</button>
           </div>
         </div>
 
@@ -833,55 +1024,79 @@
     <section class="page-view" id="view-nosotros" data-view="nosotros" hidden>
       <div class="page-hero-band page-hero-cream">
         <div class="container">
-          <span class="section-kicker">Respaldo Profesional · Maturín, Venezuela</span>
+          <span class="section-kicker">Sede Principal · Lechería, Estado Anzoátegui, Venezuela</span>
           <h2 class="section-title page-h1">La ciencia detrás de <em>Candy Blush &amp; Roma's Beauty</em></h2>
           <p class="page-hero-sub">
-            Unimos educación técnica en química cosmética con curaduría verificada de K-Beauty para que cada mujer
+            Unimos educación técnica en química cosmética con curaduría verificada de K-Beauty, maquillaje y perfumería original para que cada mujer
             invierta únicamente en fórmulas compatibles con su biotipo cutáneo y el clima tropical venezolano.
           </p>
         </div>
       </div>
 
       <div class="container page-content-pad">
-        <div class="about-story-grid">
-          <article class="about-card">
-            <span class="pill-fuchsia">Fundadora &amp; Educadora</span>
-            <h3>Dalinda Guzmán (@candyblushlife)</h3>
-            <p>
-              Formadora en belleza y especialista con formación técnica en <strong>química cosmética</strong>.
-              Su enfoque se basa en evaluar el <strong>pH cutáneo</strong> y la lista completa de ingredientes
-              <strong>INCI</strong> antes de recomendar o enseñar cualquier producto, evitando irritaciones y
-              maximizando resultados reales en pieles latinas.
-            </p>
-            <p>
-              Con una comunidad orgánica de más de <strong>+116K en Instagram</strong> y <strong>+314K en TikTok</strong>,
-              lidera la profesionalización del autocuidado facial y el automaquillaje en Venezuela.
-            </p>
-          </article>
-
-          <article class="about-card about-card-cream">
-            <span class="pill-wine">Dos Marcas, Un Ecosistema</span>
-            <h3 class="about-brand-heading">
-              <span>Candy Blush +</span>
+        <div class="dalinda-two-part-grid">
+          <article class="dalinda-feature-card">
+            <div class="dalinda-photo-frame">
               <img
-                src="/assets/logo-romas-beauty-oficial.png"
-                alt="Roma's Beauty"
-                width="600"
-                height="346"
+                src="/assets/dalinda-skincare-mixsoon.jpg"
+                alt="Dalinda Guzmán presentando fórmulas coreanas Mixsoon con enfoque en química cosmética y cuidado de piel latina"
+                width="1280"
+                height="1280"
                 loading="lazy"
                 decoding="async"
-                class="inline-romas-logo inline-romas-logo-sm"
               />
-            </h3>
-            <p>
-              <strong>Candy Blush Academy</strong> nace como el espacio de educación donde las alumnas aprenden
-              el porqué de cada activo y técnica. <strong>Roma's Beauty (@romasbeauty.ve)</strong> complementa esa
-              educación ofreciendo cosméticos coreanos 100% originales —comenzando con la línea clínica de
-              <strong>Medicube</strong>— con entregas transparentes en toda Venezuela.
-            </p>
-            <div class="about-cta-row">
-              <a href="#tienda" class="btn btn-primary btn-sm" data-route="tienda">Explorar skincare Medicube en tienda</a>
-              <a href="#cursos" class="btn btn-outline-wine btn-sm" data-route="cursos">Conocer cursos de Candy Blush Academy</a>
+            </div>
+            <div class="dalinda-feature-body">
+              <span class="pill-fuchsia">Fundadora &amp; Educadora</span>
+              <h3>Dalinda Guzmán (@candyblushlife)</h3>
+              <p>
+                Formadora en belleza y especialista con formación técnica en <strong>química cosmética</strong>.
+                Su enfoque se basa en evaluar el <strong>pH cutáneo</strong> y la lista completa de ingredientes
+                <strong>INCI</strong> antes de recomendar o enseñar cualquier producto, evitando irritaciones y
+                maximizando resultados reales en pieles latinas.
+              </p>
+              <p>
+                Con una comunidad orgánica de más de <strong>+116K en Instagram</strong> y <strong>+314K en TikTok</strong>,
+                lidera la profesionalización del autocuidado facial y el automaquillaje desde <strong>Lechería, Estado Anzoátegui</strong> para toda Venezuela.
+              </p>
+            </div>
+          </article>
+
+          <article class="dalinda-feature-card dalinda-feature-card-accent">
+            <div class="dalinda-photo-frame is-portrait">
+              <img
+                src="/assets/dalinda-fundadora-retrato.jpg"
+                alt="Retrato de Dalinda Guzmán, directora de Candy Blush Academy y fundadora de Roma's Beauty en Lechería"
+                width="960"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="dalinda-feature-body">
+              <span class="pill-wine">Dos Marcas, Un Ecosistema</span>
+              <h3 class="about-brand-heading">
+                <span>Candy Blush +</span>
+                <img
+                  src="/assets/logo-romas-beauty-oficial.png"
+                  alt="Roma's Beauty"
+                  width="600"
+                  height="346"
+                  loading="lazy"
+                  decoding="async"
+                  class="inline-romas-logo inline-romas-logo-sm"
+                />
+              </h3>
+              <p>
+                <strong>Candy Blush Academy</strong> nace como el espacio de educación donde las alumnas aprenden
+                el porqué de cada activo y técnica. <strong>Roma's Beauty (@romasbeauty.ve)</strong> complementa esa
+                educación ofreciendo cosméticos coreanos, maquillaje y perfumería 100 % originales —comenzando con la línea clínica de
+                <strong>Medicube</strong>— con entregas transparentes desde Lechería a toda Venezuela.
+              </p>
+              <div class="about-cta-row">
+                <a href="#tienda" class="btn btn-primary btn-sm" data-route="tienda">Explorar tienda Roma's Beauty</a>
+                <a href="#cursos" class="btn btn-outline-wine btn-sm" data-route="cursos">Conocer Candy Blush Academy</a>
+              </div>
             </div>
           </article>
         </div>
@@ -1023,6 +1238,88 @@
         </div>
       </div>
     </section>
+
+    <!-- =========================================================
+         VISTA 7: ASESORÍA PERSONALIZADA · HABLA CON NOSOTROS (#asesoria)
+    ========================================================== -->
+    <section class="page-view" id="view-asesoria" data-view="asesoria" hidden>
+      <div class="page-hero-band page-hero-blush">
+        <div class="container">
+          <span class="pill-wine">Venta Consultiva · Lechería, Estado Anzoátegui &amp; Toda Venezuela</span>
+          <h2 class="section-title page-h1">Asesoría Personalizada · <em>Habla con nosotros</em></h2>
+          <p class="page-hero-sub">
+            Recibe acompañamiento directo basado en química cosmética, pH e INCI antes de elegir tu rutina, inscribirte en Candy Blush Academy o solicitar atención mayorista.
+          </p>
+        </div>
+      </div>
+
+      <div class="container page-content-pad">
+        <div class="advisory-shell advisory-shell-page">
+          <div class="advisory-visual-col">
+            <div class="advisory-photo-card">
+              <img
+                src="/assets/dalinda-mascarilla-arencia.jpg"
+                alt="Dalinda Guzmán aplicando mascarilla limpiadora Arencia durante una rutina de asesoría personalizada"
+                width="1280"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="advisory-photo-caption">
+                <strong>Sede Principal · Lechería, Estado Anzoátegui</strong>
+                <span>Despachos locales y envíos nacionales asegurados a toda Venezuela</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="advisory-content-col">
+            <div class="advisory-cards-grid advisory-cards-grid-page">
+              <article class="advisory-option-card">
+                <span class="advisory-num">01</span>
+                <h3>Asesoría de Rutina &amp; Tipo de Piel</h3>
+                <p>Cuéntanos si tu piel es grasa, mixta, seca o sensible y te recomendamos el protocolo ideal con Medicube, SKIN1004, Mixsoon o Arencia.</p>
+                <a
+                  href="https://wa.me/584140000000?text=Hola%20Candy%20Blush%20%26%20Roma%27s%20Beauty%2C%20quiero%20una%20Asesor%C3%ADa%20de%20Rutina%20y%20Tipo%20de%20Piel%20para%20elegir%20mis%20productos."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm btn-block"
+                >
+                  Hablar por WhatsApp →
+                </a>
+              </article>
+
+              <article class="advisory-option-card">
+                <span class="advisory-num">02</span>
+                <h3>Cursos &amp; Kits de Alumnas</h3>
+                <p>Resolvemos dudas sobre las próximas cohortes presenciales en Lechería, clases online en vivo y kits de práctica para alumnas.</p>
+                <a
+                  href="https://wa.me/584140000000?text=Hola%20Candy%20Blush%20Academy%2C%20quisiera%20informaci%C3%B3n%20sobre%20los%20Cursos%20y%20Kits%20de%20Alumnas."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline-wine btn-sm btn-block"
+                >
+                  Consultar Cursos y Kits →
+                </a>
+              </article>
+
+              <article class="advisory-option-card">
+                <span class="advisory-num">03</span>
+                <h3>Atención Mayorista / Aliados B2B</h3>
+                <p>Atención exclusiva para estudios de maquillaje, cabinas cosmetológicas, boutiques y distribuidores aliados en toda Venezuela.</p>
+                <a
+                  href="https://wa.me/584140000000?text=Hola%20Roma%27s%20Beauty%2C%20me%20interesa%20Atenci%C3%B3n%20Mayorista%20%2F%20Aliados%20B2B%20en%20Venezuela."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-wine btn-sm btn-block"
+                >
+                  Solicitar Catálogo B2B →
+                </a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- =========================================================
@@ -1059,7 +1356,7 @@
           Skincare coreano original, maquillaje, perfumería y formación profesional en química cosmética liderada por <strong>Dalinda Guzmán</strong>.
         </p>
         <p class="footer-academic-credit">
-          Créditos académicos: Instituto Universitario de Tecnología Superior de Oriente (IUTSO), Maturín, Estado Monagas.
+          Sede principal: Lechería, Estado Anzoátegui, Venezuela · Envíos nacionales asegurados a todo el país.
         </p>
         <div class="footer-socials">
           <a href="https://instagram.com/candyblushlife" target="_blank" rel="noopener noreferrer">@candyblushlife</a>
@@ -1077,14 +1374,15 @@
           <li><a href="#cursos" data-route="cursos">Candy Blush Academy</a></li>
           <li><a href="#nosotros" data-route="nosotros">Nosotros</a></li>
           <li><a href="#club-glow" data-route="club-glow">Club Glow Blush</a></li>
+          <li><a href="#asesoria" data-route="asesoria">Asesoría · Habla con nosotros</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h3>Envíos Venezuela</h3>
         <ul>
-          <li>Maturín ($2.00) · Retiro en Tienda</li>
-          <li>Caracas · Valencia · Maracay ($5.00)</li>
+          <li>Lechería / Puerto La Cruz ($2.00) · Retiro en Estudio</li>
+          <li>Barcelona ($3.00) · Caracas · Valencia ($5.00)</li>
           <li>Maracaibo · Mérida · Pto. Ordaz ($6.50)</li>
           <li><strong>Envío GRATIS desde $75.00 USD</strong></li>
         </ul>
@@ -1102,7 +1400,7 @@
     </div>
 
     <div class="container footer-bottom">
-      <p>&copy; 2026 Candy Blush &amp; Roma's Beauty · Instituto Universitario de Tecnología Superior de Oriente (IUTSO), Maturín, Estado Monagas · candyblush.com.es</p>
+      <p>&copy; 2026 Candy Blush &amp; Roma's Beauty · Lechería, Estado Anzoátegui, Venezuela · Envíos a toda Venezuela · candyblush.com.es</p>
       <a href="/admin" class="footer-admin-link">Panel Administrativo</a>
     </div>
   </footer>
@@ -1152,12 +1450,12 @@
         <div class="checkout-block">
           <label for="cartCitySelect" class="checkout-block-title">Ciudad de envío (Venezuela)</label>
           <select id="cartCitySelect" class="styled-select">
-            <option value="Maturín">Maturín — Delivery local ($2.00)</option>
+            <option value="Lechería / Puerto La Cruz">Lechería / Puerto La Cruz — Delivery local ($2.00)</option>
+            <option value="Barcelona">Barcelona — Delivery Anzoátegui ($3.00)</option>
             <option value="Caracas">Caracas ($5.00)</option>
             <option value="Valencia">Valencia ($5.00)</option>
             <option value="Maracay">Maracay ($5.00)</option>
             <option value="Barquisimeto">Barquisimeto ($5.00)</option>
-            <option value="Puerto La Cruz / Lechería">Puerto La Cruz / Lechería ($5.00)</option>
             <option value="Maracaibo">Maracaibo ($6.50)</option>
             <option value="San Cristóbal">San Cristóbal ($6.50)</option>
             <option value="Mérida">Mérida ($6.50)</option>
@@ -1185,7 +1483,7 @@
             <span id="summaryDiscount">-$0.00 USD</span>
           </div>
           <div class="total-row">
-            <span id="summaryShippingLabel">Envío (Maturín)</span>
+            <span id="summaryShippingLabel">Envío (Lechería / Puerto La Cruz)</span>
             <span id="summaryShipping">$0.00 USD</span>
           </div>
           <div class="total-row total-row-grand">
@@ -1284,8 +1582,8 @@
             <label class="delivery-mode-card">
               <input type="radio" name="deliveryMode" value="Retiro en Tienda" />
               <span>
-                <strong>Retiro en Tienda</strong>
-                <small>Maturín · Sin costo de envío ($0.00)</small>
+                <strong>Retiro en Estudio</strong>
+                <small>Lechería, Edo. Anzoátegui · Sin costo ($0.00)</small>
               </span>
             </label>
           </div>
@@ -1294,12 +1592,12 @@
             <div class="form-field">
               <label for="coCity">Ciudad de envío *</label>
               <select id="coCity" class="styled-select">
-                <option value="Maturín">Maturín ($2.00)</option>
+                <option value="Lechería / Puerto La Cruz">Lechería / Puerto La Cruz ($2.00)</option>
+                <option value="Barcelona">Barcelona ($3.00)</option>
                 <option value="Caracas">Caracas ($5.00)</option>
                 <option value="Valencia">Valencia ($5.00)</option>
                 <option value="Maracay">Maracay ($5.00)</option>
                 <option value="Barquisimeto">Barquisimeto ($5.00)</option>
-                <option value="Puerto La Cruz / Lechería">Puerto La Cruz / Lechería ($5.00)</option>
                 <option value="Maracaibo">Maracaibo ($6.50)</option>
                 <option value="San Cristóbal">San Cristóbal ($6.50)</option>
                 <option value="Mérida">Mérida ($6.50)</option>
@@ -1310,7 +1608,7 @@
             <div class="form-field" id="coAgencyField">
               <label for="coAgency">Agencia / Método de despacho *</label>
               <select id="coAgency" class="styled-select">
-                <option value="Delivery Maturín">Delivery Maturín</option>
+                <option value="Delivery Lechería / PLC">Delivery Lechería / PLC</option>
                 <option value="MRW">MRW Asegurado</option>
                 <option value="Zoom">Zoom Asegurado</option>
                 <option value="Tealca">Tealca Asegurado</option>
@@ -1444,7 +1742,7 @@
           <div class="form-row-2">
             <div class="form-field">
               <label for="ceCity">Ciudad de residencia *</label>
-              <input type="text" id="ceCity" required placeholder="Ej. Maturín / Caracas / Valencia" />
+              <input type="text" id="ceCity" required placeholder="Ej. Lechería / Caracas / Valencia" />
             </div>
             <div class="form-field">
               <label for="ceCohort">Fecha / Cohorte disponible *</label>
