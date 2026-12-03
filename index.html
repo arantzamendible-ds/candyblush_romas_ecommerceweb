@@ -484,7 +484,7 @@
     </section>
 
     <!-- =========================================================
-         VISTA 2: TIENDA ROMA'S BEAUTY (#tienda) — CATÁLOGO MEDICUBE
+         VISTA 2: TIENDA ROMA'S BEAUTY (#tienda)
     ========================================================== -->
     <section class="page-view" id="view-tienda" data-view="tienda" hidden>
       <div class="page-hero-band page-hero-romas">
@@ -503,8 +503,7 @@
               />
             </h2>
             <p class="page-hero-sub">
-              Catálogo oficial de skincare coreano, dermocosmética, maquillaje, cuidado capilar/corporal y
-              <strong>perfumería original</strong>. Filtra por marca, categoría o tipo de piel. Envío gratis a toda Venezuela desde <strong>$75.00 USD</strong>.
+              Skincare coreano, dermocosmética, maquillaje y <strong>perfumería original</strong> seleccionados por Dalinda Guzmán. Envío gratis en Venezuela desde <strong>$75.00 USD</strong>.
             </p>
           </div>
           <aside class="shop-coupon-pill-card" aria-label="Cupón VIP Club Glow">
@@ -514,7 +513,7 @@
             </div>
             <p class="coupon-card-title">Beneficio VIP en tu bolsa</p>
             <p class="coupon-card-copy">
-              Aplica el código <strong class="coupon-code-inline">GLOW15</strong> y ahorra en tus favoritos de Roma's Beauty.
+              Usa <strong class="coupon-code-inline">GLOW15</strong> y ahorra en tus favoritos de Roma's Beauty.
             </p>
             <button type="button" class="btn btn-primary btn-sm btn-block" data-apply-coupon="GLOW15">
               Activar GLOW15
@@ -524,9 +523,9 @@
       </div>
 
       <div class="container shop-workspace">
-        <!-- Buscador en tiempo real + Filtros de Marca, Categoría y Tipo de Piel -->
-        <div class="filters-panel" role="region" aria-label="Buscador y filtros de tienda">
-          <div class="search-row">
+        <!-- Buscador compacto + Selectores de Marca y Tipo de Piel + Categorías en Círculos -->
+        <div class="filters-panel filters-panel-clean" role="region" aria-label="Buscador y filtros de tienda">
+          <div class="shop-compact-toolbar">
             <div class="search-input-wrap">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
@@ -534,64 +533,155 @@
               <input
                 type="search"
                 id="shopSearchInput"
-                placeholder="Buscar por nombre o necesidad (ej. PDRN, colágeno, manchas, cúrcuma, ojeras, booster)..."
+                placeholder="Buscar por nombre o necesidad..."
                 aria-label="Buscar productos por nombre o necesidad"
               />
             </div>
-            <button type="button" class="btn btn-outline-wine btn-sm" id="resetShopFiltersBtn" hidden>
-              Limpiar filtros
+
+            <div class="toolbar-select-group">
+              <label for="brandFilterSelect" class="toolbar-select-label">Marca</label>
+              <select id="brandFilterSelect" class="styled-select toolbar-select" aria-label="Filtrar por marca">
+                <option value="Todas">Todas (117)</option>
+              </select>
+            </div>
+
+            <div class="toolbar-select-group">
+              <label for="skinFilterSelect" class="toolbar-select-label">Tipo de piel</label>
+              <select id="skinFilterSelect" class="styled-select toolbar-select" aria-label="Filtrar por tipo de piel">
+                <option value="Todos">Todos</option>
+                <option value="Grasa">Grasa</option>
+                <option value="Mixta">Mixta</option>
+                <option value="Seca">Seca</option>
+                <option value="Sensible">Sensible</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-outline-wine btn-sm toolbar-reset-btn" id="resetShopFiltersBtn" hidden>
+              Limpiar
             </button>
           </div>
 
-          <div class="filters-rows">
-            <div class="filter-group filter-group-brand">
-              <label for="brandFilterSelect" class="filter-label">Marca:</label>
-              <div class="brand-controls-wrap">
-                <select id="brandFilterSelect" class="styled-select brand-select" aria-label="Filtrar por marca">
-                  <option value="Todas">Todas las marcas (117)</option>
-                </select>
-                <div class="filter-pills" id="brandFilterPills">
-                  <button type="button" class="filter-pill is-active" data-filter-brand="Todas">Todas (117)</button>
-                  <button type="button" class="filter-pill" data-filter-brand="Medicube">Medicube (24)</button>
-                  <button type="button" class="filter-pill" data-filter-brand="Living / Dermacells">Living / Dermacells (12)</button>
-                  <button type="button" class="filter-pill" data-filter-brand="ZOAH">ZOAH (11)</button>
-                  <button type="button" class="filter-pill" data-filter-brand="Armaf">Armaf (7)</button>
-                  <button type="button" class="filter-pill" data-filter-brand="Mixsoon">Mixsoon (6)</button>
-                  <button type="button" class="filter-pill" data-filter-brand="SKIN1004">SKIN1004 (6)</button>
-                  <button type="button" class="filter-pill" data-filter-brand="AOA Studio">AOA Studio (5)</button>
-                  <button type="button" class="filter-pill" data-filter-brand="Barunu">Barunu (5)</button>
-                  <button type="button" class="filter-pill" data-filter-brand="Arencia">Arencia (4)</button>
-                </div>
-              </div>
-            </div>
+          <div class="category-circles-block" aria-label="Explorar por categoría">
+            <div class="category-circles-track" id="categoryCirclesTrack">
+              <button type="button" class="cat-circle-btn is-active" data-filter-category="Todas" aria-pressed="true">
+                <span class="cat-circle-ring">
+                  <span class="cat-circle-img-box">
+                    <img src="/assets-medicube/med-19-summer-ready-travel-kit.png" alt="Todas las categorías" width="76" height="76" loading="lazy" decoding="async" />
+                  </span>
+                </span>
+                <span class="cat-circle-label">Todas</span>
+              </button>
 
-            <div class="filter-group">
-              <span class="filter-label">Categoría:</span>
-              <div class="filter-pills" id="categoryFilterPills">
-                <button type="button" class="filter-pill is-active" data-filter-category="Todas">Todas</button>
-                <button type="button" class="filter-pill" data-filter-category="Sérums y Esencias">Sérums y Esencias</button>
-                <button type="button" class="filter-pill" data-filter-category="Cremas y Bálsamos">Cremas y Bálsamos</button>
-                <button type="button" class="filter-pill" data-filter-category="Protectores Solares">Protectores Solares</button>
-                <button type="button" class="filter-pill" data-filter-category="Mascarillas y Parches">Mascarillas y Parches</button>
-                <button type="button" class="filter-pill" data-filter-category="Tónicos y Pads">Tónicos y Pads</button>
-                <button type="button" class="filter-pill" data-filter-category="Limpiadores">Limpiadores</button>
-                <button type="button" class="filter-pill" data-filter-category="Maquillaje">Maquillaje</button>
-                <button type="button" class="filter-pill" data-filter-category="Capilar y Corporal">Capilar y Corporal</button>
-                <button type="button" class="filter-pill" data-filter-category="Dispositivos y Kits">Dispositivos y Kits</button>
-                <button type="button" class="filter-pill" data-filter-category="Perfumería">Perfumería</button>
-              </div>
-            </div>
+              <button type="button" class="cat-circle-btn" data-filter-category="Sérums y Esencias" aria-pressed="false">
+                <span class="cat-circle-ring">
+                  <span class="cat-circle-img-box">
+                    <img src="/assets-medicube/med-01-pdrn-pink-peptide-serum.jpg" alt="Sérums y Esencias" width="76" height="76" loading="lazy" decoding="async" />
+                  </span>
+                </span>
+                <span class="cat-circle-label">Sérums y Esencias</span>
+              </button>
 
-            <div class="filter-group">
-              <span class="filter-label">Tipo de Piel:</span>
-              <div class="filter-pills" id="skinFilterPills">
-                <button type="button" class="filter-pill is-active" data-filter-skin="Todos">Todos</button>
-                <button type="button" class="filter-pill" data-filter-skin="Grasa">Grasa</button>
-                <button type="button" class="filter-pill" data-filter-skin="Mixta">Mixta</button>
-                <button type="button" class="filter-pill" data-filter-skin="Seca">Seca</button>
-                <button type="button" class="filter-pill" data-filter-skin="Sensible">Sensible</button>
-              </div>
+              <button type="button" class="cat-circle-btn" data-filter-category="Cremas y Bálsamos" aria-pressed="false">
+                <span class="cat-circle-ring">
+                  <span class="cat-circle-img-box">
+                    <img src="/assets-medicube/med-04-pdrn-pink-collagen-capsule-cream.png" alt="Cremas y Bálsamos" width="76" height="76" loading="lazy" decoding="async" />
+                  </span>
+                </span>
+                <span class="cat-circle-label">Cremas y Bálsamos</span>
+              </button>
+
+              <button type="button" class="cat-circle-btn" data-filter-category="Protectores Solares" aria-pressed="false">
+                <span class="cat-circle-ring">
+                  <span class="cat-circle-img-box">
+                    <img src="/assets-marcas/skin1004-04-hyalu-cica-sun-serum.png" alt="Protectores Solares" width="76" height="76" loading="lazy" decoding="async" />
+                  </span>
+                </span>
+                <span class="cat-circle-label">Protectores Solares</span>
+              </button>
+
+              <button type="button" class="cat-circle-btn" data-filter-category="Mascarillas y Parches" aria-pressed="false">
+                <span class="cat-circle-ring">
+                  <span class="cat-circle-img-box">
+                    <img src="/assets-medicube/med-02-pdrn-pink-collagen-gel-mask.png" alt="Mascarillas y Parches" width="76" height="76" loading="lazy" decoding="async" />
+                  </span>
+                </span>
+                <span class="cat-circle-label">Mascarillas y Parches</span>
+              </button>
+
+              <button type="button" class="cat-circle-btn" data-filter-category="Tónicos y Pads" aria-pressed="false">
+                <span class="cat-circle-ring">
+                  <span class="cat-circle-img-box">
+                    <img src="/assets-medicube/med-07-pdrn-pink-cica-soothing-toner.png" alt="Tónicos y Pads" width="76" height="76" loading="lazy" decoding="async" />
+                  </span>
+                </span>
+                <span class="cat-circle-label">Tónicos y Pads</span>
+              </button>
+
+              <button type="button" class="cat-circle-btn" data-filter-category="Limpiadores" aria-pressed="false">
+                <span class="cat-circle-ring">
+                  <span class="cat-circle-img-box">
+                    <img src="/assets-medicube/med-09-pdrn-hydrating-gel-cleanser.png" alt="Limpiadores" width="76" height="76" loading="lazy" decoding="async" />
+                  </span>
+                </span>
+                <span class="cat-circle-label">Limpiadores</span>
+              </button>
+
+              <button type="button" class="cat-circle-btn" data-filter-category="Maquillaje" aria-pressed="false">
+                <span class="cat-circle-ring">
+                  <span class="cat-circle-img-box">
+                    <img src="/assets-marcas/aoa-04-petal-pop-blush.png" alt="Maquillaje" width="76" height="76" loading="lazy" decoding="async" />
+                  </span>
+                </span>
+                <span class="cat-circle-label">Maquillaje</span>
+              </button>
+
+              <button type="button" class="cat-circle-btn" data-filter-category="Capilar y Corporal" aria-pressed="false">
+                <span class="cat-circle-ring">
+                  <span class="cat-circle-img-box">
+                    <img src="/assets-marcas/eos-01-vanilla-cashmere-lotion.png" alt="Capilar y Corporal" width="76" height="76" loading="lazy" decoding="async" />
+                  </span>
+                </span>
+                <span class="cat-circle-label">Capilar y Corporal</span>
+              </button>
+
+              <button type="button" class="cat-circle-btn" data-filter-category="Dispositivos y Kits" aria-pressed="false">
+                <span class="cat-circle-ring">
+                  <span class="cat-circle-img-box">
+                    <img src="/assets-medicube/med-08-age-r-booster-pro-pink.png" alt="Dispositivos y Kits" width="76" height="76" loading="lazy" decoding="async" />
+                  </span>
+                </span>
+                <span class="cat-circle-label">Dispositivos y Kits</span>
+              </button>
+
+              <button type="button" class="cat-circle-btn" data-filter-category="Perfumería" aria-pressed="false">
+                <span class="cat-circle-ring">
+                  <span class="cat-circle-img-box">
+                    <img src="/assets-perfumeria/lattafa-yara-collection.png" alt="Perfumería" width="76" height="76" loading="lazy" decoding="async" />
+                  </span>
+                </span>
+                <span class="cat-circle-label">Perfumería</span>
+              </button>
             </div>
+          </div>
+        </div>
+
+        <!-- Cabecera enfocada al seleccionar una categoría (Opción A) -->
+        <div class="category-focus-banner" id="categoryFocusBanner" hidden>
+          <div class="category-focus-left">
+            <span class="category-focus-thumb">
+              <img id="categoryFocusImg" src="/assets-medicube/med-01-pdrn-pink-peptide-serum.jpg" alt="" width="56" height="56" />
+            </span>
+            <div>
+              <span class="category-focus-kicker">Colección Seleccionada · Roma's Beauty</span>
+              <h3 class="category-focus-title" id="categoryFocusTitle">Sérums y Esencias</h3>
+              <p class="category-focus-subtitle" id="categoryFocusSubtitle">Activos concentrados y cuidado diario</p>
+            </div>
+          </div>
+          <div class="category-focus-right">
+            <span class="category-focus-count" id="categoryFocusCount">0 productos</span>
+            <button type="button" class="btn btn-outline-wine btn-sm" id="categoryFocusBackBtn">
+              ← Ver vista general
+            </button>
           </div>
         </div>
 

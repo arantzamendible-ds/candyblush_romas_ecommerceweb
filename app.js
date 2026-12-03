@@ -1876,6 +1876,74 @@
     });
   }
 
+  const CATEGORY_META = {
+    'Sérums y Esencias': {
+      subtitle: 'Activos concentrados y cuidado diario',
+      img: '/assets-medicube/med-01-pdrn-pink-peptide-serum.jpg',
+    },
+    'Cremas y Bálsamos': {
+      subtitle: 'Hidratación profunda y barrera cutánea',
+      img: '/assets-medicube/med-04-pdrn-pink-collagen-capsule-cream.png',
+    },
+    'Protectores Solares': {
+      subtitle: 'Protección FPS 50+ ligera para clima tropical',
+      img: '/assets-marcas/skin1004-04-hyalu-cica-sun-serum.png',
+    },
+    'Mascarillas y Parches': {
+      subtitle: 'Efecto glass skin y tratamiento intensivo',
+      img: '/assets-medicube/med-02-pdrn-pink-collagen-gel-mask.png',
+    },
+    'Tónicos y Pads': {
+      subtitle: 'Equilibrio de pH y textura luminosa',
+      img: '/assets-medicube/med-07-pdrn-pink-cica-soothing-toner.png',
+    },
+    Limpiadores: {
+      subtitle: 'Limpieza suave respetando el manto ácido',
+      img: '/assets-medicube/med-09-pdrn-hydrating-gel-cleanser.png',
+    },
+    Maquillaje: {
+      subtitle: 'Color, luminosidad y acabado profesional',
+      img: '/assets-marcas/aoa-04-petal-pop-blush.png',
+    },
+    'Capilar y Corporal': {
+      subtitle: 'Suavidad corporal y protección térmica',
+      img: '/assets-marcas/eos-01-vanilla-cashmere-lotion.png',
+    },
+    'Dispositivos y Kits': {
+      subtitle: 'Tecnología coreana y sets de rutina',
+      img: '/assets-medicube/med-08-age-r-booster-pro-pink.png',
+    },
+    'Perfumería': {
+      subtitle: 'Fragancias originales y colección árabe',
+      img: '/assets-perfumeria/lattafa-yara-collection.png',
+    },
+  };
+
+  function updateCategoryFocusBanner(listCount) {
+    const banner = document.getElementById('categoryFocusBanner');
+    if (!banner) return;
+    const cat = state.selectedCategory;
+    const meta = CATEGORY_META[cat];
+    if (!meta || cat === 'Todas') {
+      banner.hidden = true;
+      return;
+    }
+    const imgEl = document.getElementById('categoryFocusImg');
+    const titleEl = document.getElementById('categoryFocusTitle');
+    const subEl = document.getElementById('categoryFocusSubtitle');
+    const countEl = document.getElementById('categoryFocusCount');
+    if (imgEl) {
+      imgEl.src = meta.img;
+      imgEl.alt = cat;
+    }
+    if (titleEl) titleEl.textContent = cat;
+    if (subEl) subEl.textContent = meta.subtitle;
+    if (countEl) {
+      countEl.textContent = `${listCount} ${listCount === 1 ? 'producto' : 'productos'}`;
+    }
+    banner.hidden = false;
+  }
+
   function renderShopCatalog() {
     const grid = document.getElementById('productsGrid');
     const countEl = document.getElementById('catalogCountText');
@@ -1884,6 +1952,8 @@
     if (!grid) return;
 
     const list = getFilteredProducts();
+    updateCategoryFocusBanner(list.length);
+
     const hasCustom =
       state.searchQuery.trim() !== '' ||
       state.selectedBrand !== 'Todas' ||
@@ -2560,15 +2630,44 @@
 
     document.querySelectorAll('[data-filter-category]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.selectedCategory = btn.dataset.filterCategory;
-        document.querySelectorAll('[data-filter-category]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        const chosen = btn.dataset.filterCategory;
+        state.selectedCategory = chosen;
+        document.querySelectorAll('[data-filter-category]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
         renderShopCatalog();
+        if (chosen !== 'Todas') {
+          const banner = document.getElementById('categoryFocusBanner');
+          if (banner && !banner.hidden) {
+            banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
       });
+    });
+
+    document.getElementById('categoryFocusBackBtn')?.addEventListener('click', () => {
+      state.selectedCategory = 'Todas';
+      document.querySelectorAll('[data-filter-category]').forEach((b) => {
+        const active = b.dataset.filterCategory === 'Todas';
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      renderShopCatalog();
+      document.querySelector('.filters-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('skinFilterSelect')?.addEventListener('change', (e) => {
+      state.selectedSkin = e.target.value;
+      renderShopCatalog();
     });
 
     document.querySelectorAll('[data-filter-skin]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.selectedSkin = btn.dataset.filterSkin;
+        const skinSel = document.getElementById('skinFilterSelect');
+        if (skinSel) skinSel.value = state.selectedSkin;
         document.querySelectorAll('[data-filter-skin]').forEach((b) => b.classList.toggle('is-active', b === btn));
         renderShopCatalog();
       });
@@ -2581,8 +2680,14 @@
       state.selectedSkin = 'Todos';
       const searchInput = document.getElementById('shopSearchInput');
       if (searchInput) searchInput.value = '';
+      const skinSel = document.getElementById('skinFilterSelect');
+      if (skinSel) skinSel.value = 'Todos';
       syncBrandFilterUI();
-      document.querySelectorAll('[data-filter-category]').forEach((b) => b.classList.toggle('is-active', b.dataset.filterCategory === 'Todas'));
+      document.querySelectorAll('[data-filter-category]').forEach((b) => {
+        const active = b.dataset.filterCategory === 'Todas';
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
       document.querySelectorAll('[data-filter-skin]').forEach((b) => b.classList.toggle('is-active', b.dataset.filterSkin === 'Todos'));
       renderShopCatalog();
     };
