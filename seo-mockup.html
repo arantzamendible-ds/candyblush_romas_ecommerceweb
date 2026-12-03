@@ -699,6 +699,10 @@
       font-weight: 600;
     }
 
+    .annotation-card em {
+      margin-right: 0.16em;
+    }
+
     /* ============================================================
        TARJETA C · FICHA SEO
        ============================================================ */
@@ -938,10 +942,13 @@
       .google-stage,
       .serp-result-box,
       .serp-metric-pill,
+      .serp-metrics-strip,
       .wireframe-browser,
       .annotation-card,
       .ficha-box,
-      .schema-panel {
+      .ficha-top-grid,
+      .schema-panel,
+      pre {
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -955,6 +962,8 @@
         width: 100%;
         table-layout: auto;
         border-collapse: collapse;
+        break-inside: auto;
+        page-break-inside: auto;
       }
 
       .seo-table thead {
@@ -976,6 +985,8 @@
       .schema-panel pre {
         white-space: pre-wrap;
         word-break: break-word;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
     }
   </style>
@@ -1062,11 +1073,11 @@
         <div class="serp-metrics-strip">
           <div class="serp-metric-pill">
             <span>Etiqueta &lt;title&gt;</span>
-            <strong>59 / 60 caracteres <span class="status-ok">Óptimo</span></strong>
+            <strong>59/60 caracteres <span class="status-ok">Óptimo</span></strong>
           </div>
           <div class="serp-metric-pill">
             <span>Meta Description</span>
-            <strong>145 / 155 caracteres <span class="status-ok">Óptimo</span></strong>
+            <strong>145/155 caracteres <span class="status-ok">Óptimo</span></strong>
           </div>
           <div class="serp-metric-pill">
             <span>URL Canónica</span>
@@ -1213,8 +1224,8 @@
               <h3>Único &lt;h1&gt; con la keyword principal</h3>
               <p>
                 Se garantiza exactamente <strong>1 etiqueta <code>&lt;h1&gt;</code></strong> en todo
-                <code>index.html</code>: <em>«Skincare coreano y maquillaje para una piel latina luminosa en Venezuela.»</em>
-                Integra la búsqueda principal de forma natural y editorial.
+                <code>index.html</code>: <em>«Skincare coreano y maquillaje para una piel latina luminosa en Venezuela.»</em>&nbsp;Integra
+                la búsqueda principal de forma natural y editorial.
               </p>
             </div>
           </article>
