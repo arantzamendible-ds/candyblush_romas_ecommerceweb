@@ -827,6 +827,24 @@
       white-space: nowrap;
     }
 
+    .seo-table .col-dim,
+    .seo-table .col-route {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .seo-table .col-file {
+      width: 38%;
+    }
+
+    .seo-table .col-dim {
+      width: 17%;
+    }
+
+    .seo-table .col-alt {
+      width: 45%;
+    }
+
     .schema-panel {
       margin-top: 22px;
       background: #28131E;
@@ -960,16 +978,18 @@
 
       .seo-table {
         width: 100%;
-        table-layout: auto;
+        table-layout: fixed;
         border-collapse: collapse;
         break-inside: auto;
         page-break-inside: auto;
+        font-size: 0.75rem;
       }
 
       .seo-table thead {
         display: table-header-group;
       }
 
+      .seo-table tbody tr,
       .seo-table tr,
       .seo-table td,
       .seo-table th {
@@ -977,12 +997,32 @@
         page-break-inside: avoid;
       }
 
-      .seo-table code {
+      .seo-table th,
+      .seo-table td {
+        padding: 8px 10px;
+      }
+
+      .seo-table .col-dim,
+      .seo-table .col-route,
+      .seo-table .col-route code {
+        white-space: nowrap !important;
+      }
+
+      .seo-table .col-file code {
         white-space: normal;
-        word-break: break-word;
+        overflow-wrap: anywhere;
+        font-size: 0.7rem;
+      }
+
+      .schema-panel {
+        padding: 15px 18px;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
 
       .schema-panel pre {
+        font-size: 0.7rem;
+        line-height: 1.4;
         white-space: pre-wrap;
         word-break: break-word;
         break-inside: avoid;
@@ -1224,8 +1264,8 @@
               <h3>Único &lt;h1&gt; con la keyword principal</h3>
               <p>
                 Se garantiza exactamente <strong>1 etiqueta <code>&lt;h1&gt;</code></strong> en todo
-                <code>index.html</code>: <em>«Skincare coreano y maquillaje para una piel latina luminosa en Venezuela.»</em>&nbsp;Integra
-                la búsqueda principal de forma natural y editorial.
+                <code>index.html</code>: <em>“Skincare coreano y maquillaje para una piel latina luminosa en Venezuela.”</em>
+                Integra la búsqueda principal de forma natural y editorial.
               </p>
             </div>
           </article>
@@ -1322,51 +1362,51 @@
         <table class="seo-table">
           <thead>
             <tr>
-              <th>Archivo real</th>
-              <th>Dimensiones</th>
-              <th>Atributo alt implementado</th>
+              <th class="col-file">Archivo real</th>
+              <th class="col-dim">Dimensiones</th>
+              <th class="col-alt">Atributo alt implementado</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><code>/assets/logo-candy-blush-oficial.png</code></td>
-              <td>142 × 86 px</td>
-              <td>Logotipo oficial de Candy Blush</td>
+              <td class="col-file"><code>/assets/logo-candy-blush-oficial.png</code></td>
+              <td class="col-dim">142 × 86 px</td>
+              <td class="col-alt">Logotipo oficial de Candy Blush</td>
             </tr>
             <tr>
-              <td><code>/assets/logo-romas-beauty-oficial.png</code></td>
-              <td>600 × 346 px</td>
-              <td>Logotipo oficial de Roma's Beauty</td>
+              <td class="col-file"><code>/assets/logo-romas-beauty-oficial.png</code></td>
+              <td class="col-dim">600 × 346 px</td>
+              <td class="col-alt">Logotipo oficial de Roma's Beauty</td>
             </tr>
             <tr>
-              <td><code>/assets-medicube/med-01-pdrn-pink-peptide-serum.jpg</code></td>
-              <td>1000 × 1000 px</td>
-              <td>Frasco de PDRN Pink Peptide Serum 30ml de Medicube disponible en Roma's Beauty Venezuela</td>
+              <td class="col-file"><code>/assets-medicube/med-01-pdrn-pink-peptide-serum.jpg</code></td>
+              <td class="col-dim">1000 × 1000 px</td>
+              <td class="col-alt">Frasco de PDRN Pink Peptide Serum 30ml de Medicube disponible en Roma's Beauty Venezuela</td>
             </tr>
             <tr>
-              <td><code>/assets-medicube/med-04-pdrn-pink-collagen-capsule-cream.png</code></td>
-              <td>1000 × 1000 px</td>
-              <td>PDRN Pink Collagen Capsule Cream 55g de Medicube — Cremas y Bálsamos en Roma's Beauty</td>
+              <td class="col-file"><code>/assets-medicube/med-04-pdrn-pink-collagen-capsule-cream.png</code></td>
+              <td class="col-dim">1000 × 1000 px</td>
+              <td class="col-alt">PDRN Pink Collagen Capsule Cream 55g de Medicube — Cremas y Bálsamos en Roma's Beauty</td>
             </tr>
             <tr>
-              <td><code>/assets-medicube/med-14-kojic-acid-turmeric-niacinamide-serum.png</code></td>
-              <td>1970 × 1970 px</td>
-              <td>Medicube Kojic Acid Turmeric Niacinamide Serum 30ml de Medicube — Sérums y Esencias en Roma's Beauty</td>
+              <td class="col-file"><code>/assets-medicube/med-14-kojic-acid-turmeric-niacinamide-serum.png</code></td>
+              <td class="col-dim">1970 × 1970 px</td>
+              <td class="col-alt">Medicube Kojic Acid Turmeric Niacinamide Serum 30ml de Medicube — Sérums y Esencias en Roma's Beauty</td>
             </tr>
             <tr>
-              <td><code>/assets-medicube/med-08-age-r-booster-pro-pink.png</code></td>
-              <td>640 × 640 px</td>
-              <td>Medicube AGE-R Booster Pro Pink Edition de Medicube — Dispositivos y Kits en Roma's Beauty</td>
+              <td class="col-file"><code>/assets-medicube/med-08-age-r-booster-pro-pink.png</code></td>
+              <td class="col-dim">640 × 640 px</td>
+              <td class="col-alt">Medicube AGE-R Booster Pro Pink Edition de Medicube — Dispositivos y Kits en Roma's Beauty</td>
             </tr>
             <tr>
-              <td><code>/assets-marcas/anua-01-azelaic-10-serum.jpg</code></td>
-              <td>2000 × 2000 px</td>
-              <td>Anua Azelaic 10 Hyaluron Redness Soothing Serum 30ml de Anua — Sérums y Esencias en Roma's Beauty</td>
+              <td class="col-file"><code>/assets-marcas/anua-01-azelaic-10-serum.jpg</code></td>
+              <td class="col-dim">2000 × 2000 px</td>
+              <td class="col-alt">Anua Azelaic 10 Hyaluron Redness Soothing Serum 30ml de Anua — Sérums y Esencias en Roma's Beauty</td>
             </tr>
             <tr>
-              <td><code>/assets-perfumeria/lattafa-yara-collection.png</code></td>
-              <td>1200 × 1200 px</td>
-              <td>Lattafa Yara (Colección Completa 100ml) de Lattafa — Perfumería en Roma's Beauty</td>
+              <td class="col-file"><code>/assets-perfumeria/lattafa-yara-collection.png</code></td>
+              <td class="col-dim">1200 × 1200 px</td>
+              <td class="col-alt">Lattafa Yara (Colección Completa 100ml) de Lattafa — Perfumería en Roma's Beauty</td>
             </tr>
           </tbody>
         </table>
@@ -1378,59 +1418,59 @@
         <table class="seo-table">
           <thead>
             <tr>
-              <th>Ruta interna</th>
-              <th>Ubicación</th>
-              <th>Texto ancla</th>
+              <th class="col-route" style="width: 18%;">Ruta interna</th>
+              <th style="width: 30%;">Ubicación</th>
+              <th style="width: 52%;">Texto ancla</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><code>#tienda</code></td>
+              <td class="col-route"><code>#tienda</code></td>
               <td>Hero (CTA principal)</td>
               <td>Comprar en Roma's Beauty</td>
             </tr>
             <tr>
-              <td><code>#cursos</code></td>
+              <td class="col-route"><code>#cursos</code></td>
               <td>Hero (CTA secundario)</td>
               <td>Ver Cursos Candy Blush Academy</td>
             </tr>
             <tr>
-              <td><code>#tienda</code></td>
+              <td class="col-route"><code>#tienda</code></td>
               <td>Vista previa Inicio</td>
               <td>Explorar catálogo completo (117 productos) →</td>
             </tr>
             <tr>
-              <td><code>#cursos</code></td>
+              <td class="col-route"><code>#cursos</code></td>
               <td>Vista previa Inicio</td>
               <td>Ver todos los cursos de maquillaje →</td>
             </tr>
             <tr>
-              <td><code>#cursos</code></td>
+              <td class="col-route"><code>#cursos</code></td>
               <td>Tarjeta destacada Hero</td>
               <td>Explorar Candy Blush Academy →</td>
             </tr>
             <tr>
-              <td><code>#tienda</code></td>
+              <td class="col-route"><code>#tienda</code></td>
               <td>Sección Nosotros</td>
               <td>Explorar skincare Medicube en tienda</td>
             </tr>
             <tr>
-              <td><code>#cursos</code></td>
+              <td class="col-route"><code>#cursos</code></td>
               <td>Sección Nosotros</td>
               <td>Conocer cursos de Candy Blush Academy</td>
             </tr>
             <tr>
-              <td><code>#kits</code></td>
+              <td class="col-route"><code>#kits</code></td>
               <td>Navegación y Bolsa vacía</td>
               <td>Kits para Alumnas / Ver Kits para Alumnas</td>
             </tr>
             <tr>
-              <td><code>#club-glow</code></td>
+              <td class="col-route"><code>#club-glow</code></td>
               <td>Navegación y Pie de página</td>
               <td>Club Glow Blush</td>
             </tr>
             <tr>
-              <td><code>/admin</code></td>
+              <td class="col-route"><code>/admin</code></td>
               <td>Pie de página (acceso discreto)</td>
               <td>Panel Administrativo</td>
             </tr>
