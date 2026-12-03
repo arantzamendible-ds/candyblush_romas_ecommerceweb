@@ -834,15 +834,15 @@
     }
 
     .seo-table .col-file {
-      width: 38%;
+      width: 37%;
     }
 
     .seo-table .col-dim {
-      width: 17%;
+      width: 21%;
     }
 
     .seo-table .col-alt {
-      width: 45%;
+      width: 42%;
     }
 
     .schema-panel {
@@ -943,10 +943,59 @@
 
       .seo-section-card {
         box-shadow: none;
-        padding: 20px 22px;
-        margin-bottom: 16px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
         break-inside: auto;
         page-break-inside: auto;
+      }
+
+      #tarjeta-a {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #tarjeta-b {
+        break-before: page;
+        page-break-before: always;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #tarjeta-b .section-head {
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+      }
+
+      #tarjeta-b .annotated-layout {
+        gap: 16px;
+        grid-template-columns: 1.12fr 0.88fr;
+      }
+
+      #tarjeta-b .wf-zone {
+        padding: 11px 14px;
+      }
+
+      #tarjeta-b .annotations-list {
+        gap: 9px;
+      }
+
+      #tarjeta-b .annotation-card {
+        padding: 10px 12px;
+        gap: 10px;
+      }
+
+      #tarjeta-b .annotation-card h3 {
+        font-size: 0.84rem;
+      }
+
+      #tarjeta-b .annotation-card p {
+        font-size: 0.74rem;
+        line-height: 1.42;
+      }
+
+      #tarjeta-c {
+        break-before: page;
+        page-break-before: always;
       }
 
       .section-head,
@@ -982,7 +1031,7 @@
         border-collapse: collapse;
         break-inside: auto;
         page-break-inside: auto;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
       }
 
       .seo-table thead {
@@ -999,7 +1048,7 @@
 
       .seo-table th,
       .seo-table td {
-        padding: 8px 10px;
+        padding: 7px 9px;
       }
 
       .seo-table .col-dim,
@@ -1011,20 +1060,21 @@
       .seo-table .col-file code {
         white-space: normal;
         overflow-wrap: anywhere;
-        font-size: 0.7rem;
+        font-size: 0.69rem;
       }
 
       .schema-panel {
-        padding: 15px 18px;
+        padding: 14px 16px;
+        margin-top: 16px;
         break-inside: avoid;
         page-break-inside: avoid;
       }
 
       .schema-panel pre {
-        font-size: 0.7rem;
-        line-height: 1.4;
-        white-space: pre-wrap;
-        word-break: break-word;
+        font-size: 0.68rem;
+        line-height: 1.42;
+        white-space: pre;
+        overflow: visible;
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -1492,7 +1542,10 @@
       "name": "Candy Blush &amp; Roma's Beauty",
       "url": "https://candyblush-romas-ecommerceweb.vercel.app/",
       "logo": "https://candyblush-romas-ecommerceweb.vercel.app/assets/logo-candy-blush-oficial.png",
-      "founder": { "@type": "Person", "name": "Dalinda Guzmán" },
+      "founder": {
+        "@type": "Person",
+        "name": "Dalinda Guzmán"
+      },
       "sameAs": [
         "https://instagram.com/candyblushlife",
         "https://instagram.com/romasbeauty.ve",
@@ -1504,7 +1557,10 @@
       "name": "Roma's Beauty — Tienda Oficial de Candy Blush",
       "currenciesAccepted": "USD, VES",
       "paymentAccepted": "Pago Móvil, Transferencia Bancaria, Zelle, Binance USDT",
-      "areaServed": { "@type": "Country", "name": "Venezuela" },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Venezuela"
+      },
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Maturín",
