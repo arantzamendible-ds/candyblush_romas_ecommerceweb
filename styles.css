@@ -1762,7 +1762,9 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
 
 .dalinda-photo-frame {
   width: 100%;
-  height: 360px;
+  aspect-ratio: 10 / 9;
+  min-height: 260px;
+  max-height: 530px;
   overflow: hidden;
   background: var(--bg-blush-soft);
   border-bottom: 1px solid var(--border-soft);
@@ -1772,13 +1774,13 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: 50% 18%;
   display: block;
   transition: transform 0.4s ease;
 }
 
 .dalinda-photo-frame.is-portrait img {
-  object-position: center 15%;
+  object-position: 50% 18%;
 }
 
 .dalinda-feature-card:hover .dalinda-photo-frame img {
@@ -2254,7 +2256,7 @@ input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px
   .payment-methods-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .kit-card, .course-card, .about-card, .club-vip-card, .shipping-card-shell, .perfumeria-editorial-banner { padding: 22px 18px; }
-  .dalinda-photo-frame { height: 300px; }
+  .dalinda-photo-frame { aspect-ratio: 10 / 9; min-height: 260px; max-height: 400px; }
   .dalinda-feature-body { padding: 22px 18px 24px; }
   .home-dalinda-section, .home-advisory-section { padding: 52px 0; }
   .checkout-final-bar, .shipping-result-footer, .kit-footer, .course-price-footer, .pd-footer {
