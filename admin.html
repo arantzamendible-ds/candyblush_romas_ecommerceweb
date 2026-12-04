@@ -586,7 +586,7 @@
 
       async function checkAuth() {
         try {
-          const res = await fetch('/api/admin/me');
+          const res = await fetch('/api/admin/me', { credentials: 'same-origin' });
           if (res.ok) {
             const data = await res.json();
             showDashboard(data.email);
@@ -616,7 +616,10 @@
         if (activeKindFilter) params.set('kind', activeKindFilter);
         if (searchQuery) params.set('q', searchQuery);
 
-        const res = await fetch(`/api/admin/orders?${params.toString()}`);
+        const qs = params.toString();
+        const res = await fetch(qs ? `/api/admin/orders?${qs}` : '/api/admin/orders', {
+          credentials: 'same-origin',
+        });
         if (res.status === 401) {
           showLogin();
           return;
@@ -757,6 +760,7 @@
       async function updateStatus(orderId, newStatus) {
         const res = await fetch(`/api/admin/orders/${orderId}/status`, {
           method: 'PATCH',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ status: newStatus }),
         });
@@ -786,10 +790,16 @@
           const password = document.getElementById('adminPassword').value;
           const res = await fetch('/api/admin/login', {
             method: 'POST',
+            credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password }),
           });
-          const data = await res.json();
+          let data = {};
+          try {
+            data = await res.json();
+          } catch (_) {
+            data = { ok: false, error: 'Respuesta inesperada del servidor.' };
+          }
           if (res.ok && data.ok) {
             showDashboard(data.email);
             await loadOrders();
@@ -798,7 +808,7 @@
             errBox.hidden = false;
           }
         } catch (_) {
-          errBox.textContent = 'Error de conexión con el servidor local.';
+          errBox.textContent = 'Error de conexión con el servidor.';
           errBox.hidden = false;
         } finally {
           btn.disabled = false;
@@ -807,7 +817,7 @@
       });
 
       document.getElementById('logoutBtn').addEventListener('click', async () => {
-        await fetch('/api/admin/logout', { method: 'POST' });
+        await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
         document.getElementById('adminPassword').value = '';
         showLogin();
       });

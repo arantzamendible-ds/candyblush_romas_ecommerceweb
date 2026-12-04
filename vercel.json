@@ -2,15 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.py": {
-      "includeFiles": "{candyblush.db,catalog-extra.json,server.py,uploads/receipts/**}"
+      "includeFiles": "{candyblush.db,catalog-extra.json,server.py,admin.html,uploads/receipts/**}"
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index" },
-    { "source": "/uploads/receipts/(.*)", "destination": "/api/index" },
-    { "source": "/candyblush.db", "destination": "/api/index" },
-    { "source": "/server.py", "destination": "/api/index" },
+    { "source": "/api/(.*)", "destination": "/api/index?__route=/api/$1" },
+    { "source": "/uploads/receipts/(.*)", "destination": "/api/index?__route=/uploads/receipts/$1" },
+    { "source": "/candyblush.db", "destination": "/api/index?__route=/candyblush.db" },
+    { "source": "/server.py", "destination": "/api/index?__route=/server.py" },
     { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/admin/", "destination": "/admin.html" }
+    { "source": "/admin/", "destination": "/admin.html" },
+    { "source": "/admin/(.*)", "destination": "/admin.html" }
   ]
 }

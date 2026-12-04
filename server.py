@@ -702,6 +702,40 @@ class CandyBlushHandler(http.server.BaseHTTPRequestHandler):
             raise ValueError("Tipo de contenido no soportado.")
         return fields, receipt_file
 
+    def resolve_request_route(self):
+        """Resuelve la ruta real y query params soportando tanto servidor local como rewrites de Vercel."""
+        parsed = urllib.parse.urlparse(self.path)
+        raw_path = urllib.parse.unquote(parsed.path)
+        qs = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
+
+        if raw_path in ("/api/index", "/api/index.py"):
+            route_vals = qs.pop("__route", None)
+            if route_vals and route_vals[0]:
+                raw_path = urllib.parse.unquote(route_vals[0])
+            else:
+                for hdr in (
+                    "x-vercel-original-path",
+                    "x-invoke-path",
+                    "x-original-url",
+                    "x-rewrite-url",
+                    "x-forwarded-uri",
+                ):
+                    hdr_val = self.headers.get(hdr, "").strip()
+                    if hdr_val and hdr_val not in ("/api/index", "/api/index.py"):
+                        hdr_parsed = urllib.parse.urlparse(hdr_val)
+                        raw_path = urllib.parse.unquote(hdr_parsed.path)
+                        if hdr_parsed.query:
+                            for k, v in urllib.parse.parse_qs(hdr_parsed.query, keep_blank_values=True).items():
+                                qs.setdefault(k, v)
+                        break
+
+        if not raw_path.startswith("/"):
+            raw_path = "/" + raw_path
+        if raw_path.startswith("/api/") and len(raw_path) > 5:
+            raw_path = raw_path.rstrip("/")
+
+        return raw_path, qs
+
     # ---- GET ----
     def do_GET(self):
         try:
@@ -712,8 +746,7 @@ class CandyBlushHandler(http.server.BaseHTTPRequestHandler):
             self.send_json(500, {"ok": False, "error": "Error interno procesando la solicitud."})
 
     def _handle_get(self):
-        parsed = urllib.parse.urlparse(self.path)
-        path = urllib.parse.unquote(parsed.path)
+        path, qs = self.resolve_request_route()
 
         if path == "/api/health":
             with get_db() as conn:
@@ -731,7 +764,6 @@ class CandyBlushHandler(http.server.BaseHTTPRequestHandler):
             return
 
         if path == "/api/exchange-rate":
-            qs = urllib.parse.parse_qs(parsed.query)
             force_refresh = qs.get("refresh", ["0"])[0] in ("1", "true")
             info = get_live_bcv_rate(force=force_refresh)
             self.send_json(
@@ -790,7 +822,6 @@ class CandyBlushHandler(http.server.BaseHTTPRequestHandler):
             if not session:
                 self.send_json(401, {"ok": False, "error": "Sesión administrativa requerida."})
                 return
-            qs = urllib.parse.parse_qs(parsed.query)
             status_filter = (qs.get("status", [""])[0] or "").strip()
             kind_filter = (qs.get("kind", [""])[0] or "").strip()
             search_q = (qs.get("q", [""])[0] or "").strip().lower()
@@ -853,11 +884,15 @@ class CandyBlushHandler(http.server.BaseHTTPRequestHandler):
             )
             return
 
+        if path.startswith("/api/"):
+            self.send_json(404, {"ok": False, "error": "Ruta no encontrada."})
+            return
+
         if path in ("/", "/index.html"):
             self.send_file(os.path.join(BASE_DIR, "index.html"))
             return
 
-        if path in ("/admin", "/admin/", "/admin.html"):
+        if path in ("/admin", "/admin/", "/admin.html") or path.startswith("/admin/"):
             self.send_file(os.path.join(BASE_DIR, "admin.html"))
             return
 
@@ -879,8 +914,7 @@ class CandyBlushHandler(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         try:
             ensure_runtime_ready()
-            parsed = urllib.parse.urlparse(self.path)
-            path = urllib.parse.unquote(parsed.path)
+            path, _ = self.resolve_request_route()
 
             if path == "/api/orders":
                 self.handle_create_product_order()
@@ -911,8 +945,7 @@ class CandyBlushHandler(http.server.BaseHTTPRequestHandler):
     def do_PATCH(self):
         try:
             ensure_runtime_ready()
-            parsed = urllib.parse.urlparse(self.path)
-            path = urllib.parse.unquote(parsed.path)
+            path, _ = self.resolve_request_route()
             m = re.match(r"^/api/admin/orders/(\d+)/status$", path)
             if m:
                 self.handle_update_order_status(int(m.group(1)))
