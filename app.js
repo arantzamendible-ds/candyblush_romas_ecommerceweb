@@ -1304,6 +1304,9 @@
   // =========================================================================
   const state = {
     currentView: 'inicio',
+    homeTab: 'destacados',
+    selectedCollection: 'destacados',
+    shopCatalogExpanded: false,
     searchQuery: '',
     selectedBrand: 'Todas',
     selectedCategory: 'Todas',
@@ -1841,14 +1844,95 @@
   }
 
   // =========================================================================
-  // RENDERIZADO: INICIO, TIENDA MEDICUBE, KITS Y ACADEMY
+  // RENDERIZADO: INICIO, TIENDA ROMA'S BEAUTY, KITS Y ACADEMY
   // =========================================================================
+  const CURATED_SHOWCASE_LIMIT = 6;
+  const SKINCARE_CATEGORIES = new Set([
+    'Sérums y Esencias',
+    'Cremas y Bálsamos',
+    'Protectores Solares',
+    'Mascarillas y Parches',
+    'Tónicos y Pads',
+    'Limpiadores',
+    'Dispositivos y Kits',
+  ]);
+
+  function pickUniqueProducts(candidates, limit) {
+    const seen = new Set();
+    const out = [];
+    for (const item of candidates) {
+      if (!item || seen.has(item.id)) continue;
+      seen.add(item.id);
+      out.push(item);
+      if (out.length >= limit) break;
+    }
+    return out;
+  }
+
+  function getCuratedShowcaseList(list, limit = CURATED_SHOWCASE_LIMIT) {
+    const isDefaultAll =
+      state.selectedCollection === 'destacados' &&
+      state.selectedCategory === 'Todas' &&
+      state.selectedBrand === 'Todas' &&
+      state.selectedSkin === 'Todos' &&
+      state.searchQuery.trim() === '';
+
+    if (!isDefaultAll) {
+      return list.slice(0, limit);
+    }
+
+    const byId = (id) => list.find((p) => p.id === id);
+    const firstMakeup =
+      list.find((p) => p.category === 'Maquillaje' && /blush|petal|lip/i.test(p.name)) ||
+      list.find((p) => p.category === 'Maquillaje');
+    const firstPerfume =
+      list.find((p) => p.category === 'Perfumería' && /yara|lattafa|lancome|lancôme/i.test(`${p.brand} ${p.name}`)) ||
+      list.find((p) => p.category === 'Perfumería');
+    const flagship = [
+      byId('med-1'),
+      byId('skin1004-4'),
+      byId('anua-1'),
+      byId('med-4'),
+      firstMakeup,
+      firstPerfume,
+      ...list,
+    ];
+    return pickUniqueProducts(flagship, limit);
+  }
+
   function renderHomePreviews() {
     const prodGrid = document.getElementById('homeFeaturedProducts');
     if (prodGrid) {
-      const featured = ['med-1', 'med-4', 'med-14', 'med-8']
-        .map((id) => MEDICUBE_PRODUCTS.find((p) => p.id === id))
-        .filter(Boolean);
+      const byId = (id) => ALL_PRODUCTS.find((p) => p.id === id);
+      const flagshipMakeup =
+        ALL_PRODUCTS.find((p) => p.category === 'Maquillaje' && /blush|petal|lip/i.test(p.name)) ||
+        ALL_PRODUCTS.find((p) => p.category === 'Maquillaje');
+      const flagshipPerfume =
+        ALL_PRODUCTS.find((p) => p.category === 'Perfumería' && /yara|lattafa|lancome|lancôme/i.test(`${p.brand} ${p.name}`)) ||
+        ALL_PRODUCTS.find((p) => p.category === 'Perfumería');
+      let featured = [];
+      if (state.homeTab === 'skincare') {
+        featured = pickUniqueProducts(
+          [byId('med-1'), byId('med-4'), byId('skin1004-4'), byId('anua-1'), ...ALL_PRODUCTS.filter((p) => SKINCARE_CATEGORIES.has(p.category))],
+          4
+        );
+      } else if (state.homeTab === 'maquillaje') {
+        featured = pickUniqueProducts([flagshipMakeup, ...ALL_PRODUCTS.filter((p) => p.category === 'Maquillaje')], 4);
+      } else if (state.homeTab === 'perfumeria') {
+        featured = pickUniqueProducts([flagshipPerfume, ...ALL_PRODUCTS.filter((p) => p.category === 'Perfumería')], 4);
+      } else {
+        featured = pickUniqueProducts(
+          [
+            byId('med-1'),
+            byId('skin1004-4'),
+            flagshipMakeup,
+            flagshipPerfume,
+            byId('med-4'),
+            byId('med-14'),
+          ],
+          4
+        );
+      }
       prodGrid.innerHTML = featured.map(renderProductCardHTML).join('');
     }
 
@@ -1861,6 +1945,16 @@
   function getFilteredProducts() {
     const q = state.searchQuery.trim().toLowerCase();
     return ALL_PRODUCTS.filter((p) => {
+      let colOk = true;
+      if (state.selectedCollection === 'skincare') {
+        colOk = SKINCARE_CATEGORIES.has(p.category);
+      } else if (state.selectedCollection === 'maquillaje') {
+        colOk = p.category === 'Maquillaje';
+      } else if (state.selectedCollection === 'perfumeria') {
+        colOk = p.category === 'Perfumería';
+      } else if (state.selectedCollection === 'capilar') {
+        colOk = p.category === 'Capilar y Corporal';
+      }
       const brandOk = state.selectedBrand === 'Todas' || p.brand === state.selectedBrand;
       const catOk = state.selectedCategory === 'Todas' || p.category === state.selectedCategory;
       const skinOk = state.selectedSkin === 'Todos' || (p.skinTypes && p.skinTypes.includes(state.selectedSkin));
@@ -1872,7 +1966,7 @@
         (p.techNote || '').toLowerCase().includes(q) ||
         (p.perfumeLine || '').toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q);
-      return brandOk && catOk && skinOk && searchOk;
+      return colOk && brandOk && catOk && skinOk && searchOk;
     });
   }
 
@@ -1944,11 +2038,24 @@
     banner.hidden = false;
   }
 
+  function syncShopCollectionTabsUI() {
+    document.querySelectorAll('#shopCollectionTabs [data-shop-collection]').forEach((btn) => {
+      const active = btn.dataset.shopCollection === state.selectedCollection;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
   function renderShopCatalog() {
     const grid = document.getElementById('productsGrid');
     const countEl = document.getElementById('catalogCountText');
     const resetBtn = document.getElementById('resetShopFiltersBtn');
     const emptyEl = document.getElementById('emptyCatalogState');
+    const carouselNav = document.getElementById('shopCarouselNav');
+    const expandBar = document.getElementById('catalogExpandBar');
+    const expandKicker = document.getElementById('catalogExpandKicker');
+    const expandMeta = document.getElementById('catalogExpandMeta');
+    const expandBtn = document.getElementById('toggleCatalogExpandBtn');
     if (!grid) return;
 
     const list = getFilteredProducts();
@@ -1956,24 +2063,73 @@
 
     const hasCustom =
       state.searchQuery.trim() !== '' ||
+      state.selectedCollection !== 'destacados' ||
       state.selectedBrand !== 'Todas' ||
       state.selectedCategory !== 'Todas' ||
       state.selectedSkin !== 'Todos';
 
-    if (countEl) {
-      const scopeLabel = state.selectedBrand === 'Todas' ? 'del catálogo' : `de ${state.selectedBrand}`;
-      countEl.textContent = `Mostrando ${list.length} de ${ALL_PRODUCTS.length} productos ${scopeLabel}`;
-    }
     if (resetBtn) resetBtn.hidden = !hasCustom;
 
     if (list.length === 0) {
       grid.innerHTML = '';
+      grid.classList.remove('is-curated-carousel');
+      if (carouselNav) carouselNav.hidden = true;
+      if (expandBar) expandBar.hidden = true;
+      if (countEl) countEl.textContent = '0 productos encontrados con los filtros actuales';
       if (emptyEl) emptyEl.hidden = false;
       return;
     }
 
     if (emptyEl) emptyEl.hidden = true;
-    grid.innerHTML = list.map(renderProductCardHTML).join('');
+
+    const isCarousel = !state.shopCatalogExpanded;
+    const visibleList = isCarousel ? getCuratedShowcaseList(list, CURATED_SHOWCASE_LIMIT) : list;
+    const hasMore = list.length > visibleList.length;
+
+    grid.classList.toggle('is-curated-carousel', isCarousel);
+    grid.innerHTML = visibleList.map(renderProductCardHTML).join('');
+    if (isCarousel) {
+      grid.scrollLeft = 0;
+    }
+
+    if (carouselNav) {
+      carouselNav.hidden = !isCarousel || visibleList.length <= 1;
+    }
+
+    if (countEl) {
+      const scopeLabel = state.selectedBrand === 'Todas' ? 'del catálogo' : `de ${state.selectedBrand}`;
+      if (isCarousel && hasMore) {
+        countEl.textContent = `Selección curada · ${visibleList.length} de ${list.length} productos ${scopeLabel}`;
+      } else {
+        countEl.textContent = `Catálogo completo · Mostrando ${visibleList.length} de ${ALL_PRODUCTS.length} productos ${scopeLabel}`;
+      }
+    }
+
+    if (expandBar && expandBtn) {
+      if (list.length <= CURATED_SHOWCASE_LIMIT) {
+        expandBar.hidden = true;
+      } else {
+        expandBar.hidden = false;
+        if (isCarousel) {
+          if (expandKicker) expandKicker.textContent = "Selección curada de Roma's Beauty";
+          if (expandMeta) {
+            expandMeta.textContent = `Mostrando ${visibleList.length} destacados de ${list.length} productos originales disponibles con envío a Venezuela.`;
+          }
+          expandBtn.className = 'btn btn-primary';
+          expandBtn.textContent =
+            list.length === ALL_PRODUCTS.length
+              ? `Ver catálogo completo (${list.length} productos) ↓`
+              : `Mostrar todos los productos (${list.length}) ↓`;
+        } else {
+          if (expandKicker) expandKicker.textContent = 'Catálogo completo desplegado';
+          if (expandMeta) {
+            expandMeta.textContent = `Estás explorando los ${list.length} productos disponibles en esta selección.`;
+          }
+          expandBtn.className = 'btn btn-outline-wine';
+          expandBtn.textContent = `Volver a selección curada (${CURATED_SHOWCASE_LIMIT} destacados) ↑`;
+        }
+      }
+    }
   }
 
   function renderKits() {
@@ -2608,7 +2764,56 @@
       });
     });
 
-    // Buscador y filtros de Tienda Medicube
+    // Pestañas rápidas de Favoritos de Roma's Beauty en Inicio
+    document.querySelectorAll('#homeCollectionTabs [data-home-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.homeTab = btn.dataset.homeTab || 'destacados';
+        document.querySelectorAll('#homeCollectionTabs [data-home-tab]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        renderHomePreviews();
+      });
+    });
+
+    // Pestañas de colección rápida en Tienda Roma's Beauty (mantiene vista compacta)
+    document.querySelectorAll('#shopCollectionTabs [data-shop-collection]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.selectedCollection = btn.dataset.shopCollection || 'destacados';
+        state.selectedCategory = 'Todas';
+        state.shopCatalogExpanded = false;
+        syncShopCollectionTabsUI();
+        document.querySelectorAll('[data-filter-category]').forEach((b) => {
+          const active = b.dataset.filterCategory === 'Todas';
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        renderShopCatalog();
+      });
+    });
+
+    // Controles de carrusel horizontal en Tienda Roma's Beauty
+    const scrollShopCarousel = (dir) => {
+      const grid = document.getElementById('productsGrid');
+      if (!grid) return;
+      const step = Math.max(300, Math.round(grid.clientWidth * 0.72));
+      grid.scrollBy({ left: dir * step, behavior: 'smooth' });
+    };
+    document.getElementById('shopCarouselPrev')?.addEventListener('click', () => scrollShopCarousel(-1));
+    document.getElementById('shopCarouselNext')?.addEventListener('click', () => scrollShopCarousel(1));
+
+    // Botón Ver catálogo completo / Volver a selección curada
+    document.getElementById('toggleCatalogExpandBtn')?.addEventListener('click', () => {
+      const wasExpanded = state.shopCatalogExpanded;
+      state.shopCatalogExpanded = !wasExpanded;
+      renderShopCatalog();
+      if (wasExpanded) {
+        document.getElementById('catalogStatusRow')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    // Buscador y filtros de Tienda Roma's Beauty
     document.getElementById('shopSearchInput')?.addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
       renderShopCatalog();
@@ -2616,6 +2821,7 @@
 
     document.getElementById('brandFilterSelect')?.addEventListener('change', (e) => {
       state.selectedBrand = e.target.value;
+      state.shopCatalogExpanded = false;
       syncBrandFilterUI();
       renderShopCatalog();
     });
@@ -2623,6 +2829,7 @@
     document.querySelectorAll('[data-filter-brand]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.selectedBrand = btn.dataset.filterBrand;
+        state.shopCatalogExpanded = false;
         syncBrandFilterUI();
         renderShopCatalog();
       });
@@ -2632,6 +2839,19 @@
       btn.addEventListener('click', () => {
         const chosen = btn.dataset.filterCategory;
         state.selectedCategory = chosen;
+        state.shopCatalogExpanded = false;
+        if (chosen === 'Maquillaje') {
+          state.selectedCollection = 'maquillaje';
+        } else if (chosen === 'Perfumería') {
+          state.selectedCollection = 'perfumeria';
+        } else if (chosen === 'Capilar y Corporal') {
+          state.selectedCollection = 'capilar';
+        } else if (chosen !== 'Todas' && SKINCARE_CATEGORIES.has(chosen)) {
+          state.selectedCollection = 'skincare';
+        } else {
+          state.selectedCollection = 'destacados';
+        }
+        syncShopCollectionTabsUI();
         document.querySelectorAll('[data-filter-category]').forEach((b) => {
           const active = b === btn;
           b.classList.toggle('is-active', active);
@@ -2649,6 +2869,9 @@
 
     document.getElementById('categoryFocusBackBtn')?.addEventListener('click', () => {
       state.selectedCategory = 'Todas';
+      state.selectedCollection = 'destacados';
+      state.shopCatalogExpanded = false;
+      syncShopCollectionTabsUI();
       document.querySelectorAll('[data-filter-category]').forEach((b) => {
         const active = b.dataset.filterCategory === 'Todas';
         b.classList.toggle('is-active', active);
@@ -2660,12 +2883,14 @@
 
     document.getElementById('skinFilterSelect')?.addEventListener('change', (e) => {
       state.selectedSkin = e.target.value;
+      state.shopCatalogExpanded = false;
       renderShopCatalog();
     });
 
     document.querySelectorAll('[data-filter-skin]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.selectedSkin = btn.dataset.filterSkin;
+        state.shopCatalogExpanded = false;
         const skinSel = document.getElementById('skinFilterSelect');
         if (skinSel) skinSel.value = state.selectedSkin;
         document.querySelectorAll('[data-filter-skin]').forEach((b) => b.classList.toggle('is-active', b === btn));
@@ -2675,14 +2900,17 @@
 
     const resetShop = () => {
       state.searchQuery = '';
+      state.selectedCollection = 'destacados';
       state.selectedBrand = 'Todas';
       state.selectedCategory = 'Todas';
       state.selectedSkin = 'Todos';
+      state.shopCatalogExpanded = false;
       const searchInput = document.getElementById('shopSearchInput');
       if (searchInput) searchInput.value = '';
       const skinSel = document.getElementById('skinFilterSelect');
       if (skinSel) skinSel.value = 'Todos';
       syncBrandFilterUI();
+      syncShopCollectionTabsUI();
       document.querySelectorAll('[data-filter-category]').forEach((b) => {
         const active = b.dataset.filterCategory === 'Todas';
         b.classList.toggle('is-active', active);
@@ -2717,6 +2945,10 @@
         navigateTo(routeLink.dataset.route, true);
         if (jumpCat && routeLink.dataset.route === 'tienda') {
           state.selectedCategory = jumpCat;
+          state.shopCatalogExpanded = false;
+          state.selectedCollection =
+            jumpCat === 'Perfumería' ? 'perfumeria' : jumpCat === 'Maquillaje' ? 'maquillaje' : 'destacados';
+          syncShopCollectionTabsUI();
           document.querySelectorAll('[data-filter-category]').forEach((b) => {
             const active = b.dataset.filterCategory === jumpCat;
             b.classList.toggle('is-active', active);

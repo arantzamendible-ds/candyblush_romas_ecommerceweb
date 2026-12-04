@@ -463,10 +463,15 @@
                     decoding="async"
                     class="inline-romas-logo"
                   />
-                  <span>· Medicube</span>
                 </h2>
               </div>
-              <a href="#tienda" class="btn btn-outline-wine btn-sm" data-route="tienda">Explorar catálogo completo (117 productos) →</a>
+              <a href="#tienda" class="btn btn-outline-wine btn-sm" data-route="tienda">Ver catálogo completo (117 productos) →</a>
+            </div>
+            <div class="collection-tabs-row home-collection-tabs" id="homeCollectionTabs" role="tablist" aria-label="Filtrar favoritos de Roma's Beauty">
+              <button type="button" class="collection-tab-btn is-active" role="tab" aria-selected="true" data-home-tab="destacados">✦ Destacados</button>
+              <button type="button" class="collection-tab-btn" role="tab" aria-selected="false" data-home-tab="skincare">Skincare Coreano</button>
+              <button type="button" class="collection-tab-btn" role="tab" aria-selected="false" data-home-tab="maquillaje">Maquillaje</button>
+              <button type="button" class="collection-tab-btn" role="tab" aria-selected="false" data-home-tab="perfumeria">Perfumería</button>
             </div>
             <div class="products-grid" id="homeFeaturedProducts"></div>
           </div>
@@ -752,6 +757,14 @@
             </button>
           </div>
 
+          <div class="collection-tabs-row shop-collection-tabs" id="shopCollectionTabs" role="tablist" aria-label="Colecciones rápidas de Roma's Beauty">
+            <button type="button" class="collection-tab-btn is-active" role="tab" aria-selected="true" data-shop-collection="destacados">✦ Destacados</button>
+            <button type="button" class="collection-tab-btn" role="tab" aria-selected="false" data-shop-collection="skincare">Skincare Coreano</button>
+            <button type="button" class="collection-tab-btn" role="tab" aria-selected="false" data-shop-collection="maquillaje">Maquillaje</button>
+            <button type="button" class="collection-tab-btn" role="tab" aria-selected="false" data-shop-collection="perfumeria">Perfumería</button>
+            <button type="button" class="collection-tab-btn" role="tab" aria-selected="false" data-shop-collection="capilar">Capilar y Corporal</button>
+          </div>
+
           <div class="category-circles-block" aria-label="Explorar por categoría">
             <div class="category-circles-track" id="categoryCirclesTrack">
               <button type="button" class="cat-circle-btn is-active" data-filter-category="Todas" aria-pressed="true">
@@ -876,16 +889,32 @@
           </div>
         </div>
 
-        <div class="catalog-status-row">
-          <p class="catalog-count" id="catalogCountText">Mostrando 117 de 117 productos del catálogo</p>
-          <span class="catalog-badge-info" id="bcvRateBadge" aria-live="polite">Tasa BCV: Bs. 930,00 · Respaldo</span>
+        <div class="catalog-status-row" id="catalogStatusRow">
+          <p class="catalog-count" id="catalogCountText">Selección curada · 6 de 117 productos disponibles</p>
+          <div class="catalog-status-controls">
+            <span class="catalog-badge-info" id="bcvRateBadge" aria-live="polite">Tasa BCV: Bs. 930,00 · Respaldo</span>
+            <div class="carousel-nav-group" id="shopCarouselNav" aria-label="Desplazar productos destacados">
+              <button type="button" class="carousel-arrow-btn" id="shopCarouselPrev" aria-label="Ver productos anteriores">‹</button>
+              <button type="button" class="carousel-arrow-btn" id="shopCarouselNext" aria-label="Ver siguientes productos">›</button>
+            </div>
+          </div>
         </div>
 
-        <div class="products-grid" id="productsGrid" aria-live="polite"></div>
+        <div class="products-grid is-curated-carousel" id="productsGrid" aria-live="polite"></div>
+
+        <div class="catalog-expand-bar" id="catalogExpandBar">
+          <div class="catalog-expand-copy">
+            <span class="catalog-expand-kicker" id="catalogExpandKicker">Selección curada de Roma's Beauty</span>
+            <p class="catalog-expand-meta" id="catalogExpandMeta">Mostrando 6 destacados de 117 productos originales disponibles con envío a Venezuela.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="toggleCatalogExpandBtn">
+            Ver catálogo completo (117 productos) ↓
+          </button>
+        </div>
 
         <div class="empty-catalog-state" id="emptyCatalogState" hidden>
           <p>No encontramos productos que coincidan con tu búsqueda o filtros actuales.</p>
-          <button type="button" class="btn btn-outline-wine btn-sm" id="emptyResetBtn">Ver todo el catálogo Medicube</button>
+          <button type="button" class="btn btn-outline-wine btn-sm" id="emptyResetBtn">Ver selección destacada</button>
         </div>
 
         <!-- Calculadora de Envíos Venezuela dentro de Tienda -->
